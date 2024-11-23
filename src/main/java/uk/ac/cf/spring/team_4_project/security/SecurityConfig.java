@@ -18,15 +18,18 @@ public class SecurityConfig {
 //    @Autowired
 //    private DataSource dataSource;
 
-//    public static final String[] ENDPOINT_WHITELIST = {
-//
-//    };  -- This will be used to list url endpoints we want to allow everyone access to
+    public static final String[] ENDPOINT_WHITELIST = {
+        "/authenticate"
+    };
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity httpSecurity) throws Exception {
         httpSecurity
                 .authorizeHttpRequests(request -> request
-                        .requestMatchers("/visitor/request-access").authenticated())
-                .oauth2Login(withDefaults());
+                        .requestMatchers(ENDPOINT_WHITELIST).permitAll())
+
+                .oauth2Login(withDefaults())
+
+                .formLogin(withDefaults());
 
         return httpSecurity.build();
     }
