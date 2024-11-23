@@ -26,7 +26,7 @@ public class SecurityConfig {
         httpSecurity
                 .authorizeHttpRequests(request -> request
                         .requestMatchers(ENDPOINT_WHITELIST).permitAll()
-                        .requestMatchers("/visitor/request-access").authenticated())
+                        .requestMatchers("/visitor/request-access").hasAuthority("OIDC_USER"))
 
                 .oauth2Login(withDefaults())
 
@@ -34,4 +34,7 @@ public class SecurityConfig {
 
         return httpSecurity.build();
     }
+
+//    @Bean
+
 }
