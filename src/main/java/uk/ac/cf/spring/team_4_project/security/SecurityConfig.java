@@ -19,13 +19,14 @@ public class SecurityConfig {
 //    private DataSource dataSource;
 
     public static final String[] ENDPOINT_WHITELIST = {
-        "/authenticate"
+        "/visitor/authenticate"
     };
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity httpSecurity) throws Exception {
         httpSecurity
                 .authorizeHttpRequests(request -> request
-                        .requestMatchers(ENDPOINT_WHITELIST).permitAll())
+                        .requestMatchers(ENDPOINT_WHITELIST).permitAll()
+                        .requestMatchers("/visitor/request-access").authenticated())
 
                 .oauth2Login(withDefaults())
 
