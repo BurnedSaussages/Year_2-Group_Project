@@ -11,4 +11,8 @@ public class VisitorController {
     public String visitorAuth() {
         return "visitors/visitor_authenticate";
     }
+    @GetMapping("/request-access")
+    public String visitorRequestAccess() {
+        return "visitors/request_site_access";
+    }
 }
