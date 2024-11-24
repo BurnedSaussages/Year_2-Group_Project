@@ -1,0 +1,195 @@
+*{
+    padding: 0;
+    margin: 0;
+}
+
+main{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Header Styling */
+
+.header{
+    background: linear-gradient(to right, #CD531D, #FFD4C1);
+    width: 100%;
+    height: 10vh;
+    clip-path: polygon(
+            0% 0%,
+            100% 0,
+            90% 100%,
+            0% 100%
+    );
+    display: flex;
+    align-items: center;
+    z-index: 0;
+}
+
+.header p {
+    font-family: 'Comfortaa', sans-serif;
+    color: #fff;
+    font-size: 20px;
+    margin-left: 20px;
+    letter-spacing: 0.5rem;
+}
+
+/* Selector Styling */
+
+.type-selector{
+    width: 75%;
+    padding: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* Card Styling */
+
+.type-card{
+    height: 61vh;
+    width: 25vw;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    letter-spacing: 0.3rem;
+    transition: all 0.2s ease;
+}
+
+.next{
+    transition: all 0.2s ease;
+}
+
+/* Card hover Styling */
+
+.type-card:hover{
+    box-shadow: 4px 4px 8px 0 #0000006f;
+    cursor: pointer;
+}
+
+.type-card:hover .one{
+    box-shadow: inset 25vw 0 0 0 #490c6b;
+}
+
+.type-card:hover .two{
+    box-shadow: inset 25vw 0 0 0 #85310d;
+}
+
+.type-card:hover .next{
+    margin-left: -30px;
+}
+
+/* Visitor button styling */
+
+.visitor{
+    background-image: url('../img/visitor_bg.webp');
+    background-size: cover;
+    border-radius: 20px;
+    z-index: 1;
+    transition: all 0.2s ease;
+}
+
+.visitor:hover{
+    background-size: 200%;
+    background-position: 40% 80%;
+}
+
+.one{
+    background-color: #682D88;
+    transition: all 0.2s ease;
+}
+
+/* Staff button styling */
+
+.staff{
+    background-image: url('../img/staff_bg.jpg');
+    background-size: cover;
+    border-radius: 20px;
+    z-index: 1;
+    transition: all 0.2s ease;
+}
+
+.staff:hover{
+    background-size: 200%;
+    background-position: 15% 10%;
+}
+
+.two{
+    background-color: #CD531D;
+    transition: all 0.2s ease;
+}
+
+.type-label{
+    width: 100%;
+    font-size: 25px;
+    height: 20%;
+    font-family: 'Comfortaa', sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    border-radius: 0 0 20px 20px;
+    clip-path: polygon(0% 0%,
+    80% 0%,
+    100% 100%,
+    0% 100%);
+    z-index: 0;
+    color: #fff;
+}
+
+.type-label a, .type-label p{
+    margin-left: -40px;
+}
+
+/* Responsiveness Styling */
+
+@media only screen and (max-width: 800px){
+    .header p{
+        font-size: 35px;
+    }
+    .type-selector{
+        flex-direction: column;
+        gap: 50px;
+    }
+
+    .type-card{
+        width: 75vw;
+        height: 35vh;
+    }
+
+    .type-label{
+        height: 35%;
+    }
+
+    .one p, .one a, .two p, .two a{
+        font-size: 45px;
+    }
+
+    .next{
+        height:50px;
+    }
+
+    .staff{
+        background-position: 0% 15%;
+    }
+
+    .visitor{
+        background-size: cover;
+        background-position: 20% 120%;
+    }
+}
+
+@media only screen and (max-width: 500px){
+    .one p, .one a, .two p, .two a{
+        font-size: 25px;
+    }
+
+    .next{
+        height: 25px
+    }
+
+    .type-label{
+        height: 25%;
+    }
+}

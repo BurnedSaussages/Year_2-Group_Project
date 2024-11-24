@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign In Page</title>
+    <link rel="icon" th:href="@{/css/wwu_icon.png}" type="image/x-icon">
+    <link rel="stylesheet" th:href="@{/css/login_type.css}">
+    <link th:replace="~{navbar :: navbar-styling}">
+</head>
+<body>
+<nav th:replace="~{navbar :: navbar}"></nav>
+<main>
+    <div class="header"><p>SIGN IN</p></div>
+    <div class="type-selector">
+        <div class="type-card visitor">
+            <div class="type-label one">
+                <p>VISITOR</p>
+                <a href=""><img th:src="@{/img/next.png}" alt="Next Arrow" class="next"></a>
+            </div>
+        </div>
+        <div class="type-card staff">
+            <div class="type-label two">
+                <p>STAFF</p>
+                <a href=""><img th:src="@{/img/next.png}" alt="Next Arrow" class="next"></a>
+            </div>
+        </div>
+    </div>
+</main>
+</body>
+</html>

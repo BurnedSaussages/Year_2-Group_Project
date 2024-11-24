@@ -1,15 +1,14 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Navbar</title>
     <link rel="icon" th:href="@{wwu_icon.png}" type="image/x-icon">
-    <link rel="stylesheet" th:href="@{/css/navbar.css}">
-    <link th:fragment="header">
+    <link rel="stylesheet" th:href="@{/css/navbar.css}" th:fragment="navbar-styling">
 </head>
 <body>
-<nav>
+<nav th:fragment="navbar">
     <a href="/" class="home-link">
         <img th:src="@{/img/wwu_logo.png}" class="home-link" alt="Wales and Western Utilities Logo">
     </a>
