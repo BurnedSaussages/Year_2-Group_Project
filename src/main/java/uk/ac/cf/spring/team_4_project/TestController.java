@@ -7,6 +7,6 @@ import org.springframework.web.bind.annotation.GetMapping;
 public class TestController {
     @GetMapping("/")
     public String test() {
-        return "template_test";
+        return "navbar";
     }
 }
