@@ -27,6 +27,7 @@ public class VisitorController {
     }
     @GetMapping("/request-access")
     public String visitorRequestAccess(Authentication authentication, HttpSession session) {
+        // might need to add code to make sure that user has authority of "visitor"
         if (authentication instanceof OAuth2AuthenticationToken) {
             OAuth2AuthenticationToken oAuth2AuthenticationToken = (OAuth2AuthenticationToken) authentication;
             OAuth2User user = oAuth2AuthenticationToken.getPrincipal();
@@ -37,8 +38,9 @@ public class VisitorController {
                 visitor = visitorService.createVisitor(name, email);
                 session.setAttribute("visitor", visitor);
             }
-
+            return "visitors/request_site_access";
+        } else {
+            return "redirect:/authenticate";
         }
-        return "visitors/request_site_access";
     }
 }

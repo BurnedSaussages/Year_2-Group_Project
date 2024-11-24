@@ -19,18 +19,21 @@ public class SecurityConfig {
 //    private DataSource dataSource;
 
     public static final String[] ENDPOINT_WHITELIST = {
-        "/visitor/authenticate"
+        "/", "/css/**"
     };
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity httpSecurity) throws Exception {
         httpSecurity
                 .authorizeHttpRequests(request -> request
                         .requestMatchers(ENDPOINT_WHITELIST).permitAll()
+                        .requestMatchers("/visitor/authenticate").not().hasAuthority("OIDC_USER")
                         .requestMatchers("/visitor/request-access").hasAuthority("OIDC_USER"))
-
-                .oauth2Login(withDefaults())
+                .oauth2Login(oauth2Login -> oauth2Login
+                        .loginPage("/visitor/authenticate")
+                        .defaultSuccessUrl("/visitor/request-access"))
 
                 .formLogin(withDefaults());
+
 
         return httpSecurity.build();
     }
