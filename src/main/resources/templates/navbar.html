@@ -1,20 +1,28 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport"
-          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <title>Navbar Code</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Navbar</title>
+    <link rel="icon" th:href="@{wwu_icon.png}" type="image/x-icon">
     <link rel="stylesheet" th:href="@{/css/navbar.css}">
+    <link th:fragment="header">
 </head>
 <body>
-    <nav>
-        <img src="/img/wwu_logo.png" alt="Wales and Western Utilities Logo" class="logo">
-        <div class= "buttons">
-            <button class="nav-button"></button>
-            <button class="nav-button">Get in Touch</button>
-        </div>
-    </nav>
+<nav>
+    <a href="/" class="home-link">
+        <img th:src="@{/img/wwu_logo.png}" class="home-link" alt="Wales and Western Utilities Logo">
+    </a>
+    <div class="buttons">
+        <button class="nav-button">
+            <p>Log In</p>
+            <a href="" class="profile-link"><img th:src="@{/img/profile.png}" alt="Profile Page Icon"></a>
+        </button>
+        <button class="nav-button">
+            <p>Get in Touch</p>
+            <a href="" class="profile-link"><img th:src="@{/img/contact.png}" alt="Contact Us Icon"></a>
+        </button>
+    </div>
+</nav>
 </body>
 </html>

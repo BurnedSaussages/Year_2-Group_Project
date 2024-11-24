@@ -1,25 +1,89 @@
-@font-face{
-    font-family: 'Comfortaa';
-    src: url("/fonts/Comfortaa/Comfortaa-VariableFont_wght.ttf") format("truetype");
+*{
+    margin: 0;
+    padding: 0;
 }
 
-body{
-    padding: 0;
-    margin: 0;
+/* Comfortaa Font */
+
+@font-face {
+    font-family: 'Comfortaa';
+    src: url(../fonts/Comfortaa/Comfortaa-VariableFont_wght.ttf) format('truetype');
 }
+
+/* Navbar Styling */
 
 nav{
-    margin: 20px;
-    width: 100%;
+    padding: 10px;
+    height: 12vh;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.16);
+    box-shadow: 0 4px 8px #00000049;
+    z-index: 2;
+}
+
+nav a, nav img{
+    height: 100%;
+}
+
+.buttons{
+    display: flex;
+    gap: 20px;
 }
 
 .nav-button{
     font-family: 'Comfortaa', sans-serif;
-    height:55px;
-    width: 205px;
-    border: 8px solid #ED7517;
+    border: 4px solid #ED7517;
+    height: 9vh;
+    width: 12vw;
+    font-weight: 600;
+    background-color: #fff;
+    border-radius: 10px;
+    box-shadow: inset 0 0 0 0 #ed7517;
+    transition: all 0.3s ease-out;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+}
+
+.nav-button:hover{
+    cursor: pointer;
+    box-shadow: inset 12vw 0 0 0 #ed7517, 4px 4px 8px #00000049;
+}
+
+.profile-link{
+    display: none;
+}
+
+@media only screen and (max-width: 510px){
+    .nav-button{
+        height: 60px;
+        width: 60px;
+    }
+    .nav-button p{
+        display: none;
+    }
+    .profile-link{
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    .profile-link img{
+        height: 80%;
+    }
+    .home-link{
+        height: 75px;
+    }
+}
+
+@media only screen and (max-width: 300px){
+    nav{
+        height: 40px;
+    }
+
+    .nav-button{
+        height: 35px;
+        width: 35px;
+    }
 }
