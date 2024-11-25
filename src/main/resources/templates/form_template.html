@@ -39,11 +39,11 @@
                 <label for="example-drop" class="form-label">Example Dropdown</label>
                 <!-- Dropdowns have to be wrapped in a container called "drop-container" -->
                 <div class="custom-select">
-                    <select value="example-drop" id="example-drop" class="form-drop">
-                        <option name="Option 1" class="form-option">Select...</option>
-                        <option name="Option 2" class="form-option">Option 1</option>
-                        <option name="Option 3" class="form-option">Option 2</option>
-                        <option name="Option 4" class="form-option">Option 3</option>
+                    <select id="example-drop" class="form-drop">
+                        <option class="form-option">Select...</option>
+                        <option name="Option 1" class="form-option" value="option 1">Option 1</option>
+                        <option name="Option 2" class="form-option" value="option 2">Option 2</option>
+                        <option name="Option 3" class="form-option" value="option 3">Option 3</option>
                     </select>
                 </div>
             </div>
@@ -52,6 +52,6 @@
             </div>
         </form>
     </div>
-    <script src="../static/js/form_template.js"></script>
+    <script th:src="@{/js/form_template.js}"></script>
 </body>
 </html>

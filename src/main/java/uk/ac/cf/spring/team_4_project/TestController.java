@@ -7,6 +7,11 @@ import org.springframework.web.bind.annotation.GetMapping;
 public class TestController {
     @GetMapping("/")
     public String test() {
-        return "login_type";
+        return "landing";
+    }
+
+    @GetMapping("/form-template")
+    public String form(){
+        return "form_template";
     }
 }
