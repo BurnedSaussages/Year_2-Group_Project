@@ -38,9 +38,7 @@ public class VisitorController {
                 visitor = visitorService.createVisitor(name, email);
                 session.setAttribute("visitor", visitor);
             }
-            return "visitors/request_site_access";
-        } else {
-            return "redirect:/authenticate";
         }
+        return "visitors/request_site_access";
     }
 }
