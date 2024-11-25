@@ -5,7 +5,6 @@ import org.springframework.boot.test.context.SpringBootTest;
 
 @SpringBootTest
 class Team4ProjectApplicationTests {
-
 	@Test
 	void contextLoads() {
 	}
