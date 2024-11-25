@@ -7,7 +7,10 @@ import org.springframework.security.oauth2.core.OAuth2AccessToken;
 import org.springframework.security.oauth2.core.user.OAuth2User;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.servlet.ModelAndView;
 
 import java.util.Collection;
 
@@ -25,7 +28,8 @@ public class VisitorController {
         return "visitors/visitor_authenticate";
     }
     @GetMapping("/request-access")
-    public String visitorRequestAccess(Authentication authentication, HttpSession session) {
+    public ModelAndView visitorRequestAccess(Authentication authentication, HttpSession session) {
+        ModelAndView modelAndView = new ModelAndView("visitors/request_site_access");
         // Will code for redirect
 
         if (authentication instanceof OAuth2AuthenticationToken) {
@@ -37,11 +41,19 @@ public class VisitorController {
             VisitorDetails visitor = (VisitorDetails) session.getAttribute("visitor");
             // if null (it should be), then will set teh current values for the visitor using the visitor service interface
             if (visitor == null) {
-                visitor = visitorService.createVisitor(name, email);
+                visitor = new VisitorDetails();
+                visitorService.addInitDetails(visitor, name, email);
                 session.setAttribute("visitor", visitor);
             }
+            modelAndView.addObject("visitorDetails", visitor);
         }
         // this returns the request_site_access template
-        return "visitors/request_site_access";
+        return modelAndView;
+    }
+    @PostMapping("/request-access")
+    public ModelAndView completeVisitorRequest(@ModelAttribute VisitorDetails visitor) {
+        System.out.println(visitor);
+        ModelAndView modelAndView = new ModelAndView("redirect:/");
+        return modelAndView;
     }
 }

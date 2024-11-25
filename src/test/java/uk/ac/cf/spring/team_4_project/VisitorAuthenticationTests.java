@@ -38,7 +38,7 @@ public class VisitorAuthenticationTests {
 
         String content = result.getResponse().getContentAsString();
 
-        assertTrue(content.contains("<h1>Success!</h1>"));
+        assertTrue(content.contains("<h1 hidden>Success!</h1>"));
     }
 
     @Test

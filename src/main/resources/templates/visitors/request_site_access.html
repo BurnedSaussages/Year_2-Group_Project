@@ -5,6 +5,48 @@
     <title>Request Form</title>
 </head>
 <body>
-<h1>Success!</h1>
+<h1 hidden>Success!</h1>
+<div>
+    <form th:action="@{/visitor/request-access}" th:method="post" th:object="${visitorDetails}">
+        <div>
+            <label th:for="*{firstname}">Firstname</label>
+            <input th:field="*{firstname}" type="text" placeholder="Firstname">
+        </div>
+        <div>
+            <label th:for="*{surname}">Surname</label>
+            <input th:field="*{surname}" type="text" placeholder="Surname">
+        </div>
+        <div>
+            <label th:for="*{email}">Email</label>
+            <input th:field="*{email}" type="text" placeholder="Email">
+        </div>
+        <div>
+            <label th:for="*{organisation}">Organisation</label>
+            <input th:field="*{organisation}" type="text" placeholder="Organisation">
+        </div>
+        <div>
+            <label th:for="*{token}">Token</label>
+            <input th:field="*{token}" type="text" placeholder="Token">
+        </div>
+        <div>
+            <label th:for="*{start_time}">Start time</label>
+            <input th:field="*{start_time}" type="text" placeholder="Start time">
+        </div>
+        <div>
+            <label th:for="*{end_time}">End time</label>
+            <input th:field="*{end_time}" type="text" placeholder="End time">
+        </div>
+        <div>
+            <label th:for="*{staff_id}">staff_id</label>
+            <input th:field="*{staff_id}" type="text" placeholder="staff_id">
+        </div>
+        <div>
+            <label th:for="*{site_id}">site_id</label>
+            <input th:field="*{site_id}" type="text" placeholder="site_id">
+        </div>
+        <button type="submit">Submit</button>
+    </form>
+</div>
+
 </body>
 </html>

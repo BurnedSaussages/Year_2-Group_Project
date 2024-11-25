@@ -20,26 +20,40 @@ public class VisitorDetails {
     private Long site_id;
 
     // used method overloading here to set teh names, as with gmail, a user doesn't always need to input their surname
-    public VisitorDetails(String firstname, String surname, String email) {
+    public VisitorDetails() {
+        this("", "", "", "", "", LocalDateTime.now(), LocalDateTime.now(), 0L, 0L);
+    }
+    public void setInitDetails(String firstname, String surname, String email) {
         this.firstname = firstname;
         this.surname = surname;
         this.email = email;
-        this.organisation = "";
-        this.token = "";
-        this.start_time = LocalDateTime.now();
-        this.end_time = LocalDateTime.now();
-        this.staff_id = 0L;
-        this.site_id = 0L;
     }
-    public VisitorDetails(String firstname, String email) {
+
+    public void setInitDetails(String firstname, String email) {
         this.firstname = firstname;
-        this.surname = "";
         this.email = email;
-        this.organisation = "";
-        this.token = "";
-        this.start_time = LocalDateTime.now();
-        this.end_time = LocalDateTime.now();
-        this.staff_id = 0L;
-        this.site_id = 0L;
     }
+
+//    public VisitorDetails(String firstname, String surname, String email) {
+//        this.firstname = firstname;
+//        this.surname = surname;
+//        this.email = email;
+//        this.organisation = "";
+//        this.token = "";
+//        this.start_time = LocalDateTime.now();
+//        this.end_time = LocalDateTime.now();
+//        this.staff_id = 0L;
+//        this.site_id = 0L;
+//    }
+//    public VisitorDetails(String firstname, String email) {
+//        this.firstname = firstname;
+//        this.surname = "";
+//        this.email = email;
+//        this.organisation = "";
+//        this.token = "";
+//        this.start_time = LocalDateTime.now();
+//        this.end_time = LocalDateTime.now();
+//        this.staff_id = 0L;
+//        this.site_id = 0L;
+//    }
 }

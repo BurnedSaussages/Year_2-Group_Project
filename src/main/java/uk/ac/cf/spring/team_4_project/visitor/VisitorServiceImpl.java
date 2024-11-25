@@ -8,7 +8,7 @@ import java.util.List;
 
 @Service
 public class VisitorServiceImpl implements VisitorService{
-    public VisitorDetails createVisitor(String name, String email) {
+    public void addInitDetails(VisitorDetails visitor, String name, String email) {
 
 //        System.out.println(name);
 //        System.out.println(email);
@@ -27,10 +27,11 @@ public class VisitorServiceImpl implements VisitorService{
                 }
                 iterations++;
             }
-            return new VisitorDetails(name_1, name_2, email);
+            visitor.setInitDetails(name_1, name_2, email);
+
 
         } else {
-            return new VisitorDetails(name, email);
+            visitor.setInitDetails(name, email);
         }
 
 
