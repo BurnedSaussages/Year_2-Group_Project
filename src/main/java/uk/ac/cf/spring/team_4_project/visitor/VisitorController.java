@@ -26,6 +26,8 @@ public class VisitorController {
     }
     @GetMapping("/request-access")
     public String visitorRequestAccess(Authentication authentication, HttpSession session) {
+        // Will code for redirect
+
         if (authentication instanceof OAuth2AuthenticationToken) {
             OAuth2AuthenticationToken oAuth2AuthenticationToken = (OAuth2AuthenticationToken) authentication;
             OAuth2User user = oAuth2AuthenticationToken.getPrincipal();
