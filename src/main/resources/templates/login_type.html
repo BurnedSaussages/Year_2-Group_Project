@@ -11,7 +11,10 @@
 <body>
 <nav th:replace="~{navbar :: navbar}"></nav>
 <main>
-    <div class="header"><p>SIGN IN</p></div>
+    <div class="header">
+        <a href="" class="back"><img th:src="@{/img/back-button.png}" alt="Back button icon" class="back"></a>
+        <p>SIGN IN</p>
+    </div>
     <div class="type-selector">
         <div class="type-card visitor">
             <div class="type-label one">
