@@ -31,6 +31,7 @@ public class VisitorController {
             OAuth2User user = oAuth2AuthenticationToken.getPrincipal();
             String name = user.getAttribute("name");
             String email = user.getAttribute("email");
+            session.setAttribute("email",email);//added email to the session
             // Will code for redirect
             // get the session for the user
             VisitorDetails visitor = (VisitorDetails) session.getAttribute("visitor");

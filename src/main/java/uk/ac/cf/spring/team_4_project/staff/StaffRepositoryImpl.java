@@ -27,10 +27,10 @@ public class StaffRepositoryImpl implements StaffRepository {
                 rs.getString("role")
         );
     }
-
     @Override
-    public Staff getStaff(String email) {
-        String sql = "SELECT * FROM staff WHERE email = ?";
-        return jdbc.queryForObject(sql, staffMapper, email);
+    public boolean ifStaffExists(String email) {
+        String sql = "SELECT COUNT(*) FROM staff WHERE email = ?";
+        Integer count = jdbc.queryForObject(sql, Integer.class, email);
+        return count > 0;
     }
 }

@@ -17,7 +17,12 @@ public class StaffController {
     }
     @GetMapping("/staff/login")
     public String staffLogin(HttpSession session){
-
+        String email = (String) session.getAttribute("email");
+        if(staffService.staffExists(email)){
+            return "/Staff/Homepage";
+        }else{
+            //go to visitor homepage
+        }
         //authetciate staff using google idp or microsoft
         //return token
         //compare token email to see if it matches existing staff email in database
@@ -26,7 +31,7 @@ public class StaffController {
         //option to cancel authetication with re-direct
         return "";
     }
-    @GetMapping("/secured")
+    @GetMapping("/Staff/Homepage")
     public String Secured(){
         return "Hello Secured";
     }

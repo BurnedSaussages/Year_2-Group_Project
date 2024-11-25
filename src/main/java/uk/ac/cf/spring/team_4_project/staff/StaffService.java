@@ -11,7 +11,7 @@ public class StaffService {
     public StaffService(StaffRepository staffRepository) {
         this.staffRepository = staffRepository;
     }
-    public Staff findStaff(String email){
-        return staffRepository.getStaff(email);
+    public Boolean staffExists(String email){
+        return staffRepository.ifStaffExists(email);
     }
 }
