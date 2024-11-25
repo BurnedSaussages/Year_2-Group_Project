@@ -32,7 +32,6 @@ public class VisitorController {
             String name = user.getAttribute("name");
             String email = user.getAttribute("email");
             // Will code for redirect
-
             // get the session for the user
             VisitorDetails visitor = (VisitorDetails) session.getAttribute("visitor");
             // if null (it should be), then will set teh current values for the visitor using the visitor service interface
@@ -44,4 +43,6 @@ public class VisitorController {
         // this returns the request_site_access template
         return "visitors/request_site_access";
     }
+    //new Visitor controller here that take code above and redirects the user to their homepage
+    //can then create the visitor service
 }
