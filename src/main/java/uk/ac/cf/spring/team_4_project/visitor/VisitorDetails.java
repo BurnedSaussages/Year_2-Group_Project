@@ -8,6 +8,7 @@ import java.time.LocalDateTime;
 @Data
 @AllArgsConstructor
 public class VisitorDetails {
+    // These are all the details for the user and will later be used to populate the visitor table in the database
     private String firstname;
     private String surname;
     private String email;
@@ -18,6 +19,7 @@ public class VisitorDetails {
     private Long staff_id;
     private Long site_id;
 
+    // used method overloading here to set teh names, as with gmail, a user doesn't always need to input their surname
     public VisitorDetails(String firstname, String surname, String email) {
         this.firstname = firstname;
         this.surname = surname;
@@ -31,6 +33,7 @@ public class VisitorDetails {
     }
     public VisitorDetails(String firstname, String email) {
         this.firstname = firstname;
+        this.surname = "";
         this.email = email;
         this.organisation = "";
         this.token = "";

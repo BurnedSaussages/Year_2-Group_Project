@@ -13,6 +13,7 @@ public class VisitorServiceImpl implements VisitorService{
 //        System.out.println(name);
 //        System.out.println(email);
 
+        // this is to check whether the user has a surname or not
         String[] name_arr = name.split(" ");
         if (name_arr.length > 1) {
             String name_1 = "";

@@ -17,7 +17,7 @@ import static org.springframework.security.config.Customizer.withDefaults;
 public class SecurityConfig {
 //    @Autowired
 //    private DataSource dataSource;
-
+    // This stores all the url endpoints that will be accessible by all users of the web app
     public static final String[] ENDPOINT_WHITELIST = {
         "/", "/css/**"
     };
@@ -26,8 +26,11 @@ public class SecurityConfig {
         httpSecurity
                 .authorizeHttpRequests(request -> request
                         .requestMatchers(ENDPOINT_WHITELIST).permitAll()
+                        // this will make sure that only users that have not already authenticated with oauth2 can access the authenticate page
                         .requestMatchers("/visitor/authenticate").not().hasAuthority("OIDC_USER")
+                        // this ensures that only users that have authenticated with osuath2 can access the 'request-access' page
                         .requestMatchers("/visitor/request-access").hasAuthority("OIDC_USER"))
+                // this sets the login for oauth2 to the 'authenticate' url and ensures that once they have successfully authenticated, are redirected to the 'request-access' url
                 .oauth2Login(oauth2Login -> oauth2Login
                         .loginPage("/visitor/authenticate")
                         .defaultSuccessUrl("/visitor/request-access"))
