@@ -1,5 +1,5 @@
 package uk.ac.cf.spring.team_4_project.visitor;
-
+import uk.ac.cf.spring.team_4_project.staff.*;
 import jakarta.servlet.http.HttpSession;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.oauth2.client.authentication.OAuth2AuthenticationToken;
@@ -15,9 +15,11 @@ import java.util.Collection;
 @Controller
 public class VisitorController {
     // dependency injection for visitor service code
-    private VisitorService visitorService;
-    public VisitorController(VisitorService aVisitorService) {
+    private final VisitorService visitorService;
+    private final StaffService staffService;
+    public VisitorController(VisitorService aVisitorService, StaffService aStaffService) {
         this.visitorService = aVisitorService;
+        this.staffService = aStaffService;
     }
     // This will take users to the continue with google page
     @GetMapping("/authenticate")
@@ -31,8 +33,9 @@ public class VisitorController {
             OAuth2User user = oAuth2AuthenticationToken.getPrincipal();
             String name = user.getAttribute("name");
             String email = user.getAttribute("email");
-            session.setAttribute("email",email);//added email to the session
-            // Will code for redirect
+            if(staffService.checkStaff(email)){
+                return "/Staff/Homepage";
+            }
             // get the session for the user
             VisitorDetails visitor = (VisitorDetails) session.getAttribute("visitor");
             // if null (it should be), then will set teh current values for the visitor using the visitor service interface
