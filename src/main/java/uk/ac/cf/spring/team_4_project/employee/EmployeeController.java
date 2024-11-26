@@ -1,24 +1,24 @@
-package uk.ac.cf.spring.team_4_project.staff;
+package uk.ac.cf.spring.team_4_project.employee;
 
 import jakarta.servlet.http.HttpSession;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
-public class StaffController {
+public class EmployeeController {
 
-    private final StaffService staffService;
+    private final EmployeeService employeeService;
 
     @Autowired
-    public StaffController(StaffService staffService){
-        this.staffService = staffService;
+    public EmployeeController(EmployeeService employeeService){
+        this.employeeService = employeeService;
     }
     @GetMapping("/staff/login")
     public String staffLogin(HttpSession session){
         String email = (String) session.getAttribute("email");
-        if(staffService.staffExists(email)){
+        if(employeeService.staffExists(email)){
+            System.out.println("In database");
             return "/Staff/Homepage";
         }else{
             //go to visitor homepage
@@ -33,6 +33,6 @@ public class StaffController {
     }
     @GetMapping("/Staff/Homepage")
     public String Secured(){
-        return "Hello Secured";
+        return "Hello this is the staff homepage";
     }
 }
