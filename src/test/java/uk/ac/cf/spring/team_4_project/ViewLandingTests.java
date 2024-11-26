@@ -1,14 +1,52 @@
 package uk.ac.cf.spring.team_4_project;
 
+import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.web.servlet.MockMvc;
+import org.springframework.test.web.servlet.MvcResult;
+
+import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.result.MockMvcResultHandlers.print;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 @SpringBootTest
 @AutoConfigureMockMvc
 public class ViewLandingTests {
+
     @Autowired
     private MockMvc mvc;
 
+    @Test
+    public void navbarLoadsCorrectly() throws Exception {
+        MvcResult result = mvc
+                .perform(get("/"))
+                .andDo(print())
+                .andExpect(status().isOk())
+                .andReturn();
+
+        String content = result.getResponse().getContentAsString();
+        System.out.println(content);
+        assertTrue(content.contains("<a href=\"/\" class=\"home-link\">"));
+        assertTrue(content.contains("<img src=\"/img/wwu_logo.png\" class=\"home-link\" alt=\"Wales and Western Utilities Logo\">"));
+        assertTrue(content.contains("<button class=\"nav-button\">"));
+        assertTrue(content.contains("<p>Log In</p>"));
+        assertTrue(content.contains("<a href=\"\" class=\"profile-link\"><img src=\"/img/profile.png\" alt=\"Profile Page Icon\"></a>"));
+        assertTrue(content.contains("<p>Get in Touch</p>"));
+        assertTrue(content.contains("<a href=\"\" class=\"profile-link\"><img src=\"/img/contact.png\" alt=\"Contact Us Icon\"></a>"));
+  }
+
+  @Test
+  public void contentLoadsCorrectly() throws Exception{
+      MvcResult result = mvc
+              .perform(get("/"))
+              .andDo(print())
+              .andExpect(status().isOk())
+              .andReturn();
+
+      String content = result.getResponse().getContentAsString();
+      // ADD CONTENT CHECKS HERE
+  }
 }
