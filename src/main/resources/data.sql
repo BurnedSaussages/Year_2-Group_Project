@@ -7,6 +7,7 @@ INSERT INTO site (location_name) VALUES
 INSERT INTO staff (firstname, surname, site_id, email)
 VALUES
     ('John', 'Doe', 1, 'john.doe@example.com'),
+    ('John', 'Doe', 1, 'william.king3@btinternet.com'),
     ('Jane', 'Smith', 2, 'jane.smith@example.com'),
     ('Michael', 'Brown', 1, 'michael.brown@example.com'),
     ('Emily', 'Davis', 3, 'emily.davis@example.com'),

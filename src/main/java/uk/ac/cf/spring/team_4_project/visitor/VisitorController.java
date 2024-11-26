@@ -34,7 +34,7 @@ public class VisitorController {
             String name = user.getAttribute("name");
             String email = user.getAttribute("email");
             if(staffService.checkStaff(email)){
-                return "/Staff/Homepage";
+                return "redirect:/Staff/Homepage";
             }
             // get the session for the user
             VisitorDetails visitor = (VisitorDetails) session.getAttribute("visitor");
