@@ -6,10 +6,10 @@
     <title>Example form</title>
     <link rel="icon" th:href="@{/css/wwu_icon.png}" type="image/x-icon">
     <link rel="stylesheet" th:href="@{/css/form_template.css}">
-    <link th:replace="~{navbar :: navbar-styling}">
+    <link th:replace="~{fragments/navbar :: navbar-styling}">
 </head>
 <body>
-    <nav th:replace="~{navbar :: navbar}"></nav>
+    <nav th:replace="~{fragments/navbar :: navbar}"></nav>
     <!-- Form labels should have class "form-label" -->
     <!-- Input boxes should have class "form-input" -->
     <!-- Dropdowns should have class "form-drop" on the select, "form-option" on any options inside -->
