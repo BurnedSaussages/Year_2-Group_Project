@@ -1,20 +1,21 @@
-package uk.ac.cf.spring.team_4_project;
+package uk.ac.cf.spring.team_4_project.visitorApp;
 
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.ModelAndView;
+import uk.ac.cf.spring.team_4_project.User;
 
 import java.util.List;
 import java.util.Objects;
 
 @Controller
-public class MainController {
+public class ProfileController {
     private final ProfileTools profileTools;
-    private final User user;
+    private User user;
 
-    public MainController (ProfileTools profileTools, User user){
+    public ProfileController(ProfileTools profileTools, User user){
         this.profileTools = profileTools;
         this.user = user;
     }
@@ -26,9 +27,9 @@ public class MainController {
 
     @GetMapping("/visitor-app")
     public ModelAndView getProfiles() {
-        if (Objects.equals(user.getRole(), "staff") || Objects.equals(user.getRole(), "manager")){
+        if (Objects.equals(user.getRole(), "STAFF") || Objects.equals(user.getRole(), "MANAGER")){
             ModelAndView modelAndView = new ModelAndView("html/visitorApp");
-            List<Profile> profiles = profileTools.getProfiles();
+            List<Profile> profiles = profileTools.getProfiles(user.getStaffID());
             modelAndView.addObject("profileList", profiles);
             return modelAndView;
         }
@@ -39,7 +40,7 @@ public class MainController {
         ModelAndView modelAndView;
         System.out.println(stringID);
         int visitorID = Integer.parseInt(stringID);
-        List<Profile> profiles = profileTools.getProfiles();
+        List<Profile> profiles = profileTools.getProfiles(user.getStaffID());
         Profile profile = profileTools.getProfileById(visitorID, profiles);
         if (profile == null) {
             return new ModelAndView("redirect:/visitor-app");
@@ -47,7 +48,7 @@ public class MainController {
         if (!Objects.equals(profile.getVisitorID(), "0")) {
             if ("approve".equals(action)) {
                 System.out.println("Approved profile: " + profile.getName());
-                profileTools.acceptProfile(user.getStaffID(), visitorID);
+                profileTools.acceptProfile(visitorID);
             } else if ("deny".equals(action)) {
                 System.out.println("Denied profile: " + profile.getName());
                 profileTools.deleteProfile(visitorID);

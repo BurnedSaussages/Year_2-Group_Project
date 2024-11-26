@@ -1,4 +1,4 @@
-package uk.ac.cf.spring.team_4_project;
+package uk.ac.cf.spring.team_4_project.visitorApp;
 
 import lombok.AllArgsConstructor;
 import lombok.Data;

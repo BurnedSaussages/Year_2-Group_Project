@@ -1,4 +1,4 @@
-package uk.ac.cf.spring.team_4_project;
+package uk.ac.cf.spring.team_4_project.visitorApp;
 
 import jakarta.websocket.OnError;
 import org.springframework.jdbc.core.JdbcTemplate;
@@ -16,17 +16,17 @@ public class ProfileToolsImp implements ProfileTools {
     }
 
     @Override
-    public List<Profile> getProfiles() {
+    public List<Profile> getProfiles(int staffID) {
         String sql = "SELECT visitor_id, CONCAT(firstname, ' ', surname) AS name, organisation, email " +
                 "FROM visitors " +
-                "WHERE authorisation = 0";
+                "WHERE authorisation = 0 AND staff_id = ?";
         RowMapper<Profile> profileMapper = (rs, rowNum) -> new Profile(
                 rs.getInt("visitor_ID"),
                 rs.getString("name"),
                 rs.getString("organisation"),
                 rs.getString("email")
         );
-        return jdbc.query(sql, profileMapper);
+        return jdbc.query(sql, profileMapper, staffID);
     }
 
     @Override
@@ -46,10 +46,10 @@ public class ProfileToolsImp implements ProfileTools {
     }
 
     @Override
-    public void acceptProfile(int staffID, int visitorID) {
-        String sql = "UPDATE visitors SET authorisation = 1, staff_id = ? WHERE visitor_id = ?";
+    public void acceptProfile(int visitorID) {
+        String sql = "UPDATE visitors SET authorisation = 1 WHERE visitor_id = ?";
         System.out.println(sql);
-        jdbc.update(sql, staffID, visitorID);
+        jdbc.update(sql, visitorID);
     }
 
     @Override
@@ -68,9 +68,9 @@ public class ProfileToolsImp implements ProfileTools {
     }
 
     @Override
-    public int sqlReturnInt(String sql, Object args) {
+    public int sqlReturnInt(String sql) {
         try {
-            return jdbc.queryForObject(sql, Integer.class, args);
+            return jdbc.queryForObject(sql, Integer.class);
         } catch (Exception e) {
             System.err.println("Error executing SQL: " + e.getMessage());
             return 2;

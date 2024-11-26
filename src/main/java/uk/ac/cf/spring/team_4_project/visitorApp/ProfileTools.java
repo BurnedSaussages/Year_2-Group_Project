@@ -1,19 +1,19 @@
-package uk.ac.cf.spring.team_4_project;
+package uk.ac.cf.spring.team_4_project.visitorApp;
 
 import java.util.List;
 
 public interface ProfileTools {
-    List<Profile> getProfiles();
+    List<Profile> getProfiles(int staffID);
 
     Profile getProfileById(int ID, List<Profile> profiles);
 
     void deleteProfile(int visitorID);
 
-    void acceptProfile(int staffID, int visitorID);
+    void acceptProfile(int visitorID);
 
     int countUnauthVisitors();
 
     void executeSql(String sql);
 
-    int sqlReturnInt(String sql, Object args);
+    int sqlReturnInt(String sql);
 }
