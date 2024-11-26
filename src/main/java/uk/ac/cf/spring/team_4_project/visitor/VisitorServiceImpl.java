@@ -8,11 +8,13 @@ import java.util.List;
 
 @Service
 public class VisitorServiceImpl implements VisitorService{
+    private VisitorRepository visitorRepository;
+    public VisitorServiceImpl(VisitorRepository aVisitorRepository) {
+        this.visitorRepository = aVisitorRepository;
+    }
+
+    @Override
     public void addInitDetails(VisitorDetails visitor, String name, String email) {
-
-//        System.out.println(name);
-//        System.out.println(email);
-
         // this is to check whether the user has a surname or not
         String[] name_arr = name.split(" ");
         if (name_arr.length > 1) {
@@ -28,14 +30,12 @@ public class VisitorServiceImpl implements VisitorService{
                 iterations++;
             }
             visitor.setInitDetails(name_1, name_2, email);
-
-
         } else {
             visitor.setInitDetails(name, email);
         }
-
-
-
-
+    }
+    @Override
+    public void addVisitor(VisitorDetails visitor) {
+        visitorRepository.addVisitor(visitor);
     }
 }

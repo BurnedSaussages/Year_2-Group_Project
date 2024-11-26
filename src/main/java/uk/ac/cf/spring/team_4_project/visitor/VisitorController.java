@@ -54,6 +54,7 @@ public class VisitorController {
     public ModelAndView completeVisitorRequest(@ModelAttribute VisitorDetails visitor) {
         System.out.println(visitor);
         ModelAndView modelAndView = new ModelAndView("redirect:/");
+        visitorService.addVisitor(visitor);
         return modelAndView;
     }
 }
