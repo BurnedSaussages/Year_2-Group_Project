@@ -21,14 +21,17 @@ public class ViewLandingTests {
 
     @Test
     public void navbarLoadsCorrectly() throws Exception {
+        // Given
         MvcResult result = mvc
                 .perform(get("/"))
                 .andDo(print())
                 .andExpect(status().isOk())
                 .andReturn();
 
+        // When
         String content = result.getResponse().getContentAsString();
-        System.out.println(content);
+
+        // Then
         assertTrue(content.contains("<a href=\"/\" class=\"home-link\">"));
         assertTrue(content.contains("<img src=\"/img/wwu_logo.png\" class=\"home-link\" alt=\"Wales and Western Utilities Logo\">"));
         assertTrue(content.contains("<button class=\"nav-button\">"));
@@ -40,13 +43,36 @@ public class ViewLandingTests {
 
   @Test
   public void contentLoadsCorrectly() throws Exception{
+      // Given
       MvcResult result = mvc
               .perform(get("/"))
               .andDo(print())
               .andExpect(status().isOk())
               .andReturn();
 
+      // When
       String content = result.getResponse().getContentAsString();
-      // ADD CONTENT CHECKS HERE
+
+      // Then
+      assertTrue(content.contains("<div class=\"left\">"));
+      assertTrue(content.contains("<h1 class=\"welcome-title\">WELCOME!</h1>"));
+      assertTrue(content.contains("<p class=\"welcome-text\">"));
+      assertTrue(content.contains("<button class=\"button-anim\">"));
+      assertTrue(content.contains("<div class=\"right\"></div>"));
+  }
+  @Test
+  public void faviconLoadsCorrectly() throws Exception{
+      // Given
+      MvcResult result = mvc
+              .perform(get("/"))
+              .andDo(print())
+              .andExpect(status().isOk())
+              .andReturn();
+
+      // When
+      String content = result.getResponse().getContentAsString();
+
+      // Then
+      assertTrue(content.contains("<link rel=\"icon\" href=\"/img/wwu_icon.png\" type=\"image/x-icon\">"));
   }
 }
