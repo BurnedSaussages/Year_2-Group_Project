@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <title>Request Form</title>
+    <link rel="stylesheet" th:href="@{/css/request_access.css}">
 </head>
 <body>
 <h1 hidden>Success!</h1>
@@ -10,24 +11,24 @@
     <form th:action="@{/visitor/request-access}" th:method="post" th:object="${visitorDetails}">
         <div>
             <label th:for="*{firstname}">Firstname</label>
-            <input th:field="*{firstname}" type="text" placeholder="Firstname">
+            <input class="no_edit_input" th:field="*{firstname}" type="text" readonly placeholder="Firstname">
         </div>
         <div>
             <label th:for="*{surname}">Surname</label>
-            <input th:field="*{surname}" type="text" placeholder="Surname">
+            <input class="no_edit_input" th:field="*{surname}" type="text" readonly placeholder="Surname">
         </div>
         <div>
             <label th:for="*{email}">Email</label>
-            <input th:field="*{email}" type="text" placeholder="Email">
+            <input class="no_edit_input" th:field="*{email}" type="text" readonly placeholder="Email">
         </div>
         <div>
             <label th:for="*{organisation}">Organisation</label>
             <input th:field="*{organisation}" type="text" placeholder="Organisation">
         </div>
-        <div>
-            <label th:for="*{token}">Token</label>
-            <input th:field="*{token}" type="text" placeholder="Token">
-        </div>
+<!--        <div>-->
+<!--            <label th:for="*{token}">Token</label>-->
+<!--            <input th:field="*{token}" type="text" placeholder="Token">-->
+<!--        </div>-->
         <div>
             <label th:for="*{start_time}">Start time</label>
             <input th:field="*{start_time}" type="datetime-local" placeholder="Start time">
@@ -37,16 +38,21 @@
             <input th:field="*{end_time}" type="datetime-local" placeholder="End time">
         </div>
         <div>
-            <label th:for="*{staff_id}">staff_id</label>
-            <input th:field="*{staff_id}" type="text" placeholder="staff_id">
-        </div>
-        <div>
             <label th:for="*{site_id}">site_id</label>
-            <input th:field="*{site_id}" type="text" placeholder="site_id">
+            <select th:field="*{site_id}">
+                <option th:value="${site[0]}" th:each="site : ${sites}" th:text="${site[1]}" ></option>
+            </select>
+<!--            <input th:field="*{site_id}" type="text" placeholder="site_id">-->
         </div>
+<!--        <div>-->
+<!--            <label th:for="*{staff_id}">staff_id</label>-->
+<!--            <input th:field="*{staff_id}" type="text" placeholder="staff_id">-->
+<!--        </div>-->
         <button type="submit">Submit</button>
     </form>
+<!--    <div th:each="site:${sites}">-->
+<!--        <div th:text="${site}"></div>-->
+<!--    </div>-->
 </div>
-
 </body>
 </html>

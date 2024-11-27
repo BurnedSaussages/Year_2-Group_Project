@@ -4,6 +4,7 @@ import org.springframework.stereotype.Service;
 
 import java.lang.reflect.Array;
 import java.util.Arrays;
+import java.util.Collection;
 import java.util.List;
 
 @Service
@@ -38,4 +39,13 @@ public class VisitorServiceImpl implements VisitorService{
     public void addVisitor(VisitorDetails visitor) {
         visitorRepository.addVisitor(visitor);
     }
+    @Override
+    public List getSites() {
+        return visitorRepository.getSites();
+    }
+    // code for if client wants visitors to be able to pick staff members
+//    @Override
+//    public List getStaff(Long id) {
+//        return visitorRepository.getStaff(id);
+//    }
 }

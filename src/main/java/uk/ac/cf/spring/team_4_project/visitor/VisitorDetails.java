@@ -1,5 +1,6 @@
 package uk.ac.cf.spring.team_4_project.visitor;
 
+import jakarta.validation.constraints.NotEmpty;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 
@@ -12,6 +13,7 @@ public class VisitorDetails {
     private String firstname;
     private String surname;
     private String email;
+    @NotEmpty(message = "Organisation must not be empty")
     private String organisation;
     private String token; // not sure what to do about this yet - how to implement, as it will be used for the qr code
     private LocalDateTime start_time;
@@ -19,9 +21,9 @@ public class VisitorDetails {
     private Long staff_id;
     private Long site_id;
 
-    // used method overloading here to set teh names, as with gmail, a user doesn't always need to input their surname
+    // used method overloading here to set the names, as with gmail, a user doesn't always need to input their surname
     public VisitorDetails() {
-        this("", "", "", "", "", LocalDateTime.now(), LocalDateTime.now(), 0L, 0L);
+        this("", "", "", "", "", LocalDateTime.now(), LocalDateTime.now(), 1L, 0L);
     }
     public void setInitDetails(String firstname, String surname, String email) {
         this.firstname = firstname;

@@ -13,6 +13,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.servlet.ModelAndView;
 
 import java.util.Collection;
+import java.util.List;
 
 @RequestMapping("/visitor")
 @Controller
@@ -39,13 +40,17 @@ public class VisitorController {
             String email = user.getAttribute("email");
             // get the session for the user
             VisitorDetails visitor = (VisitorDetails) session.getAttribute("visitor");
-            // if null (it should be), then will set teh current values for the visitor using the visitor service interface
+            // if null (it should be), then will set the current values for the visitor using the visitor service interface
             if (visitor == null) {
                 visitor = new VisitorDetails();
                 visitorService.addInitDetails(visitor, name, email);
                 session.setAttribute("visitor", visitor);
             }
+            List sites = visitorService.getSites();
+//            System.out.println(visitorService.getSites());
+//            System.out.println(visitorService.getStaff(4L));  -- This will not work currently
             modelAndView.addObject("visitorDetails", visitor);
+            modelAndView.addObject("sites", sites);
         }
         // this returns the request_site_access template
         return modelAndView;

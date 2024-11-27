@@ -4,6 +4,11 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.RowMapper;
 import org.springframework.stereotype.Repository;
 
+import java.util.Collection;
+import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
+
 @Repository
 public class VisitorRepositoryImpl implements VisitorRepository {
     private JdbcTemplate jdbc;
@@ -13,7 +18,6 @@ public class VisitorRepositoryImpl implements VisitorRepository {
         this.jdbc = jdbc;
         setVisitorDetailsRowMapper();
     }
-
     private void setVisitorDetailsRowMapper() {
         visitorDetailsRowMapper = (rs, rowNum) ->  new VisitorDetails(
                 rs.getString("firstname"),
@@ -26,7 +30,6 @@ public class VisitorRepositoryImpl implements VisitorRepository {
                 rs.getLong("staff_id"),
                 rs.getLong("site_id"));
     }
-
     public void addVisitor(VisitorDetails visitor) {
         String sql = "INSERT INTO visitors" + "(firstname, surname, email, organisation, token, start_time, end_time, staff_id, site_id)" +
                 "VALUES(?,?,?,?,?,?,?,?,?)";
@@ -41,4 +44,15 @@ public class VisitorRepositoryImpl implements VisitorRepository {
                 visitor.getStaff_id(),
                 visitor.getSite_id());
     }
+    public List getSites() {
+        String sql = "SELECT * FROM site";
+        List<Map<String, Object>> sites = jdbc.queryForList(sql);
+        return sites.stream().map(site -> List.of(site.get("site_id"), site.get("location_name")))
+                .collect(Collectors.toList());
+    }
+    // code for if client wants visitors to be able to pick staff members
+//    public List getStaff(Long id) {
+//        String sql = "SELECT CONCAT(firstname, ' ', surname) AS 'name' FROM staff WHERE site_id = ?";
+//        return jdbc.queryForList(sql, String.class, id);
+//    }
 }
