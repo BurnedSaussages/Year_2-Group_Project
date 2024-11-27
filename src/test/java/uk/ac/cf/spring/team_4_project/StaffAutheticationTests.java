@@ -1,8 +1,8 @@
 package uk.ac.cf.spring.team_4_project;
 
-import jakarta.servlet.http.HttpSession;
-import org.junit.jupiter.api.BeforeEach;
+
 import org.junit.jupiter.api.Test;
+import java.util.Collections;
 import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -16,8 +16,6 @@ import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 import uk.ac.cf.spring.team_4_project.staff.StaffService;
 import uk.ac.cf.spring.team_4_project.visitor.VisitorController;
 import uk.ac.cf.spring.team_4_project.visitor.VisitorService;
-
-
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.Mockito.*;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
@@ -30,6 +28,7 @@ public class StaffAutheticationTests {
 
     @Autowired
     private MockMvc mockMvc;
+
     @Mock
     private StaffService staffService;
     @Test
@@ -46,6 +45,25 @@ public class StaffAutheticationTests {
 
         assertTrue(content.contains("<h1>Welcome to the Staff Homepage!</h1>"));
     }
-    
-
+    @Test
+    @WithMockUser(username = "W", password="K")
+    public void getForbiddenWhenAuthorityIsNotCorrect() throws Exception {
+        MvcResult result = mockMvc
+                .perform(get("/visitor/request-access"))
+                .andDo(print())
+                .andExpect(status().isForbidden())
+                .andReturn();
+    }
+    /*
+    @Test
+    @WithMockUser(roles = {"STAFF"})
+    public void checkUserIsStaffMember() throws Exception {
+        String email = "123@example.com";
+        when(staffService.checkStaff(email)).thenReturn(true);
+        mockMvc.perform(get("/visitor/request-access"))
+                .andExpect(status().is3xxRedirection()) // Expect redirection
+                .andExpect(redirectedUrl("/staff/homepage"));
+    }
+    */
+    //dont know how to do this test without passing in oauth demo tokens
 }
