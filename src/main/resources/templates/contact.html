@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Page</title>
+    <link rel="icon" th:href="@{/img/wwu_icon.png}" type="image/x-icon">
+    <link rel="stylesheet" th:href="@{/css/contact.css}">
+    <link th:replace="~{fragments/navbar :: navbar-styling}">
+</head>
+<body>
+<nav th:replace="~{fragments/navbar :: navbar}"></nav>
+<main>
+    <div class="left"></div>
+    <div class="right">
+        <div class="contact-details">
+            <h1 class="contact-title">GET IN TOUCH</h1>
+            <p>Problems? Let us know and we'd be happy to lend a hand.</p>
+        </div>
+        <div class="contact-cards">
+            <div class="contact-card">
+                <img th:src="@{/img/phone.png}" alt="Phone icon" class="contact-icon">
+                <p>0800 912 2999</p>
+            </div>
+            <div class="contact-card">
+                <img th:src="@{/img/email.png}" alt="Email icon" class="contact-icon">
+                <p>enquiries@wwutilities.co.uk</p>
+            </div>
+            <div class="contact-card">
+                <img th:src="@{/img/location.png}" alt="Location icon" class="contact-icon">
+                <p>Wales and West House, NP10 8FZ</p>
+            </div>
+        </div>
+    </div>
+</main>
+</body>
