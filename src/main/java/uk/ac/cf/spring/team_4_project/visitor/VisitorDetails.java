@@ -35,27 +35,4 @@ public class VisitorDetails {
         this.firstname = firstname;
         this.email = email;
     }
-
-//    public VisitorDetails(String firstname, String surname, String email) {
-//        this.firstname = firstname;
-//        this.surname = surname;
-//        this.email = email;
-//        this.organisation = "";
-//        this.token = "";
-//        this.start_time = LocalDateTime.now();
-//        this.end_time = LocalDateTime.now();
-//        this.staff_id = 0L;
-//        this.site_id = 0L;
-//    }
-//    public VisitorDetails(String firstname, String email) {
-//        this.firstname = firstname;
-//        this.surname = "";
-//        this.email = email;
-//        this.organisation = "";
-//        this.token = "";
-//        this.start_time = LocalDateTime.now();
-//        this.end_time = LocalDateTime.now();
-//        this.staff_id = 0L;
-//        this.site_id = 0L;
-//    }
 }
