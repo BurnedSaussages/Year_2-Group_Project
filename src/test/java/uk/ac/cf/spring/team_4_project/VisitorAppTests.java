@@ -70,7 +70,7 @@ public class VisitorAppTests {
 
     @Test
     public void databaseCountMatchesVisitorForms() throws Exception {
-        int dbCount = profileTools.countUnauthVisitors();
+        int dbCount = profileTools.countUnauthVisitors(user.getStaffID());
         int formCount = getVisitorFormCount();
         assertEquals(dbCount, formCount);
     }
@@ -110,7 +110,7 @@ public class VisitorAppTests {
                 .andExpect(status().isOk());
         int updatedCount = getVisitorFormCount();
         assertEquals(initialCount - 1, updatedCount);
-    }
+     }
 
     private int getVisitorFormCount() throws Exception {
         MvcResult result = mvc.perform(get("/visitor-app"))

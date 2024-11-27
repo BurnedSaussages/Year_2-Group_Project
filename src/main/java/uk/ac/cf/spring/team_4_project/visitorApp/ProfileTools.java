@@ -11,7 +11,7 @@ public interface ProfileTools {
 
     void acceptProfile(int visitorID);
 
-    int countUnauthVisitors();
+    int countUnauthVisitors(int staffID);
 
     void executeSql(String sql);
 
