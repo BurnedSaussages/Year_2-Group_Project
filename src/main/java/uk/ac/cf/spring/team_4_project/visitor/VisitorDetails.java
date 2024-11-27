@@ -1,6 +1,6 @@
 package uk.ac.cf.spring.team_4_project.visitor;
 
-import jakarta.validation.constraints.NotEmpty;
+import jakarta.validation.constraints.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 
@@ -16,7 +16,11 @@ public class VisitorDetails {
     @NotEmpty(message = "Organisation must not be empty")
     private String organisation;
     private String token; // not sure what to do about this yet - how to implement, as it will be used for the qr code
+    @Future(message = "Cannot set a time in the past")
+    @NotNull(message = "Must choose a date to continue")
     private LocalDateTime start_time;
+    @Future(message = "Cannot set a time in the past")
+    @NotNull(message = "Must choose a date to continue")
     private LocalDateTime end_time;
     private Long staff_id;
     private Long site_id;

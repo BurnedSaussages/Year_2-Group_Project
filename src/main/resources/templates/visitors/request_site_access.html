@@ -4,6 +4,10 @@
     <meta charset="UTF-8">
     <title>Request Form</title>
     <link rel="stylesheet" th:href="@{/css/request_access.css}">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+          rel=stylesheet
+          integrity="sha384-9ndCyUaIbzAi2FUVXJi0CjmCapSmO7SnpJef0486qhLnuZ2cdeRhO02iuK6FUUVM"
+          crossorigin="anonymous">
 </head>
 <body>
 <h1 hidden>Success!</h1>
@@ -24,6 +28,7 @@
         <div>
             <label th:for="*{organisation}">Organisation</label>
             <input th:field="*{organisation}" type="text" placeholder="Organisation">
+            <div class="alert alert-warning" th:error="*{organisation}" th:if="${#fields.hasErrors('organisation')}">Must enter organisation</div>
         </div>
 <!--        <div>-->
 <!--            <label th:for="*{token}">Token</label>-->
@@ -32,10 +37,12 @@
         <div>
             <label th:for="*{start_time}">Start time</label>
             <input th:field="*{start_time}" type="datetime-local" placeholder="Start time">
+            <div class="alert alert-warning" th:error="*{start_time}" th:if="${#fields.hasErrors('start_time')}">Must enter date that is in the future</div>
         </div>
         <div>
             <label th:for="*{end_time}">End time</label>
             <input th:field="*{end_time}" type="datetime-local" placeholder="End time">
+            <div class="alert alert-warning" th:error="*{end_time}" th:if="${#fields.hasErrors('end_time')}">Must enter date that is in the future</div>
         </div>
         <div>
             <label th:for="*{site_id}">site_id</label>
@@ -54,5 +61,8 @@
 <!--        <div th:text="${site}"></div>-->
 <!--    </div>-->
 </div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-geWF76RCwLtnZ8qwWowPQNguL3RmwHVBC9FhGdlKrxdiJJigb/j/68SIy3Te4Bkz"
+        crossorigin="anonymous"></script>
 </body>
 </html>
