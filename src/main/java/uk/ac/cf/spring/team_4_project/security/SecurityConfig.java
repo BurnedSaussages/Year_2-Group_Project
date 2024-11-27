@@ -31,6 +31,7 @@ public class SecurityConfig {
                         // this ensures that only users that have authenticated with osuath2 can access the 'request-access' page
                         .requestMatchers("/visitor/request-access").hasAuthority("OIDC_USER")
                         .requestMatchers("/staff/homepage").authenticated())
+                        // ensures a staff member is authenticated to access the homepage
                 // this sets the login for oauth2 to the 'authenticate' url and ensures that once they have successfully authenticated, are redirected to the 'request-access' url
                 .oauth2Login(oauth2Login -> oauth2Login
                         .loginPage("/visitor/authenticate")

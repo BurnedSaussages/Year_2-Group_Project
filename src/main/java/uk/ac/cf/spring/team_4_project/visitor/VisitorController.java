@@ -35,7 +35,7 @@ public class VisitorController {
             String email = user.getAttribute("email");
             if(staffService.checkStaff(email)){
                 return "redirect:/staff/homepage";
-            }
+            }//checks if oauth token with the authenticated user email mathces an email in the staff database
             // get the session for the user
             VisitorDetails visitor = (VisitorDetails) session.getAttribute("visitor");
             // if null (it should be), then will set teh current values for the visitor using the visitor service interface

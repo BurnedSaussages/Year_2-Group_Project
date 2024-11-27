@@ -44,7 +44,7 @@ public class StaffAutheticationTests {
         String content = result.getResponse().getContentAsString();
 
         assertTrue(content.contains("<h1>Welcome to the Staff Homepage!</h1>"));
-    }
+    } //Testing that the redirect works when the staff is authenticated
     @Test
     @WithMockUser(username = "W", password="K")
     public void getForbiddenWhenAuthorityIsNotCorrect() throws Exception {
@@ -53,7 +53,7 @@ public class StaffAutheticationTests {
                 .andDo(print())
                 .andExpect(status().isForbidden())
                 .andReturn();
-    }
+    }//testing the redirect works if authority is not granted
     /*
     @Test
     @WithMockUser(roles = {"STAFF"})

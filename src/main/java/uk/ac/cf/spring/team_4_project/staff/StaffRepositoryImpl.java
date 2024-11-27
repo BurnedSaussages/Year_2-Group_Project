@@ -28,5 +28,5 @@ public class StaffRepositoryImpl implements StaffRepository {
         String sql = "SELECT COUNT(*) FROM staff WHERE email = ?";
         Integer count = jdbc.queryForObject(sql, Integer.class, email);
         return count > 0;
-    }
+    }//checks whether that email is in the database and returns true if they are
 }
