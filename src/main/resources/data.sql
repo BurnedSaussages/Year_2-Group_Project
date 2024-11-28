@@ -2,10 +2,10 @@
 USE team_4_project_db;
 
 # Site temp data
-INSERT INTO site (location_name) VALUES ('Cardiff');
+INSERT INTO site (location_name) VALUES ('Swansea');
 INSERT INTO site (location_name) VALUES ('Solihull');
 INSERT INTO site (location_name) VALUES ('Hampton in arden');
-INSERT INTO site (location_name) VALUES ('Swansea');
+INSERT INTO site (location_name) VALUES ('Cardiff');
 INSERT INTO site (location_name) VALUES ('Aberystwyth');
 
 # Staff temp data
