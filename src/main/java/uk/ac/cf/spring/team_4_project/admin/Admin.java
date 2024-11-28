@@ -1,17 +1,17 @@
-package uk.ac.cf.spring.team_4_project.employee;
+package uk.ac.cf.spring.team_4_project.admin;
 
 import lombok.AllArgsConstructor;
 import lombok.Data;
 
 @Data
 @AllArgsConstructor
-public class Staff {
+public class Admin {
     private String FirstName;
     private String LastName;
     private String Email;
     private Long site;
 
-    public Staff() {
+    public Admin() {
         this("", "", "", 0L);
     }
 }

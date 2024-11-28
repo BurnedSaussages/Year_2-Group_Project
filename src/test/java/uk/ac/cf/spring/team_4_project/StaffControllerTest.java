@@ -7,11 +7,10 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.mock.mockito.MockBean;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.MvcResult;
-import uk.ac.cf.spring.team_4_project.employee.StaffRepository;
-import uk.ac.cf.spring.team_4_project.employee.Staff;
+import uk.ac.cf.spring.team_4_project.admin.AdminRepository;
+import uk.ac.cf.spring.team_4_project.admin.Admin;
 
 import static org.junit.jupiter.api.Assertions.assertTrue;
-import static org.mockito.BDDMockito.given;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.result.MockMvcResultHandlers.print;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
@@ -26,12 +25,12 @@ public class StaffControllerTest {
     private MockMvc mvc;
 
     @MockBean
-    private StaffRepository staffRepository;
+    private AdminRepository staffRepository;
 
     @Test
     public void shouldGetOneItem() throws Exception {
 
-        Staff staff = new Staff("John", "Doe", "Doe@gmail.com", 2L);
+        Admin staff = new Admin("John", "Doe", "Doe@gmail.com", 2L);
 
 
         MvcResult result = mvc

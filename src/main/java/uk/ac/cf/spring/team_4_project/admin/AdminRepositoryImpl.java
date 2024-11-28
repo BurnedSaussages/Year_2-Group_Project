@@ -1,19 +1,19 @@
-package uk.ac.cf.spring.team_4_project.employee;
+package uk.ac.cf.spring.team_4_project.admin;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.RowMapper;
 import org.springframework.stereotype.Repository;
 
 @Repository
-public class StaffRepositoryImpl implements StaffRepository{
+public class AdminRepositoryImpl implements AdminRepository {
     private final JdbcTemplate jdbc;
-    private RowMapper<Staff> staffMapper;
-    public StaffRepositoryImpl(JdbcTemplate aJdbc) {
+    private RowMapper<Admin> staffMapper;
+    public AdminRepositoryImpl(JdbcTemplate aJdbc) {
         this.jdbc = aJdbc;
         setStaffMapper();
     }
 
     private void setStaffMapper() {
-        staffMapper = (rs, i) -> new Staff(
+        staffMapper = (rs, i) -> new Admin(
                 rs.getString("firstName"),
                 rs.getString("lastName"),
                 rs.getString("email"),
@@ -21,10 +21,10 @@ public class StaffRepositoryImpl implements StaffRepository{
         );
     }
     @Override
-    public void save(Staff aStaff) { //function is called when data is saved
+    public void save(Admin aStaff) { //function is called when data is saved
        insert(aStaff);
     }
-    private void insert(Staff aStaff) { //insterts data into the database
+    private void insert(Admin aStaff) { //insterts data into the database
         String staffInsertSQL =
                 "insert into staff " +
                         "(firstname,surname,site_id,email)" +

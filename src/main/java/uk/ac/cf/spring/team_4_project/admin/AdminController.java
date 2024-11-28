@@ -1,4 +1,4 @@
-package uk.ac.cf.spring.team_4_project.employee;
+package uk.ac.cf.spring.team_4_project.admin;
 
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -12,10 +12,10 @@ import org.springframework.web.servlet.ModelAndView;
 
 
 @Controller
-public class StaffController {
-    private StaffService staffService;
+public class AdminController {
+    private AdminService staffService;
 
-    public StaffController(StaffService staffService) {
+    public AdminController(AdminService staffService) {
         this.staffService = staffService;
     }
 
@@ -23,12 +23,12 @@ public class StaffController {
     @GetMapping("/newStaff")
     public ModelAndView showForm() {
         ModelAndView mv = new ModelAndView("newStaffFormTH");
-        mv.addObject("staff", new Staff()); // public Employee class
+        mv.addObject("staff", new Admin()); // public Employee class
         return mv;  // This will return the Thymeleaf template
     }
 
     @PostMapping("/newStaff")
-    public ModelAndView submitForm(@ModelAttribute Staff staff, BindingResult result, Model model) {
+    public ModelAndView submitForm(@ModelAttribute Admin staff, BindingResult result, Model model) {
         // Handle employee object, save to database, etc.
         ModelAndView modelAndView;
         if (result.hasErrors()) {
