@@ -1,1 +1,40 @@
+#main_detail_container {
+    margin-top: 150px;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+}
+#set_details, #unset_details {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+.detail_container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    margin: 5px;
+}
+.detail_label {
+    font-size: small;
+}
+.no_edit_input {
+    border-style: none;
+    text-align: center;
+    font-weight: 500;
+}
+.edit_input {
+    border-radius: 20px;
+    border-style: solid;
+    border-color: black;
+    border-width: 1px;
+}
+.no_edit_input, .edit_input {
+    padding-top: 2px;
+    padding-bottom: 2px;
+    padding-left: 6px;
+    padding-right: 6px;
+}
 

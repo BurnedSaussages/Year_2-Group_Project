@@ -13,49 +13,57 @@
 <h1 hidden>Success!</h1>
 <div>
     <form th:action="@{/visitor/request-access}" th:method="post" th:object="${visitorDetails}">
-        <div>
-            <label th:for="*{firstname}">Firstname</label>
-            <input class="no_edit_input" th:field="*{firstname}" type="text" readonly placeholder="Firstname">
+        <div id="main_detail_container">
+            <div id="set_details">
+                <div class="detail_container">
+                    <label class="detail_label" th:for="*{firstname}">Firstname</label>
+                    <input class="no_edit_input" th:field="*{firstname}" type="text" readonly placeholder="Firstname">
+                </div>
+                <div class="detail_container">
+                    <label class="detail_label" th:for="*{surname}">Surname</label>
+                    <input class="no_edit_input" th:field="*{surname}" type="text" readonly placeholder="Surname">
+                </div>
+                <div class="detail_container">
+                    <label class="detail_label" th:for="*{email}">Email</label>
+                    <input class="no_edit_input" th:field="*{email}" type="text" readonly placeholder="Email">
+                </div>
+            </div>
+            <div id="unset_details">
+                <div class="detail_container">
+                    <label class="detail_label" th:for="*{organisation}">Organisation</label>
+                    <input class="edit_input" th:field="*{organisation}" type="text" placeholder="Organisation">
+                    <div class="alert alert-warning" th:error="*{organisation}" th:if="${#fields.hasErrors('organisation')}">Must enter organisation</div>
+                </div>
+        <!--        <div>-->
+        <!--            <label th:for="*{token}">Token</label>-->
+        <!--            <input th:field="*{token}" type="text" placeholder="Token">-->
+        <!--        </div>-->
+                <div class="detail_container">
+                    <label class="detail_label" th:for="*{start_time}">Start time</label>
+                    <input class="edit_input" th:field="*{start_time}" type="datetime-local" placeholder="Start time">
+                    <div class="alert alert-warning" th:error="*{start_time}" th:if="${#fields.hasErrors('start_time')}">Must enter date that is in the future</div>
+                </div>
+                <div class="detail_container">
+                    <label class="detail_label" th:for="*{end_time}">End time</label>
+                    <input class="edit_input" th:field="*{end_time}" type="datetime-local" placeholder="End time">
+                    <div class="alert alert-warning" th:error="*{end_time}" th:if="${#fields.hasErrors('end_time')}">Must enter date that is in the future</div>
+                </div>
+                <div class="detail_container">
+                    <label class="detail_label" th:for="*{site_id}">Location</label>
+                    <select class="edit_input" th:field="*{site_id}">
+                        <option value="0">Select Location</option>
+                        <option th:value="${site[0]}" th:each="site : ${sites}" th:text="${site[1]}" ></option>
+                    </select>
+                    <div class="alert alert-warning" th:error="*{site_id}" th:if="${#fields.hasErrors('site_id')}">Please select a valid Location</div>
+        <!--            <input th:field="*{site_id}" type="text" placeholder="site_id">-->
+                </div>
+        <!--        <div>-->
+        <!--            <label th:for="*{staff_id}">staff_id</label>-->
+        <!--            <input th:field="*{staff_id}" type="text" placeholder="staff_id">-->
+        <!--        </div>-->
+                <button class="btn btn-light btn-sm" type="submit">Submit</button>
+            </div>
         </div>
-        <div>
-            <label th:for="*{surname}">Surname</label>
-            <input class="no_edit_input" th:field="*{surname}" type="text" readonly placeholder="Surname">
-        </div>
-        <div>
-            <label th:for="*{email}">Email</label>
-            <input class="no_edit_input" th:field="*{email}" type="text" readonly placeholder="Email">
-        </div>
-        <div>
-            <label th:for="*{organisation}">Organisation</label>
-            <input th:field="*{organisation}" type="text" placeholder="Organisation">
-            <div class="alert alert-warning" th:error="*{organisation}" th:if="${#fields.hasErrors('organisation')}">Must enter organisation</div>
-        </div>
-<!--        <div>-->
-<!--            <label th:for="*{token}">Token</label>-->
-<!--            <input th:field="*{token}" type="text" placeholder="Token">-->
-<!--        </div>-->
-        <div>
-            <label th:for="*{start_time}">Start time</label>
-            <input th:field="*{start_time}" type="datetime-local" placeholder="Start time">
-            <div class="alert alert-warning" th:error="*{start_time}" th:if="${#fields.hasErrors('start_time')}">Must enter date that is in the future</div>
-        </div>
-        <div>
-            <label th:for="*{end_time}">End time</label>
-            <input th:field="*{end_time}" type="datetime-local" placeholder="End time">
-            <div class="alert alert-warning" th:error="*{end_time}" th:if="${#fields.hasErrors('end_time')}">Must enter date that is in the future</div>
-        </div>
-        <div>
-            <label th:for="*{site_id}">site_id</label>
-            <select th:field="*{site_id}">
-                <option th:value="${site[0]}" th:each="site : ${sites}" th:text="${site[1]}" ></option>
-            </select>
-<!--            <input th:field="*{site_id}" type="text" placeholder="site_id">-->
-        </div>
-<!--        <div>-->
-<!--            <label th:for="*{staff_id}">staff_id</label>-->
-<!--            <input th:field="*{staff_id}" type="text" placeholder="staff_id">-->
-<!--        </div>-->
-        <button type="submit">Submit</button>
     </form>
 <!--    <div th:each="site:${sites}">-->
 <!--        <div th:text="${site}"></div>-->
