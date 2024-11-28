@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Example form</title>
+    <link rel="icon" th:href="@{/css/wwu_icon.png}" type="image/x-icon">
+    <link rel="stylesheet" th:href="@{/css/form_template.css}">
+    <link th:replace="~{fragments/navbar :: navbar-styling}">
+</head>
+<body>
+    <nav th:replace="~{fragments/navbar :: navbar}"></nav>
+    <!-- Form labels should have class "form-label" -->
+    <!-- Input boxes should have class "form-input" -->
+    <!-- Dropdowns should have class "form-drop" on the select, "form-option" on any options inside -->
+    <!-- Submit buttons should have class "submit" -->
+    <!-- This header is for the rectangular title at the top -->
+    <div class="header">
+        <a href="" class="back"><img th:src="@{/img/back-button.png}" alt="Back button icon" class="back"></a>
+        <p>FORM TITLE</p>
+    </div>
+    <!-- Form has to be wrapped in this div to be centered -->
+    <div class="form-container">
+        <form action="">
+            <!-- Everything inside the form except for the submit button -->
+            <div class="form-contents">
+                <label for="example1" class="form-label">Example Label</label>
+                <input placeholder="First name..." type="text" class="form-input" id="example1">
+                <label for="example2" class="form-label">Example Label</label>
+                <input placeholder="Last name..." type="text" class="form-input" id="example2">
+                <label for="example3" class="form-label">Example Label</label>
+                <input placeholder="Email Address..." type="text" class="form-input" id="example3">
+                <label for="example4" class="form-label">Example Label</label>
+                <input placeholder="Confirm Email Address..." type="text" class="form-input" id="example4">
+                <label for="example5" class="form-label">Example Label</label>
+                <input placeholder="Input text here..." type="text" class="form-input" id="example5">
+                <label for="example6" class="form-label">Example Label</label>
+                <input placeholder="Input text here..." type="text" class="form-input" id="example6">
+                <label for="example-drop" class="form-label">Example Dropdown</label>
+                <!-- Dropdowns have to be wrapped in a container called "drop-container" -->
+                <div class="custom-select">
+                    <select id="example-drop" class="form-drop">
+                        <option class="form-option">Select...</option>
+                        <option name="Option 1" class="form-option" value="option 1">Option 1</option>
+                        <option name="Option 2" class="form-option" value="option 2">Option 2</option>
+                        <option name="Option 3" class="form-option" value="option 3">Option 3</option>
+                    </select>
+                </div>
+            </div>
+            <div class="submit-container">
+                <button class="submit" type="submit">SUBMIT</button>
+            </div>
+        </form>
+    </div>
+    <script th:src="@{/js/form_template.js}"></script>
+</body>
+</html>
