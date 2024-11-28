@@ -2,24 +2,35 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Visitor Profiles</title>
+    <title>Visitor Approval</title>
+    <link rel="icon" th:href="@{/img/wwu_icon.png}" type="image/x-icon">
+    <link rel="stylesheet" th:href="@{/css/visitorApp.css}">
 </head>
 <body>
-<h1>Visitor Profiles</h1>
-<div class="container">
-    <div th:if="${profileList.isEmpty()}">
-        <p>No profiles found.</p>
-    </div>
-    <div th:each="profile : ${profileList}">
-        <form name="formCount" th:method="post" th:action="@{/visitor-app}" th:object="${profile}">
-            <h2 th:text="*{name}">Name</h2>
-            <p><strong>Company:</strong> <span th:text="*{company}">Company</span></p>
-            <p><strong>Email:</strong> <a th:href="'mailto:' + *{email}" th:text="*{email}">Email</a></p>
-            <input name="id" th:value="*{visitorID}" type="hidden"/>
-            <button th:id="'appBtn'+*{visitorID}" name="action" type="submit" value="approve" class="btn btn-primary">Approve</button>
-            <button th:id="'denBtn'+*{visitorID}" name="action" type="submit" value="deny" class="btn btn-primary">Deny</button>
-        </form>
-        <br>
+<div>
+    <h1 class="center">Visitor Profiles</h1>
+    <h1 th:text="${siteName}" class="center"></h1>
+    <div class="center">
+        <div th:if="${profileList.isEmpty()}">
+            <br>
+            <h2>No profiles found.</h2>
+        </div>
+        <div th:each="profile : ${profileList}">
+            <form name="formCount" th:method="post" th:action="@{/visitor-app}" th:object="${profile}">
+                <div>
+                    <h2 th:text="*{name}">Name</h2>
+                </div><br>
+                <div>
+                    <p><strong>Company:</strong> <span th:text="*{company}">Company</span></p>
+                    <p><strong>Email:</strong> <a th:href="'mailto:' + *{email}" th:text="*{email}">Email</a></p>
+                </div>
+                <input name="id" th:value="*{visitorID}" type="hidden"/><br>
+                <div class="centerBtn">
+                    <button class="submit" name="action" type="submit" value="approve">Approve</button>
+                    <button class="submit" name="action" type="submit" value="deny">Deny</button>
+                </div>
+            </form>
+        </div>
     </div>
 </div>
 </body>

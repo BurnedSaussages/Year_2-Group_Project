@@ -16,4 +16,6 @@ public interface ProfileTools {
     void executeSql(String sql);
 
     int sqlReturnInt(String sql);
+
+    String getLocationName(int siteID);
 }

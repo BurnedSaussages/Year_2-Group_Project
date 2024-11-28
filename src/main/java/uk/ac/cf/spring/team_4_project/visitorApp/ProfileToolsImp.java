@@ -66,7 +66,11 @@ public class ProfileToolsImp implements ProfileTools {
             System.err.println("Error executing SQL: " + e.getMessage());
         }
     }
-
+    @Override
+    public String getLocationName(int siteID) {
+        String sql = "SELECT location_name FROM site WHERE site_id = ?;";
+        return jdbc.queryForObject(sql, String.class, siteID);
+    }
     @Override
     public int sqlReturnInt(String sql) {
         try {

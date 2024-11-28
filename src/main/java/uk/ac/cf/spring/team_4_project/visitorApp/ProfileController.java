@@ -23,9 +23,11 @@ public class ProfileController {
     @GetMapping("/visitor-app")
     public ModelAndView getProfiles() {
         if (Objects.equals(user.getRole(), "STAFF") || Objects.equals(user.getRole(), "MANAGER")){
-            ModelAndView modelAndView = new ModelAndView("html/visitorApp");
+            ModelAndView modelAndView = new ModelAndView("profile/visitorApp");
             List<Profile> profiles = profileTools.getProfiles(user.getStaffID());
             modelAndView.addObject("profileList", profiles);
+            System.out.println(profileTools.getLocationName(user.getSiteID()));
+            modelAndView.addObject("siteName", profileTools.getLocationName(user.getSiteID()));
             return modelAndView;
         }
         return new ModelAndView("redirect:/");
@@ -52,7 +54,7 @@ public class ProfileController {
         } else {
             System.out.println("Returned Default profile");
         }
-        modelAndView = new ModelAndView("html/visitorApp");
+        modelAndView = new ModelAndView("profile/visitorApp");
         modelAndView.addObject("profileList", profiles);
 
         return modelAndView;

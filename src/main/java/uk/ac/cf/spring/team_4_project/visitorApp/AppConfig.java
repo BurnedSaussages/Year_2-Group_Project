@@ -8,6 +8,6 @@ import uk.ac.cf.spring.team_4_project.User;
 public class AppConfig {
     @Bean
     public User user() {
-        return new User("name", "STAFF", 1);
+        return new User("name", "STAFF", 1, 1);
     }
 }
