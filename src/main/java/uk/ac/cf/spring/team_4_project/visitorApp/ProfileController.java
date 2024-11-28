@@ -20,11 +20,6 @@ public class ProfileController {
         this.user = user;
     }
 
-    @GetMapping("/")
-    public String homePage() {
-        return "/html/homePage";
-    }
-
     @GetMapping("/visitor-app")
     public ModelAndView getProfiles() {
         if (Objects.equals(user.getRole(), "STAFF") || Objects.equals(user.getRole(), "MANAGER")){
