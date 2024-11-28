@@ -45,13 +45,17 @@ nav a, nav img{
     align-items: center;
     justify-content: center;
     flex-direction: column;
-    color: #000000;
-    text-decoration: none;
 }
 
 .nav-button:hover{
     cursor: pointer;
     box-shadow: inset 12vw 0 0 0 #ed7517, 4px 4px 8px #00000049;
+}
+
+.text-link{
+    color: #000;
+    text-decoration: none;
+    height: fit-content;
 }
 
 .profile-link{
@@ -63,7 +67,7 @@ nav a, nav img{
         height: 60px;
         width: 60px;
     }
-    .nav-button p{
+    .text-link{
         display: none;
     }
     .profile-link{

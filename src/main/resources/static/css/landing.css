@@ -97,6 +97,11 @@ main{
     margin-left: 10px;
 }
 
+.button-text{
+    color: #fff;
+    text-decoration: none;
+}
+
 /* Right side of the page styling */
 
 .right{
@@ -169,5 +174,6 @@ main{
         letter-spacing: 0.1rem;
         font-size: 18px;
         height: 60px;
+        color: #000000;
     }
 }
