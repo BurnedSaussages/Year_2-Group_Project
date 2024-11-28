@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Navbar</title>
+    <link rel="icon" th:href="@{wwu_icon.png}" type="image/x-icon">
+    <link rel="stylesheet" th:href="@{/css/navbar.css}" th:fragment="navbar-styling">
+    <link th:fragment="header">
+</head>
+<body>
+<nav th:fragment="navbar">
+    <a href="/" class="home-link">
+        <img th:src="@{/img/wwu_logo.png}" class="home-link" alt="Wales and Western Utilities Logo">
+    </a>
+    <div class="buttons">
+        <button class="nav-button">
+            <a href="/visitor" class="text-link">Log In</a>
+            <a href="/visitor" class="profile-link"><img th:src="@{/img/profile.png}" alt="Profile Page Icon"></a>
+        </button>
+        <button class="nav-button">
+            <a href="/contact" class="text-link">Get in Touch</a>
+            <a href="/contact" class="profile-link"><img th:src="@{/img/contact.png}" alt="Contact Us Icon"></a>
+        </button>
+    </div>
+</nav>
+</body>
