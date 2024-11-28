@@ -4,15 +4,18 @@ import org.springframework.stereotype.Service;
 
 import java.lang.reflect.Array;
 import java.util.Arrays;
+import java.util.Collection;
 import java.util.List;
 
 @Service
 public class VisitorServiceImpl implements VisitorService{
-    public VisitorDetails createVisitor(String name, String email) {
+    private VisitorRepository visitorRepository;
+    public VisitorServiceImpl(VisitorRepository aVisitorRepository) {
+        this.visitorRepository = aVisitorRepository;
+    }
 
-//        System.out.println(name);
-//        System.out.println(email);
-
+    @Override
+    public void addInitDetails(VisitorDetails visitor, String name, String email) {
         // this is to check whether the user has a surname or not
         String[] name_arr = name.split(" ");
         if (name_arr.length > 1) {
@@ -27,14 +30,22 @@ public class VisitorServiceImpl implements VisitorService{
                 }
                 iterations++;
             }
-            return new VisitorDetails(name_1, name_2, email);
-
+            visitor.setInitDetails(name_1, name_2, email);
         } else {
-            return new VisitorDetails(name, email);
+            visitor.setInitDetails(name, email);
         }
-
-
-
-
     }
+    @Override
+    public void addVisitor(VisitorDetails visitor) {
+        visitorRepository.addVisitor(visitor);
+    }
+    @Override
+    public List getSites() {
+        return visitorRepository.getSites();
+    }
+    // code for if client wants visitors to be able to pick staff members
+//    @Override
+//    public List getStaff(Long id) {
+//        return visitorRepository.getStaff(id);
+//    }
 }

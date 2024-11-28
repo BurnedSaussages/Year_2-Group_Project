@@ -19,7 +19,7 @@ public class SecurityConfig {
 //    private DataSource dataSource;
     // This stores all the url endpoints that will be accessible by all users of the web app
     public static final String[] ENDPOINT_WHITELIST = {
-        "/", "/css/**", "/img/**", "/fonts/**", "/contact"
+        "/", "/css/**", "/img/**", "/fonts/**", "/contact", "/temp/**"
     };
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity httpSecurity) throws Exception {

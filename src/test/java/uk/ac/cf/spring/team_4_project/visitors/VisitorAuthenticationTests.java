@@ -1,4 +1,4 @@
-package uk.ac.cf.spring.team_4_project;
+package uk.ac.cf.spring.team_4_project.visitors;
 
 
 import org.junit.jupiter.api.BeforeEach;
@@ -15,6 +15,11 @@ import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.MvcResult;
+import uk.ac.cf.spring.team_4_project.visitor.VisitorDetails;
+import uk.ac.cf.spring.team_4_project.visitor.VisitorService;
+
+import java.time.LocalDateTime;
+
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.authentication;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
@@ -26,10 +31,13 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 public class VisitorAuthenticationTests {
     @Autowired
     private MockMvc mockMvc;
+    @Autowired
+    private VisitorService visitorService;
     @Test
     @WithMockUser(username = "bob", password="marley", authorities = {"OIDC_USER"})
     public void getSuccessMessageWithAuthentication() throws Exception {
-
+        VisitorDetails visitor = new VisitorDetails("Bob", "Marley", "boobym@gmail.com", "reggae", "", LocalDateTime.now(), LocalDateTime.now(), 1L, 1L);
+//        visitorService.addVisitor(visitor);
         MvcResult result = mockMvc
                 .perform(get("/visitor/request-access"))
                 .andDo(print())
@@ -38,7 +46,7 @@ public class VisitorAuthenticationTests {
 
         String content = result.getResponse().getContentAsString();
 
-        assertTrue(content.contains("<h1>Success!</h1>"));
+        assertTrue(content.contains("<h1 hidden>Success!</h1>"));
     }
 
     @Test
