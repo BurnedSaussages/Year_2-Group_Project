@@ -1,5 +1,17 @@
+/* Fonts */
+
+@font-face {
+    font-family: 'Comfortaa';
+    src: url(../fonts/Comfortaa/Comfortaa-VariableFont_wght.ttf) format('truetype');
+}
+
+@font-face {
+    font-family: 'Helvetica';
+    src: url(../fonts/helvetica-neue-5/HelveticaNeueRoman.otf) format('truetype');
+}
+
 #main_area_visitor_auth {
-    margin-top: 150px;
+    margin-top: 100px;
     display: flex;
     justify-content: center;
 }
@@ -13,16 +25,24 @@
     border-style: none;
     border-radius: 20px;
     box-shadow: 0 2px 4px gainsboro;
+    padding: 30px 20px 0 20px;
 }
 
 .child_visitor_auth {
     padding: 10px;
-    font-family: Tahoma, sans-serif;
+    font-family: 'Comfortaa', sans-serif;
     font-weight: 500;
 }
 
 #welcome_visitor_auth {
     font-size: 30px;
+    font-weight: 700;
+    color: #CD531D;
+    margin-bottom: 5px;
+}
+
+#below_welcome_visitor_auth{
+    font-family: 'Helvetica', sans-serif;
 }
 
 /*this css is provided by google, so that we are following their brand guidelines. link:https://developers.google.com/identity/branding-guidelines*/

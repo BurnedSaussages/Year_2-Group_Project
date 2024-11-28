@@ -4,8 +4,12 @@
     <meta charset="UTF-8">
     <title>Visitor Authenticate</title>
     <link rel="stylesheet" th:href="@{/css/visitor_auth.css}">
+    <link rel="icon" th:href="@{/img/wwu_icon.png}" type="image/x-icon">
+    <link rel="stylesheet" th:href="@{/css/contact.css}">
+    <link th:replace="~{fragments/navbar :: navbar-styling}">
 </head>
 <body>
+<nav th:replace="~{fragments/navbar :: navbar}"></nav>
 <div id="main_area_visitor_auth">
     <section id="auth_area_visitor_auth">
         <div id="welcome_visitor_auth" class="child_visitor_auth">Welcome to Wales And West Utilities</div>

@@ -69,7 +69,7 @@ public class VisitorController {
             List sites = visitorService.getSites();
             modelAndView.addObject("sites", sites);
         } else {
-            modelAndView = new ModelAndView("redirect:/");
+            modelAndView = new ModelAndView("redirect:/temp/success");
             visitorService.addVisitor(visitor);
         }
         return modelAndView;
