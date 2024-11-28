@@ -1,5 +1,5 @@
 package uk.ac.cf.spring.team_4_project.visitor;
-
+import uk.ac.cf.spring.team_4_project.staff.*;
 import jakarta.servlet.http.HttpSession;
 import jakarta.validation.Valid;
 import lombok.Value;
@@ -23,9 +23,11 @@ import java.util.List;
 @Controller
 public class VisitorController {
     // dependency injection for visitor service code
-    private VisitorService visitorService;
-    public VisitorController(VisitorService aVisitorService) {
+    private final VisitorService visitorService;
+    private final StaffService staffService;
+    public VisitorController(VisitorService aVisitorService, StaffService aStaffService) {
         this.visitorService = aVisitorService;
+        this.staffService = aStaffService;
     }
     // This will take users to the continue with google page
     @GetMapping("/authenticate")
@@ -42,6 +44,9 @@ public class VisitorController {
             OAuth2User user = oAuth2AuthenticationToken.getPrincipal();
             String name = user.getAttribute("name");
             String email = user.getAttribute("email");
+            if(staffService.checkStaff(email)){
+                return new ModelAndView("staff/staff_homepage"); //FIX THIS
+            }//checks if oauth token with the authenticated user email mathces an email in the staff database
             // get the session for the user
             VisitorDetails visitor = (VisitorDetails) session.getAttribute("visitor");
             // if null (it should be), then will set the current values for the visitor using the visitor service interface
@@ -74,4 +79,6 @@ public class VisitorController {
         }
         return modelAndView;
     }
+    //new Visitor controller here that take code above and redirects the user to their homepage
+    //can then create the visitor service
 }
