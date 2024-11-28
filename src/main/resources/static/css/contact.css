@@ -65,14 +65,26 @@ main{
     padding: 10px;
     align-items: center;
     border: 3px solid #CD531D;
+    width: 320px;
     border-radius: 10px;
     font-family: 'Comfortaa', sans-serif;
     gap: 20px;
+    transition: all 0.2s ease;
+}
+
+.contact-card:hover{
+    box-shadow: inset 28vw 0 0 0 #cd531d;
+
 }
 
 .contact-card img{
     height: 65%;
     margin-left: 5px;
+}
+
+.contact-card a{
+    color: #000000;
+    text-decoration: none;
 }
 
 @media only screen and (max-width: 1000px){
@@ -85,8 +97,8 @@ main{
     }
 
     .left{
-        filter: opacity(50%);
-        background-color: rgb(136, 35, 69);
+        filter: opacity(30%);
+        background-color: rgba(237, 117, 23, 0.56);
         background-position: 75%;
         height: 86vh;
     }
