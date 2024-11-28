@@ -8,7 +8,6 @@ import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.web.SecurityFilterChain;
 
-import javax.sql.DataSource;
 
 import static org.springframework.security.config.Customizer.withDefaults;
 
@@ -19,7 +18,7 @@ public class SecurityConfig {
 //    private DataSource dataSource;
     // This stores all the url endpoints that will be accessible by all users of the web app
     public static final String[] ENDPOINT_WHITELIST = {
-        "/", "/css/**", "/img/**", "/fonts/**", "/contact", "/temp/**"
+        "/", "/css/**", "/visitor-app", "/img/**", "/fonts/**", "/contact", "/temp/**"
     };
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity httpSecurity) throws Exception {

@@ -1,4 +1,3 @@
-
 USE team_4_project_db;
 
 # Site temp data
@@ -29,3 +28,18 @@ VALUES
     ('Emma', 'Thomas', 1, 'emma.thomas@example.com'),
     ('Matthew', 'White', NULL, 'matthew.white@example.com'),
     ('Sophia', 'Martinez', 3, 'sophia.martinez@example.com');
+
+INSERT INTO visitors (firstname, surname, organisation, email, start_time, end_time, staff_id, site_id)
+VALUES
+    ('John', 'Doe', 'TechCorp', 'john.doe@techcorp.com', '2024-11-28 09:00:00', '2024-11-28 11:00:00', 1, 1),
+    ('Jane', 'Smith', 'HealthWorks', 'jane.smith@healthworks.org', '2024-11-28 10:30:00', '2024-11-28 12:30:00',  1, 3),
+    ('Michael', 'Brown', 'EcoSolutions', 'michael.brown@ecosolutions.com', '2024-11-28 14:00:00', '2024-11-28 15:30:00', 3, 2),
+    ('Emily', 'Johnson', 'CityGov', 'emily.johnson@citygov.gov', '2024-11-28 08:00:00', '2024-11-28 10:00:00', 1, 3),
+    ('Chris', 'Davis', 'EduFuture', 'chris.davis@edufuture.edu', '2024-11-28 13:00:00', '2024-11-28 16:00:00', 1, 1),
+    ('Sophia', 'Wilson', 'GreenWorld', 'sophia.wilson@greenworld.net', '2024-11-28 09:15:00', '2024-11-28 11:15:00', 1, 1),
+    ('James', 'Taylor', 'NextGen', 'james.taylor@nextgen.com', '2024-11-28 11:00:00', '2024-11-28 13:00:00', 1, 4),
+    ('Olivia', 'Martinez', 'HealthTech', 'olivia.martinez@healthtech.org', '2024-11-28 13:30:00', '2024-11-28 15:30:00', 1, 2),
+    ('Liam', 'Clark', 'BuildNow', 'liam.clark@buildnow.com', '2024-11-28 10:00:00', '2024-11-28 12:00:00', 1, 1),
+    ('Emma', 'Lopez', 'CitySolutions', 'emma.lopez@citysolutions.net', '2024-11-28 15:00:00', '2024-11-28 16:30:00', 1, 2),
+    ('Noah', 'Garcia', 'FutureInnovators', 'noah.garcia@futureinnovators.com', '2024-11-28 08:30:00', '2024-11-28 10:30:00', 1, 1),
+    ('Ava', 'Anderson', 'CleanEnergy', 'ava.anderson@cleanenergy.com', '2024-11-28 14:15:00', '2024-11-28 15:45:00', 1, 2);

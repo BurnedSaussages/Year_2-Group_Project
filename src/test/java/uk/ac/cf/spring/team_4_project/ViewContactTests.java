@@ -32,13 +32,14 @@ public class ViewContactTests {
         String content = result.getResponse().getContentAsString();
 
         // Then
+        System.out.println(content);
         assertTrue(content.contains("<a href=\"/\" class=\"home-link\">"));
         assertTrue(content.contains("<img src=\"/img/wwu_logo.png\" class=\"home-link\" alt=\"Wales and Western Utilities Logo\">"));
         assertTrue(content.contains("<button class=\"nav-button\">"));
-        assertTrue(content.contains("<p>Log In</p>"));
-        assertTrue(content.contains("<a href=\"\" class=\"profile-link\"><img src=\"/img/profile.png\" alt=\"Profile Page Icon\"></a>"));
-        assertTrue(content.contains("<p>Get in Touch</p>"));
-        assertTrue(content.contains("<a href=\"\" class=\"profile-link\"><img src=\"/img/contact.png\" alt=\"Contact Us Icon\"></a>"));
+        assertTrue(content.contains("<a href=\"/visitor/authenticate\" class=\"text-link\">Log In</a>"));
+        assertTrue(content.contains("<a href=\"/visitor/authenticate\" class=\"profile-link\"><img src=\"/img/profile.png\" alt=\"Profile Page Icon\"></a>"));
+        assertTrue(content.contains("<a href=\"/contact\" class=\"text-link\">Get in Touch</a>"));
+        assertTrue(content.contains("<a href=\"/contact\" class=\"profile-link\"><img src=\"/img/contact.png\" alt=\"Contact Us Icon\"></a>"));
     }
 
     @Test
