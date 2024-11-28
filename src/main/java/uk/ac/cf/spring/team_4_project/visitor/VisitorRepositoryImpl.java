@@ -55,4 +55,8 @@ public class VisitorRepositoryImpl implements VisitorRepository {
 //        String sql = "SELECT CONCAT(firstname, ' ', surname) AS 'name' FROM staff WHERE site_id = ?";
 //        return jdbc.queryForList(sql, String.class, id);
 //    }
+    public List getCountVisitors() {
+        String sql = "SELECT COUNT(*) FROM visitors";
+        return jdbc.queryForList(sql);
+    }
 }

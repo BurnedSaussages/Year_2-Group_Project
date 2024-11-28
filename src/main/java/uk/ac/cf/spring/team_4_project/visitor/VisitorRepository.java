@@ -8,4 +8,5 @@ public interface VisitorRepository {
     List getSites();
     // code for if client wants visitors to be able to pick staff members
 //    List getStaff(Long id);
+    List getCountVisitors();
 }
