@@ -3,7 +3,6 @@ package uk.ac.cf.spring.team_4_project.staff;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.RowMapper;
 import org.springframework.stereotype.Repository;
-import uk.ac.cf.spring.team_4_project.admin.Admin;
 
 @Repository
 public class StaffRepositoryImpl implements StaffRepository {
