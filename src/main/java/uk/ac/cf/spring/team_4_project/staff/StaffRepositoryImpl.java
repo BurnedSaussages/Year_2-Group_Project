@@ -19,8 +19,8 @@ public class StaffRepositoryImpl implements StaffRepository {
         staffMapper = (rs, rowNum) -> new Staff(
                 rs.getString("firstname"),
                 rs.getString("surname"),
-                rs.getLong("site_id"),
-                rs.getString("email")
+                rs.getString("email"),
+                rs.getLong("site_id")
         );
     }
     @Override
@@ -29,4 +29,20 @@ public class StaffRepositoryImpl implements StaffRepository {
         Integer count = jdbc.queryForObject(sql, Integer.class, email);
         return count > 0;
     }//checks whether that email is in the database and returns true if they are
+    @Override
+    public void save(Staff aStaff) { //function is called when data is saved
+        insert(aStaff);
+    }
+    private void insert(Staff aStaff) { //insterts data into the database
+        String staffInsertSQL =
+                "insert into staff " +
+                        "(firstname,surname,site_id,email)" +
+                        " values (?,?,?,?)";
+        jdbc.update(staffInsertSQL,
+                aStaff.getFirstname(),
+                aStaff.getSurname(),
+                aStaff.getSite_id(),
+                aStaff.getEmail()
+        );
+    }
 }

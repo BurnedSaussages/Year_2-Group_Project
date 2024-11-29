@@ -18,7 +18,7 @@ public class SecurityConfig {
 //    private DataSource dataSource;
     // This stores all the url endpoints that will be accessible by all users of the web app
     public static final String[] ENDPOINT_WHITELIST = {
-        "/", "/css/**", "/visitor-app", "/img/**", "/fonts/**", "/contact", "/temp/**"
+        "/", "/css/**", "/visitor-app", "/img/**", "/fonts/**", "/contact", "/temp/**", "/newStaff"
     };
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity httpSecurity) throws Exception {
@@ -29,7 +29,7 @@ public class SecurityConfig {
                         .requestMatchers("/visitor/authenticate").not().hasAuthority("OIDC_USER")
                         // this ensures that only users that have authenticated with osuath2 can access the 'request-access' page
                         .requestMatchers("/visitor/request-access").hasAuthority("OIDC_USER")
-                        .requestMatchers("/staff/homepage").authenticated())
+                        .requestMatchers("/staff/homepage").hasRole("STAFF"))
                         // ensures a staff member is authenticated to access the homepage
                 // this sets the login for oauth2 to the 'authenticate' url and ensures that once they have successfully authenticated, are redirected to the 'request-access' url
                 .oauth2Login(oauth2Login -> oauth2Login

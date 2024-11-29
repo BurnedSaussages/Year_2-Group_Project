@@ -2,22 +2,16 @@ package uk.ac.cf.spring.team_4_project;
 
 
 import org.junit.jupiter.api.Test;
-import java.util.Collections;
 import org.mockito.Mock;
-import org.mockito.MockitoAnnotations;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.jmx.export.annotation.ManagedOperation;
 import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.MvcResult;
-import org.springframework.test.web.servlet.setup.MockMvcBuilders;
-import uk.ac.cf.spring.team_4_project.staff.StaffService;
-import uk.ac.cf.spring.team_4_project.visitor.VisitorController;
-import uk.ac.cf.spring.team_4_project.visitor.VisitorService;
+import uk.ac.cf.spring.team_4_project.staff.StaffServiceImpl;
+
 import static org.junit.jupiter.api.Assertions.assertTrue;
-import static org.mockito.Mockito.*;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.result.MockMvcResultHandlers.print;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
@@ -30,9 +24,9 @@ public class StaffAutheticationTests {
     private MockMvc mockMvc;
 
     @Mock
-    private StaffService staffService;
+    private StaffServiceImpl staffService;
     @Test
-    @WithMockUser(authorities = {"OIDC_USER"})
+    @WithMockUser(roles = {"STAFF"})
     public void getSuccessMessageWithStaffAuthentication() throws Exception {
 
         MvcResult result = mockMvc
