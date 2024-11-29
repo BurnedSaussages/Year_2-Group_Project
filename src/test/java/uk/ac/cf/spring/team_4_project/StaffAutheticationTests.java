@@ -26,7 +26,7 @@ public class StaffAutheticationTests {
     @Mock
     private StaffServiceImpl staffService;
     @Test
-    @WithMockUser(authorities = {"OIDC_USER"})
+    @WithMockUser(roles = {"STAFF"})
     public void getSuccessMessageWithStaffAuthentication() throws Exception {
 
         MvcResult result = mockMvc
