@@ -8,6 +8,9 @@ import lombok.Data;
 public class Staff {
     private String firstname;
     private String surname;
-    private Long siteId;
     private String email;
+    private Long site_id;
+    public Staff() {
+        this("", "", "", 0L);
+    }
 }
