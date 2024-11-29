@@ -2,7 +2,6 @@ package uk.ac.cf.spring.team_4_project.visitor;
 import uk.ac.cf.spring.team_4_project.staff.*;
 import jakarta.servlet.http.HttpSession;
 import jakarta.validation.Valid;
-import lombok.Value;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.oauth2.client.authentication.OAuth2AuthenticationToken;
 import org.springframework.security.oauth2.core.user.OAuth2User;
@@ -14,9 +13,7 @@ import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.servlet.ModelAndView;
-import org.springframework.security.oauth2.core.OAuth2AccessToken;
 
-import java.util.Collection;
 import java.util.List;
 
 @RequestMapping("/visitor")
@@ -24,8 +21,8 @@ import java.util.List;
 public class VisitorController {
     // dependency injection for visitor service code
     private final VisitorService visitorService;
-    private final StaffService staffService;
-    public VisitorController(VisitorService aVisitorService, StaffService aStaffService) {
+    private final StaffServiceImpl staffService;
+    public VisitorController(VisitorService aVisitorService, StaffServiceImpl aStaffService) {
         this.visitorService = aVisitorService;
         this.staffService = aStaffService;
     }
