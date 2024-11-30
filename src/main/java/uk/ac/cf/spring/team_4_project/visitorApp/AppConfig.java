@@ -10,4 +10,5 @@ public class AppConfig {
     public User user() {
         return new User("name", "STAFF", 1, 1);
     }
+
 }
