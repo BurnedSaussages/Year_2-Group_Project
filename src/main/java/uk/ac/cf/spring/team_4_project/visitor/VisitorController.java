@@ -27,10 +27,10 @@ public class VisitorController {
         this.staffService = aStaffService;
     }
     // This will take users to the continue with google page
-    @GetMapping("/authenticate")
-    public String visitorAuth() {
-        return "visitors/visitor_authenticate";
-    }
+//    @GetMapping("/authenticate")
+//    public String visitorAuth() {
+//        return "visitors/visitor_authenticate";
+//    }
     @GetMapping("/request-access")
     public ModelAndView visitorRequestAccess(Authentication authentication, HttpSession session) {
         ModelAndView modelAndView = new ModelAndView("visitors/request_site_access");
@@ -40,10 +40,7 @@ public class VisitorController {
             OAuth2AuthenticationToken oAuth2AuthenticationToken = (OAuth2AuthenticationToken) authentication;
             OAuth2User user = oAuth2AuthenticationToken.getPrincipal();
             String name = user.getAttribute("name");
-            String email = user.getAttribute("email");
-            if(staffService.checkStaff(email)){
-                return new ModelAndView("staff/staff_homepage"); //FIX THIS
-            }//checks if oauth token with the authenticated user email mathces an email in the staff database
+            String email = user.getAttribute("email");//checks if oauth token with the authenticated user email mathces an email in the staff database
             // get the session for the user
             VisitorDetails visitor = (VisitorDetails) session.getAttribute("visitor");
             // if null (it should be), then will set the current values for the visitor using the visitor service interface
@@ -53,8 +50,6 @@ public class VisitorController {
                 session.setAttribute("visitor", visitor);
             }
             List sites = visitorService.getSites();
-//            System.out.println(visitorService.getSites());
-//            System.out.println(visitorService.getStaff(4L));  -- This will not work currently
             modelAndView.addObject("visitorDetails", visitor);
             modelAndView.addObject("sites", sites);
         }
