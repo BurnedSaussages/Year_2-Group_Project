@@ -2,6 +2,7 @@ package uk.ac.cf.spring.team_4_project.QRcodeTests;
 
 import org.checkerframework.checker.units.qual.C;
 import org.junit.jupiter.api.Test;
+import org.openqa.selenium.WebElement;
 import org.openqa.selenium.devtools.DevTools;
 import org.openqa.selenium.devtools.v85.page.Page;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -20,6 +21,11 @@ import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.InputStream;
 import java.util.Base64;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.Objects;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.springframework.security.config.http.MatcherType.mvc;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
@@ -35,7 +41,7 @@ public class readQRTests {
     private MockMvc mvc;
 
     @Test
-    public void QRcodeReturnsValue() throws Exception {
+    public void photoReadQR() throws Exception {
         BufferedImage bufferedImage = ImageIO.read(new File("src\\main\\resources\\static\\img\\testQR.png"));
         ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
         ImageIO.write(bufferedImage, "PNG", byteArrayOutputStream);
@@ -53,16 +59,22 @@ public class readQRTests {
     }
 
     @Test
-    public void testCameraWorks () throws Exception {
+    public void cameraReadQR () throws Exception {
         ChromeOptions options = new ChromeOptions();
         options.addArguments("--use-fake-ui-for-media-stream");
         options.addArguments("--use-fake-device-for-media-stream");
-        System.setProperty("webdriver.chrome.driver", new File("src\\main\\resources\\static\\chromeDriver\\chromeDriver.exe").getAbsolutePath());
-        ChromeDriver driver = new ChromeDriver();
-        
+        options.addArguments("--use-file-for-fake-video-capture=" + new File("src\\main\\resources\\static\\img\\testQR.y4m").getAbsoluteFile());
+        WebDriver driver = new ChromeDriver(options);
         driver.manage().window().maximize();
-        driver.get("http://localhost:8080/staff/scanQR");;
-        System.out.println(driver.getTitle());
-    }
+        driver.get("http://localhost:8080/staff/scanQR");
+        WebElement video = driver.findElement(By.tagName("video"));
+        WebElement btn = driver.findElement(By.tagName("button"));
+        Thread.sleep(500);
+        assertTrue(video.isDisplayed());
+        btn.click();
+        WebElement label = driver.findElement(By.tagName("label"));
+        assertEquals("Confirmed success", label.getText());
+        driver.quit();
 
+    }
 }
