@@ -1,4 +1,5 @@
 package uk.ac.cf.spring.team_4_project.visitor;
+import jakarta.mail.MessagingException;
 import uk.ac.cf.spring.team_4_project.staff.*;
 import jakarta.servlet.http.HttpSession;
 import jakarta.validation.Valid;
@@ -13,6 +14,7 @@ import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.servlet.ModelAndView;
+import uk.ac.cf.spring.team_4_project.visitor.emailService.EmailService;
 
 import java.util.List;
 
@@ -22,12 +24,15 @@ public class VisitorController {
     // dependency injection for visitor service code
     private final VisitorService visitorService;
     private final StaffServiceImpl staffService;
-    public VisitorController(VisitorService aVisitorService, StaffServiceImpl aStaffService) {
+    private final EmailService emailService;
+    public VisitorController(VisitorService aVisitorService, StaffServiceImpl aStaffService, EmailService aEmailService) {
         this.visitorService = aVisitorService;
         this.staffService = aStaffService;
+        this.emailService = aEmailService;
+
     }
-    // This will take users to the continue with google page
-//    @GetMapping("/authenticate")
+    // This will take users to continue with Google page
+//  @GetMapping("/authenticate")
 //    public String visitorAuth() {
 //        return "visitors/visitor_authenticate";
 //    }
@@ -68,9 +73,18 @@ public class VisitorController {
         } else {
             modelAndView = new ModelAndView("redirect:/temp/success");
             visitorService.addVisitor(visitor);
+            try {
+                // Send approval email
+                emailService.sendApprovalEmail(visitor.getEmail(), visitor.getFirstname(), visitor.getSurname());
+            } catch (MessagingException e) {
+                // return error page 
+                e.printStackTrace();
+            }
         }
         return modelAndView;
     }
+}
+
     //new Visitor controller here that take code above and redirects the user to their homepage
     //can then create the visitor service
-}
+
