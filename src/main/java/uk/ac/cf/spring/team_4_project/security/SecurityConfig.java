@@ -26,7 +26,8 @@ public class SecurityConfig {
                 .authorizeHttpRequests(request -> request
                         .requestMatchers(ENDPOINT_WHITELIST).permitAll()
                         // this will make sure that only users that have not already authenticated with oauth2 can access the authenticate page
-                        .requestMatchers("/visitor/authenticate").not().hasAuthority("OIDC_USER")
+                        .requestMatchers("/authenticate").not().hasAuthority("OIDC_USER")
+                        .requestMatchers("/visitor_staff_redirect").authenticated()
                         // this ensures that only users that have authenticated with osuath2 can access the 'request-access' page
                         .requestMatchers("/visitor/request-access").hasAuthority("OIDC_USER")
                         .requestMatchers("/staff/homepage").hasRole("STAFF")
@@ -35,8 +36,8 @@ public class SecurityConfig {
                         // ensures a staff member is authenticated to access the homepage
                 // this sets the login for oauth2 to the 'authenticate' url and ensures that once they have successfully authenticated, are redirected to the 'request-access' url
                 .oauth2Login(oauth2Login -> oauth2Login
-                        .loginPage("/visitor/authenticate")
-                        .defaultSuccessUrl("/visitor/request-access"))
+                        .loginPage("/authenticate")
+                        .defaultSuccessUrl("/visitor_staff_redirect"))
 
                 .formLogin(withDefaults());
 

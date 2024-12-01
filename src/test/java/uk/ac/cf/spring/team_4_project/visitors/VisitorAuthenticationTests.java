@@ -52,7 +52,7 @@ public class VisitorAuthenticationTests {
                 .andReturn();
 
         MvcResult then = mockMvc
-                .perform(get("/visitor/authenticate"))
+                .perform(get("/authenticate"))
                 .andDo(print())
                 .andExpect(status().isOk())
                 .andReturn();
