@@ -1,0 +1,24 @@
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+}
+
+.stuff {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 50%;
+    height: 50%;
+    font-family: 'Comfortaa', sans-serif;
+    color: #CD531D;
+    letter-spacing: 0.4rem;
+    font-weight: 800;
+    font-size: 1.3rem;
+}
+.stuff img {
+    width: 50%;
+}

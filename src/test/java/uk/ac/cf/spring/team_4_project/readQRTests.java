@@ -55,7 +55,7 @@ public class readQRTests {
                 .andReturn();
         String content = result.getResponse().getContentAsString();
         System.out.println(content);
-        assertTrue(content.contains("<label>Confirmed success</label>"));
+        assertTrue(content.contains("<h1>Successful Scan</h1>"));
     }
 
     @Test
@@ -67,13 +67,9 @@ public class readQRTests {
         WebDriver driver = new ChromeDriver(options);
         driver.manage().window().maximize();
         driver.get("http://localhost:8080/staff/scanQR");
-        WebElement video = driver.findElement(By.tagName("video"));
-        WebElement btn = driver.findElement(By.tagName("button"));
-        Thread.sleep(500);
-        assertTrue(video.isDisplayed());
-        btn.click();
-        WebElement label = driver.findElement(By.tagName("label"));
-        assertEquals("Confirmed success", label.getText());
+        Thread.sleep(1000);
+        WebElement label = driver.findElement(By.tagName("h1"));
+        assertEquals("Successful Scan", label.getText());
         driver.quit();
 
     }

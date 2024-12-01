@@ -2,9 +2,18 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <link rel="stylesheet" th:href="@{/css/confirmReadQR.css}">
     <title>Title</title>
 </head>
 <body>
-    <label th:text="${success}"></label>
+<div class="stuff">
+    <img th:src="@{/img/wwu_logo.png}" class="img">
+    <br>
+    <h1 th:text="${success}"></h1>
+</div>
+<form th:action="@{/staff/scanQR}" th:method="get">
+    <button id="submit" type="submit" hidden="hidden"></button>
+</form>
+<script th:src="@{/js/confirmQRwait.js}"></script>
 </body>
 </html>

@@ -1,24 +1,21 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport"
-        content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="stylesheet" th:href="@{/css/video.css}">
-  <title>Document</title>
+  <title>QR Code Detection</title>
 </head>
 <body>
-    <video id="vid"></video>
+<video id="vid" autoplay></video>
 <br />
-<button id="btn" onclick="submitForm()">
-  Scan <br> QR
-</button>
-<form th:action="@{/staff/scannedQR}" th:method="post">
+<label id="csrf" th:text="${_csrf.token}" hidden="hidden"></label>
+<form name="subForm" th:action="@{/staff/scannedQR}" th:method="post">
   <input name="image_data" type="hidden" id="input"/><br>
   <button type="submit" hidden="hidden" id="submit"></button>
 </form>
-<canvas class="canvas"></canvas>
-</body>
+<canvas class="canvas" hidden="hidden"></canvas>
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
 <script th:src="@{/js/video.js}"></script>
+</body>
 </html>

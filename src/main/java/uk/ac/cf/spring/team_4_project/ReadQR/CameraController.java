@@ -10,6 +10,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.ModelAndView;
 
@@ -18,6 +19,7 @@ import java.awt.image.BufferedImage;
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.util.Base64;
+import java.util.Map;
 
 @Controller
 public class CameraController {
@@ -25,7 +27,6 @@ public class CameraController {
     @PostMapping("/staff/scannedQR")
     public ModelAndView cameraPhoto(@RequestParam("image_data") String image_data) throws IOException, NotFoundException {
         try { //-https://simplesolution.dev/spring-boot-read-and-decode-qr-code-image-file/
-//           String image_datas = "";
             String base64Image = image_data.split(",")[1]; //separates import of data url into just image data
             byte[] decodedBytes = Base64.getDecoder().decode(base64Image); //turns data into byte array
             BufferedImage bufferedImage = ImageIO.read(new ByteArrayInputStream(decodedBytes)); // turns the byte data into an image
@@ -36,7 +37,7 @@ public class CameraController {
             Result result = multiFormatReader.decode(binaryBitmap); // grabs the result
             ResponseEntity<String> response = ResponseEntity.ok(result.getText());
             String text = response.getBody();
-            return new ModelAndView("ReadQR/confirmQR").addObject("success","Confirmed success");
+            return new ModelAndView("ReadQR/confirmQR").addObject("success","Successful Scan");
         } catch (NotFoundException e) { // if qr code is not found
             return new ModelAndView("ReadQR/confirmQR").addObject("success","No QR Code found");
         } catch (IOException e) { // there is an error in the code
