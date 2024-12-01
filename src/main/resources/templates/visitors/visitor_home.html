@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Visitor Landing Page</title>
+    <link rel="icon" th:href="@{/img/wwu_icon.png}" type="image/x-icon">
+    <link rel="stylesheet" th:href="@{/css/landing.css}">
+    <link th:replace="~{fragments/navbar :: navbar-styling}">
+</head>
+<body>
+    <nav th:replace="~{fragments/navbar :: navbar}"></nav>
+    <main>
+        <h1 class="welcome">WELCOME <span class="username">USER!</span></h1>
+        <div class="qr-card">
+            <img th:src="qr.png" alt="QR code image" class="qr">
+            <div class="user-details">
+                <h2 class="username">USER</h2>
+                <h2 class="site-name">SITE</h2>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

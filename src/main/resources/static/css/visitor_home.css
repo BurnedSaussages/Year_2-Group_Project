@@ -1,0 +1,47 @@
+*{
+    padding: 0;
+    margin: 0;
+}
+
+@font-face {
+    font-family: 'Comfortaa';
+    src: url(../fonts/Comfortaa/Comfortaa-VariableFont_wght.ttf) format('truetype');
+}
+
+main{
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.welcome{
+    font-family: 'Comfortaa', sans-serif;
+    color: #CD531D;
+    letter-spacing: 0.25rem;
+}
+
+.qr-card{
+    width: 20vw;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-color: #FFEFE7;
+    border: 2px solid #CD531D;
+    border-radius: 5px;
+    font-family: 'Comfortaa', sans-serif;
+}
+
+.qr{
+    height: 45%;
+    width: 100%;
+}
+
+.user-details{
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    gap: 7px;
+    margin-bottom: 10px;
+}
+
