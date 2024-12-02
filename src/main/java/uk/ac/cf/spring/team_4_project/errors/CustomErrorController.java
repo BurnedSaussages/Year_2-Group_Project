@@ -10,13 +10,13 @@ import org.springframework.web.bind.annotation.RequestMapping;
 @Controller
 public class CustomErrorController implements ErrorController {
     /*@GetMapping("/403")
-    public String testERror() {
+    public String testError() {
         return "/error/403";
     }
     @GetMapping("/generic-error")
-    public String testError(){
+    public String testErrorGeneric(){
         return "/error/error";
-    }*/
+    }*/ //for testing purposes
     @RequestMapping("/error")
     public String handleError(HttpServletRequest request) {
         Object status = request.getAttribute(RequestDispatcher.ERROR_STATUS_CODE);
