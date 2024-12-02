@@ -9,7 +9,14 @@ import org.springframework.web.bind.annotation.RequestMapping;
 
 @Controller
 public class CustomErrorController implements ErrorController {
-
+    /*@GetMapping("/403")
+    public String testERror() {
+        return "/error/403";
+    }
+    @GetMapping("/generic-error")
+    public String testError(){
+        return "/error/error";
+    }*/
     @RequestMapping("/error")
     public String handleError(HttpServletRequest request) {
         Object status = request.getAttribute(RequestDispatcher.ERROR_STATUS_CODE);
@@ -22,6 +29,6 @@ public class CustomErrorController implements ErrorController {
                 return "/error/403";
             }
         }
-        return "/error/error";  // Default error page if no specific status code is found
+        return "/error/generic-error";  // Default error page if no specific status code is found
     }
 }
