@@ -13,5 +13,5 @@ public interface VisitorService {
     List getSites();
     // code for if client wants visitors to be able to pick staff members
     //    List getStaff(Long id);
-    String getHashedToken(HashDetails hashDetails, String role, String email, LocalDateTime requestTime);
+    String getHashedToken(HashDetails hashDetails, String firstname, String surname, String email, String organisation, LocalDateTime start_time, LocalDateTime end_time, Long site_id, int authorisation, String role);
 }

@@ -16,6 +16,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.servlet.ModelAndView;
 
 import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.List;
 
 @RequestMapping("/visitor")
@@ -70,7 +71,8 @@ public class VisitorController {
         } else {
             modelAndView = new ModelAndView("redirect:/temp/success");
             HashDetails hashDetails = new HashDetails();
-            visitor.setToken(visitorService.getHashedToken(hashDetails, "visitors", visitor.getEmail(), LocalDateTime.now()));
+            visitor.setToken(visitorService.getHashedToken(hashDetails, visitor.getFirstname(), visitor.getSurname(), visitor.getEmail(), visitor.getOrganisation(),
+                    visitor.getStart_time(), visitor.getEnd_time(), visitor.getSite_id(), 1, "ROLE_VISITOR"));
             visitorService.addVisitor(visitor);
         }
         return modelAndView;
