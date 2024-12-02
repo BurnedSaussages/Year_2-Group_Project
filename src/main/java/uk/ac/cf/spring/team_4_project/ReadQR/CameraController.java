@@ -37,6 +37,7 @@ public class CameraController {
             Result result = multiFormatReader.decode(binaryBitmap); // grabs the result
             ResponseEntity<String> response = ResponseEntity.ok(result.getText());
             String text = response.getBody();
+            System.out.println(text);
             return new ModelAndView("ReadQR/confirmQR").addObject("success","Successful Scan");
         } catch (NotFoundException e) { // if qr code is not found
             return new ModelAndView("ReadQR/confirmQR").addObject("success","No QR Code found");
