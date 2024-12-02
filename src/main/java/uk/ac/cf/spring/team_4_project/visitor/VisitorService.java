@@ -1,5 +1,8 @@
 package uk.ac.cf.spring.team_4_project.visitor;
 
+import uk.ac.cf.spring.team_4_project.hash.HashDetails;
+
+import java.time.LocalDateTime;
 import java.util.Collection;
 import java.util.List;
 
@@ -10,4 +13,5 @@ public interface VisitorService {
     List getSites();
     // code for if client wants visitors to be able to pick staff members
     //    List getStaff(Long id);
+    String getHashedToken(HashDetails hashDetails, String role, String email, LocalDateTime requestTime);
 }
