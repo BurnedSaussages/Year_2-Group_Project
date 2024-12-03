@@ -95,9 +95,10 @@ public class VisitorController {
         StringBuilder qr_string = new StringBuilder();
         // Getting the details is subject to change depending on how the visitor login works
         qr_string.append("visitor//");
+        qr_string.append(visitor.getEmail());
+        qr_string.append("//");
         qr_string.append(visitor.getFirstname());
         qr_string.append(visitor.getSurname());
-        qr_string.append(visitor.getEmail());
         qr_string.append(visitor.getOrganisation());
         qr_string.append(visitor.getStart_time());
         qr_string.append(visitor.getEnd_time());
