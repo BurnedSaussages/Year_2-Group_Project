@@ -1,4 +1,6 @@
 package uk.ac.cf.spring.team_4_project.visitor;
+import uk.ac.cf.spring.team_4_project.clockInOut.ClockInOutService;
+import uk.ac.cf.spring.team_4_project.clockInOut.ClockInOutServiceImpl;
 import uk.ac.cf.spring.team_4_project.hash.HashDetails;
 import uk.ac.cf.spring.team_4_project.staff.*;
 import jakarta.servlet.http.HttpSession;
@@ -74,6 +76,12 @@ public class VisitorController {
             visitor.setToken(visitorService.getHashedToken(hashDetails, visitor.getFirstname(), visitor.getSurname(), visitor.getEmail(), visitor.getOrganisation(),
                     visitor.getStart_time(), visitor.getEnd_time(), visitor.getSite_id(), 1, "ROLE_VISITOR"));
             visitorService.addVisitor(visitor);
+            ClockInOutServiceImpl test_clock = new ClockInOutServiceImpl();
+            test_clock.clockControl("visitors//sdfhjkdhsfkf");
+            test_clock.clockControl("visitor//sdfhjkdhsfkf");
+            test_clock.clockControl("staff//sdfhjkdhsfkf");
+            test_clock.clockControl("visitorssdfhjkdhsfkf");
+            test_clock.clockControl("");
         }
         return modelAndView;
     }
