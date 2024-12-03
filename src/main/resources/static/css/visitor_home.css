@@ -26,6 +26,7 @@ main{
     display: flex;
     flex-direction: column;
     align-items: center;
+    justify-content: space-around;
     background-color: #FFEFE7;
     border: 2px solid #CD531D;
     border-radius: 5px;
@@ -48,7 +49,7 @@ main{
 @media only screen and (max-width: 1020px){
     .qr-card{
         height: 250px;
-        width: 75qvw;
+        width: 85vw;
         flex-direction: row;
     }
 

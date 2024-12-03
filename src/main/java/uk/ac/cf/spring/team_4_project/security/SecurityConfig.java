@@ -32,7 +32,7 @@ public class SecurityConfig {
                         .requestMatchers("/visitor/**").hasAuthority("OIDC_USER")
                         .requestMatchers("/staff/homepage").hasRole("STAFF"))
                         //.requestMatchers("/staff/scanQR").hasRole("STAFF")
-                
+
                         // ensures a staff member is authenticated to access the homepage
                 // this sets the login for oauth2 to the 'authenticate' url and ensures that once they have successfully authenticated, are redirected to the 'request-access' url
                 .oauth2Login(oauth2Login -> oauth2Login
