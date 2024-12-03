@@ -1,4 +1,5 @@
 package uk.ac.cf.spring.team_4_project.visitor;
+import uk.ac.cf.spring.team_4_project.hash.HashDetails;
 import uk.ac.cf.spring.team_4_project.staff.*;
 import jakarta.servlet.http.HttpSession;
 import jakarta.validation.Valid;
@@ -14,14 +15,16 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.servlet.ModelAndView;
 
+import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.List;
 
 @RequestMapping("/visitor")
 @Controller
 public class VisitorController {
     // dependency injection for visitor service code
-    private final VisitorService visitorService;
-    private final StaffServiceImpl staffService;
+    private VisitorService visitorService;
+    private StaffServiceImpl staffService;
     public VisitorController(VisitorService aVisitorService, StaffServiceImpl aStaffService) {
         this.visitorService = aVisitorService;
         this.staffService = aStaffService;
@@ -67,6 +70,9 @@ public class VisitorController {
             modelAndView.addObject("sites", sites);
         } else {
             modelAndView = new ModelAndView("redirect:/temp/success");
+            HashDetails hashDetails = new HashDetails();
+            visitor.setToken(visitorService.getHashedToken(hashDetails, visitor.getFirstname(), visitor.getSurname(), visitor.getEmail(), visitor.getOrganisation(),
+                    visitor.getStart_time(), visitor.getEnd_time(), visitor.getSite_id(), 1, "ROLE_VISITOR"));
             visitorService.addVisitor(visitor);
         }
         return modelAndView;
