@@ -25,9 +25,10 @@ import java.util.Map;
 public class CameraController {
 
     @PostMapping("/staff/scannedQR")
-    public ModelAndView cameraPhoto(@RequestParam("image_data") String image_data) throws IOException, NotFoundException {
+    public ModelAndView cameraPhoto(@RequestParam("image_data") String imageData) throws IOException, NotFoundException {
         try { //-https://simplesolution.dev/spring-boot-read-and-decode-qr-code-image-file/
-            String base64Image = image_data.split(",")[1]; //separates import of data url into just image data
+            System.out.println(imageData);
+            String base64Image = imageData.split(",")[1]; //separates import of data url into just image data
             byte[] decodedBytes = Base64.getDecoder().decode(base64Image); //turns data into byte array
             BufferedImage bufferedImage = ImageIO.read(new ByteArrayInputStream(decodedBytes)); // turns the byte data into an image
             BufferedImageLuminanceSource luminanceSource = new BufferedImageLuminanceSource(bufferedImage);
@@ -45,7 +46,6 @@ public class CameraController {
             return new ModelAndView("ReadQR/confirmQR").addObject("success","Error processing image");
         }
     }
-
     @GetMapping("/staff/scanQR")
     public ModelAndView video () {
         return new ModelAndView("/ReadQR/video");

@@ -11,14 +11,18 @@ import org.junit.jupiter.api.Test;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
+import org.springframework.boot.test.web.server.LocalServerPort;
+
 import java.io.File;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
-@SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.DEFINED_PORT)
+@SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
 @AutoConfigureMockMvc
 public class readQRTestSelenium {
 
+    @LocalServerPort
+    private int port;
      WebDriver driver;
 
     @BeforeEach
@@ -37,8 +41,8 @@ public class readQRTestSelenium {
 
     @Test
     public void cameraReadQR () throws Exception {
-        driver.navigate().to("http://localhost:8080/staff/scanQR");
-        Thread.sleep(1000);
+        driver.navigate().to("http://localhost:"+port+"/staff/scanQR");
+        Thread.sleep(2000);
         WebElement label = driver.findElement(By.tagName("h1"));
         assertEquals("Successful Scan", label.getText());
     }
