@@ -6,7 +6,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 
 import java.util.List;
 
-public class Hashing {
+public class HashDetails {
 
     // Encoder used for hashing and comparing hashed values.
     @Bean

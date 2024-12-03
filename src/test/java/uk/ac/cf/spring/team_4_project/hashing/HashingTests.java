@@ -1,8 +1,10 @@
 package uk.ac.cf.spring.team_4_project.hashing;
 
 import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
-
+import org.springframework.test.web.servlet.MockMvc;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
@@ -10,25 +12,29 @@ import java.util.List;
 import static org.junit.jupiter.api.Assertions.*;
 
 @SpringBootTest
+@AutoConfigureMockMvc
 public class HashingTests {
+    @Autowired
+    private MockMvc mvc;
+
     @Test
     public void listOfOneHashesCorrectly(){
         // Given
-        Hashing hashing = new Hashing();
+        HashDetails hash = new HashDetails();
         List<Object> list = new ArrayList<>();
         list.add("test1");
 
         // When
-        String hashed_list = hashing.hashList(list);
+        String hashed_list = hash.hashList(list);
 
         // Then
-        assertTrue(hashing.hashChecker(hashed_list, list));
+        assertTrue(hash.hashChecker(hashed_list, list));
     }
 
     @Test
     public void listOfFiveHashesCorrectly(){
         // Given
-        Hashing hashing = new Hashing();
+        HashDetails hash = new HashDetails();
         List<Object> list = new ArrayList<>();
         LocalDateTime time = LocalDateTime.now();
         list.add("test1");
@@ -38,16 +44,16 @@ public class HashingTests {
         list.add(time);
 
         // When
-        String hashed_list = hashing.hashList(list);
+        String hashed_list = hash.hashList(list);
 
         // Then
-        assertTrue(hashing.hashChecker(hashed_list, list));
+        assertTrue(hash.hashChecker(hashed_list, list));
     }
 
     @Test
     public void listOfTenHashesCorrectly(){
         // Given
-        Hashing hashing = new Hashing();
+        HashDetails hash = new HashDetails();
         List<Object> list = new ArrayList<>();
         LocalDateTime time = LocalDateTime.now();
         list.add("test1");
@@ -63,16 +69,16 @@ public class HashingTests {
         list.add("test10");
 
         // When
-        String hashed_list = hashing.hashList(list);
+        String hashed_list = hash.hashList(list);
 
         // Then
-        assertTrue(hashing.hashChecker(hashed_list, list));
+        assertTrue(hash.hashChecker(hashed_list, list));
     }
 
     @Test
     public void listOfDifferentTypesHashesCorrectly(){
         // Given
-        Hashing hashing = new Hashing();
+        HashDetails hash = new HashDetails();
         List<Object> list = new ArrayList<>();
         LocalDateTime time = LocalDateTime.now();
         list.add("test1");
@@ -80,16 +86,16 @@ public class HashingTests {
         list.add(1);
 
         // When
-        String hashed_list = hashing.hashList(list);
+        String hashed_list = hash.hashList(list);
 
         // Then
-        assertTrue(hashing.hashChecker(hashed_list, list));
+        assertTrue(hash.hashChecker(hashed_list, list));
     }
 
     @Test
     public void incorrectHashIsNotTrue(){
         // Given
-        Hashing hashing = new Hashing();
+        HashDetails hash = new HashDetails();
         List<Object> list = new ArrayList<>();
         List<Object> bad_list = new ArrayList<>();
         LocalDateTime time = LocalDateTime.now();
@@ -98,52 +104,52 @@ public class HashingTests {
         bad_list.add(1);
 
         // When
-        String hashed_list = hashing.hashList(list);
+        String hashed_list = hash.hashList(list);
 
         // Then
-        assertFalse(hashing.hashChecker(hashed_list, bad_list));
+        assertFalse(hash.hashChecker(hashed_list, bad_list));
     }
 
     @Test
     public void hashWorksWithNoParameters(){
         // Given
-        Hashing hashing = new Hashing();
+        HashDetails hash = new HashDetails();
         List<Object> list = new ArrayList<>();
 
         // When
-        String hashed_list = hashing.hashList(list);
+        String hashed_list = hash.hashList(list);
 
         // Then
-        assertTrue(hashing.hashChecker(hashed_list, list));
+        assertTrue(hash.hashChecker(hashed_list, list));
     }
 
     @Test
     public void hashHandlesSpecialCharacters(){
         // Given
-        Hashing hashing = new Hashing();
+        HashDetails hash = new HashDetails();
         List<Object> list = new ArrayList<>();
         list.add("test@gmail.com");
         list.add("&&");
 
         // When
-        String hashed_list = hashing.hashList(list);
+        String hashed_list = hash.hashList(list);
 
         // Then
-        assertTrue(hashing.hashChecker(hashed_list, list));
+        assertTrue(hash.hashChecker(hashed_list, list));
     }
 
     @Test
     public void differentHashesForCaseSensitivity(){
         // Given
-        Hashing hashing = new Hashing();
+        HashDetails hash = new HashDetails();
         List<Object> list = new ArrayList<>();
         list.add("hello");
         List<Object> list2 = new ArrayList<>();
         list.add("Hello");
 
         // When
-        String hashed_list = hashing.hashList(list);
-        String hashed_list2 = hashing.hashList(list2);
+        String hashed_list = hash.hashList(list);
+        String hashed_list2 = hash.hashList(list2);
 
         // Then
         assertNotSame(hashed_list, hashed_list2);

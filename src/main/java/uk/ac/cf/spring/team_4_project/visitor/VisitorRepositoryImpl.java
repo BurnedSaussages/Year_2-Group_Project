@@ -63,6 +63,6 @@ public class VisitorRepositoryImpl implements VisitorRepository {
 //    }
     public List getCountVisitors() {
         String sql = "SELECT COUNT(*) FROM visitors";
-        return jdbc.queryForList(sql);
+        return jdbc.queryForList(sql, String.class);
     }
 }
