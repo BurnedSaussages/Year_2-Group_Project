@@ -1,10 +1,11 @@
-package uk.ac.cf.spring.team_4_project.hash;
+package uk.ac.cf.spring.team_4_project.hashing;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 
 import java.util.List;
+
 public class HashDetails {
 
     // Encoder used for hashing and comparing hashed values.
@@ -16,11 +17,12 @@ public class HashDetails {
     // Function to hash a variable amount of inputs
     // List<Object> hashedDetails: List of data being hashed
     // Return a hashed string
-    public String hash(List<Object> hashed_details){
+    public String hashList(List<Object> hashed_details){
         StringBuilder concat_params = new StringBuilder();
         for(Object detail : hashed_details){
             concat_params.append(detail.toString());
         }
+        System.out.println(concat_params);
         return encoder().encode(concat_params);
     }
 

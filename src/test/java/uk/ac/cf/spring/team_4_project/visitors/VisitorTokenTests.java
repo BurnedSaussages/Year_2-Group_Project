@@ -7,7 +7,7 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
-import uk.ac.cf.spring.team_4_project.hash.HashDetails;
+import uk.ac.cf.spring.team_4_project.hashing.HashDetails;
 import uk.ac.cf.spring.team_4_project.visitor.VisitorDetails;
 import uk.ac.cf.spring.team_4_project.visitor.VisitorService;
 

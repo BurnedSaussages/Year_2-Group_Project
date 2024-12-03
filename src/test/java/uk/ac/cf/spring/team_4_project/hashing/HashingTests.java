@@ -1,11 +1,10 @@
-package uk.ac.cf.spring.team_4_project.hash;
+package uk.ac.cf.spring.team_4_project.hashing;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.web.servlet.MockMvc;
-
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
@@ -14,7 +13,7 @@ import static org.junit.jupiter.api.Assertions.*;
 
 @SpringBootTest
 @AutoConfigureMockMvc
-public class HashTests {
+public class HashingTests {
     @Autowired
     private MockMvc mvc;
 
@@ -26,7 +25,7 @@ public class HashTests {
         list.add("test1");
 
         // When
-        String hashed_list = hash.hash(list);
+        String hashed_list = hash.hashList(list);
 
         // Then
         assertTrue(hash.hashChecker(hashed_list, list));
@@ -45,7 +44,7 @@ public class HashTests {
         list.add(time);
 
         // When
-        String hashed_list = hash.hash(list);
+        String hashed_list = hash.hashList(list);
 
         // Then
         assertTrue(hash.hashChecker(hashed_list, list));
@@ -70,7 +69,7 @@ public class HashTests {
         list.add("test10");
 
         // When
-        String hashed_list = hash.hash(list);
+        String hashed_list = hash.hashList(list);
 
         // Then
         assertTrue(hash.hashChecker(hashed_list, list));
@@ -87,7 +86,7 @@ public class HashTests {
         list.add(1);
 
         // When
-        String hashed_list = hash.hash(list);
+        String hashed_list = hash.hashList(list);
 
         // Then
         assertTrue(hash.hashChecker(hashed_list, list));
@@ -105,7 +104,7 @@ public class HashTests {
         bad_list.add(1);
 
         // When
-        String hashed_list = hash.hash(list);
+        String hashed_list = hash.hashList(list);
 
         // Then
         assertFalse(hash.hashChecker(hashed_list, bad_list));
@@ -118,7 +117,7 @@ public class HashTests {
         List<Object> list = new ArrayList<>();
 
         // When
-        String hashed_list = hash.hash(list);
+        String hashed_list = hash.hashList(list);
 
         // Then
         assertTrue(hash.hashChecker(hashed_list, list));
@@ -133,7 +132,7 @@ public class HashTests {
         list.add("&&");
 
         // When
-        String hashed_list = hash.hash(list);
+        String hashed_list = hash.hashList(list);
 
         // Then
         assertTrue(hash.hashChecker(hashed_list, list));
@@ -149,8 +148,8 @@ public class HashTests {
         list.add("Hello");
 
         // When
-        String hashed_list = hash.hash(list);
-        String hashed_list2 = hash.hash(list2);
+        String hashed_list = hash.hashList(list);
+        String hashed_list2 = hash.hashList(list2);
 
         // Then
         assertNotSame(hashed_list, hashed_list2);
