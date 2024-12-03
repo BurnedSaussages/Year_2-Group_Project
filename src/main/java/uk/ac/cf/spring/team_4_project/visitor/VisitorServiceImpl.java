@@ -57,9 +57,10 @@ public class VisitorServiceImpl implements VisitorService{
     public String getHashedToken(HashDetails hashDetails, String firstname, String surname, String email, String organisation, LocalDateTime start_time, LocalDateTime end_time, Long site_id, int authorisation, String role) {
         List<Object> detailsList = new ArrayList<>();
         detailsList.add("visitors//");
+        detailsList.add(email);
+        detailsList.add("//");
         detailsList.add(firstname);
         detailsList.add(surname);
-        detailsList.add(email);
         detailsList.add(organisation);
         detailsList.add(start_time);
         detailsList.add(end_time);

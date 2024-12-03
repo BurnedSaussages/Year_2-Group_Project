@@ -4,6 +4,7 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.RowMapper;
 import org.springframework.stereotype.Repository;
 
+import java.time.LocalDateTime;
 import java.util.Collection;
 import java.util.List;
 import java.util.Map;
@@ -58,5 +59,39 @@ public class VisitorRepositoryImpl implements VisitorRepository {
     public List getCountVisitors() {
         String sql = "SELECT COUNT(*) FROM visitors";
         return jdbc.queryForList(sql, String.class);
+    }
+    public List<String> getToken(String email) {
+        String sql = "SELECT token FROM visitors WHERE email = ?";
+        return jdbc.queryForList(sql, String.class, email);
+    }
+    public List<Long> getVisitorId(String email) {
+        String sql = "SELECT visitor_id FROM visitors WHERE email = ?";
+        return jdbc.queryForList(sql, Long.class, email);
+    }
+    public List<Long> isVisitorInClockTable(String email) {
+        String sql = "SELECT COUNT(*) FROM clock_in_out_visitor WHERE visitor_id = ?";
+        return jdbc.queryForList(sql, Long.class, getVisitorId(email).get(0));
+    }
+    public void clockInVisitor(String email, LocalDateTime request_time) {
+        String sql = "INSERT INTO clock_in_out_visitor" + "(visitor_id, clock_in_time)" + "VALUES(?,?)";
+        jdbc.update(sql,
+                getVisitorId(email).get(0),
+                request_time);
+    }
+    public List<Object> latestVisitorClockEntry(String email) {
+        String sql = "SELECT clock_out_time FROM clock_in_out_visitor " +
+                "WHERE visitor_clock_id = (SELECT MAX(visitor_clock_id) FROM clock_in_out_visitor WHERE visitor_id = ?)";
+        return jdbc.queryForList(sql, Object.class, getVisitorId(email).get(0));
+    }
+    public void clockOutVisitor(String email, LocalDateTime request_time) {
+        String sql = "UPDATE clock_in_out_visitor SET clock_out_time = ? WHERE visitor_clock_id = ?";
+        jdbc.update(sql,
+                request_time,
+                getLatestVisitorEntryId(email).get(0));
+    }
+    public List<Long> getLatestVisitorEntryId(String email) {
+        String sql = "SELECT visitor_clock_id FROM clock_in_out_visitor " +
+                "WHERE visitor_clock_id = (SELECT MAX(visitor_clock_id) FROM clock_in_out_visitor WHERE visitor_id = ?)";
+        return jdbc.queryForList(sql, Long.class, getVisitorId(email).get(0));
     }
 }

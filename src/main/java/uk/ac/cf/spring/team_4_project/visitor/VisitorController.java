@@ -27,9 +27,11 @@ public class VisitorController {
     // dependency injection for visitor service code
     private VisitorService visitorService;
     private StaffServiceImpl staffService;
-    public VisitorController(VisitorService aVisitorService, StaffServiceImpl aStaffService) {
+    private ClockInOutService test_clock;
+    public VisitorController(VisitorService aVisitorService, StaffServiceImpl aStaffService, ClockInOutService aClockInOutService) {
         this.visitorService = aVisitorService;
         this.staffService = aStaffService;
+        this.test_clock = aClockInOutService;
     }
     // This will take users to the continue with google page
 //    @GetMapping("/authenticate")
@@ -76,12 +78,12 @@ public class VisitorController {
             visitor.setToken(visitorService.getHashedToken(hashDetails, visitor.getFirstname(), visitor.getSurname(), visitor.getEmail(), visitor.getOrganisation(),
                     visitor.getStart_time(), visitor.getEnd_time(), visitor.getSite_id(), 1, "ROLE_VISITOR"));
             visitorService.addVisitor(visitor);
-            ClockInOutServiceImpl test_clock = new ClockInOutServiceImpl();
-            test_clock.clockControl("visitors//sdfhjkdhsfkf");
-            test_clock.clockControl("visitor//sdfhjkdhsfkf");
-            test_clock.clockControl("staff//sdfhjkdhsfkf");
-            test_clock.clockControl("visitorssdfhjkdhsfkf");
-            test_clock.clockControl("");
+
+//            test_clock.clockControl("visitors//sdfhjkdhsfkf");
+//            test_clock.clockControl("visitor//sdfhjkdhsfkf");
+//            test_clock.clockControl("staff//sdfhjkdhsfkf");
+//            test_clock.clockControl("visitorssdfhjkdhsfkf");
+//            test_clock.clockControl("");
         }
         return modelAndView;
     }

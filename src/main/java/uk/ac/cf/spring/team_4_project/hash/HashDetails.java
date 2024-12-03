@@ -21,6 +21,8 @@ public class HashDetails {
         for(Object detail : hashed_details){
             concat_params.append(detail.toString());
         }
+        // REMOVE ME!
+//        System.out.println(concat_params);
         return encoder().encode(concat_params);
     }
 
@@ -34,5 +36,8 @@ public class HashDetails {
             concat_params.append(detail.toString());
         }
         return encoder().matches(concat_params, hashed);
+    }
+    public Boolean hashChecker(String hashed, String string_to_compare) {
+        return encoder().matches(string_to_compare, hashed);
     }
 }

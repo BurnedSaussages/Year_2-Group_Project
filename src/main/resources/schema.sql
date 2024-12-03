@@ -67,10 +67,13 @@ CREATE TABLE clock_in_out_visitor (
   visitor_clock_id    BIGINT AUTO_INCREMENT PRIMARY KEY,
   visitor_id    BIGINT,
   clock_in_time    DATETIME NOT NULL,
-  clock_out_time    DATETIME NOT NULL,
+  clock_out_time    DATETIME,
   CONSTRAINT fk_clock_visitors_visitor_id
       FOREIGN KEY (visitor_id)
       REFERENCES visitors(visitor_id)
       ON UPDATE CASCADE
       ON DELETE SET NULL
 ) ENGINE = INNODB;
+
+
+SELECT clock_out_time FROM clock_in_out_visitor WHERE visitor_clock_id = (SELECT MAX(visitor_clock_id) FROM clock_in_out_visitor WHERE visitor_id = 13);
