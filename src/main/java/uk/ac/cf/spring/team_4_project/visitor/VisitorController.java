@@ -88,7 +88,7 @@ public class VisitorController {
         modelAndView.addObject("sites", visitorService.getSites());
         // List token = visitorService.getToken(visitor);
         // QR Code sourced from https://medium.com/nerd-for-tech/how-to-generate-qr-code-in-java-spring-boot-134adb81f10d
-        String token = "Hi! Christmas is getting closer and closer. For the week of 09/09/12 for the week of i dont lnow aaJSjajsdb Thanks smiley fac eHAHAHHAHAHAHA bite.";
+        String token = "Testing.";
         QrCode qr = new QrCode();
         byte[] image = new byte[0];
         try{

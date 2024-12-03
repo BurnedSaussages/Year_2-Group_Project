@@ -1,14 +1,12 @@
-package uk.ac.cf.spring.team_4_project.hash;
+package uk.ac.cf.spring.team_4_project.hashing;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 
-import java.time.LocalDateTime;
-import java.util.ArrayList;
 import java.util.List;
 
-public class Hash {
+public class Hashing {
 
     // Encoder used for hashing and comparing hashed values.
     @Bean
@@ -19,7 +17,7 @@ public class Hash {
     // Function to hash a variable amount of inputs
     // List<Object> hashedDetails: List of data being hashed
     // Return a hashed string
-    public String hash(List<Object> hashed_details){
+    public String hashList(List<Object> hashed_details){
         StringBuilder concat_params = new StringBuilder();
         for(Object detail : hashed_details){
             concat_params.append(detail.toString());
@@ -38,18 +36,5 @@ public class Hash {
             concat_params.append(detail.toString());
         }
         return encoder().matches(concat_params, hashed);
-    }
-
-    public static void main(String[] args) {
-        LocalDateTime time = LocalDateTime.now();
-        Hash hash = new Hash();
-        List<Object> list = new ArrayList<>();
-        list.add("Staff");
-        list.add("guy@gmail.com");
-        list.add(time);
-        String hashed_details = hash.hash(list);
-        System.out.println(hashed_details);
-        System.out.println(hash.hashChecker(hashed_details, list));
-
     }
 }
