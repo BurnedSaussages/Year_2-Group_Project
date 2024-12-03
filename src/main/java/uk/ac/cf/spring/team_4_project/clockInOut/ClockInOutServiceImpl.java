@@ -4,7 +4,7 @@ import lombok.RequiredArgsConstructor;
 import net.bytebuddy.asm.Advice;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-import uk.ac.cf.spring.team_4_project.hash.HashDetails;
+import uk.ac.cf.spring.team_4_project.hashing.HashDetails;
 import uk.ac.cf.spring.team_4_project.visitor.VisitorRepository;
 
 import java.time.LocalDateTime;

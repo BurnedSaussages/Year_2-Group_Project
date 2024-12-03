@@ -29,10 +29,10 @@ public class SecurityConfig {
                         .requestMatchers("/authenticate").not().hasAuthority("OIDC_USER")
                         .requestMatchers("/visitor_staff_redirect").authenticated()
                         // this ensures that only users that have authenticated with osuath2 can access the 'request-access' page
-                        .requestMatchers("/visitor/request-access").hasAuthority("OIDC_USER")
-                        .requestMatchers("/staff/homepage").hasRole("STAFF")
+                        .requestMatchers("/visitor/**").hasAuthority("OIDC_USER")
+                        .requestMatchers("/staff/homepage").hasRole("STAFF"))
                         //.requestMatchers("/staff/scanQR").hasRole("STAFF")
-                        )
+
                         // ensures a staff member is authenticated to access the homepage
                 // this sets the login for oauth2 to the 'authenticate' url and ensures that once they have successfully authenticated, are redirected to the 'request-access' url
                 .oauth2Login(oauth2Login -> oauth2Login

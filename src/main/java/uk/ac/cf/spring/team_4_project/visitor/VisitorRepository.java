@@ -10,6 +10,7 @@ public interface VisitorRepository {
     // code for if client wants visitors to be able to pick staff members
 //    List getStaff(Long id);
     List getCountVisitors();
+    List getToken(VisitorDetails visitor);
     List<String> getToken(String email);
 //    List<Long> getVisitorId(String email);
     List<Long> isVisitorInClockTable(String email);

@@ -3,7 +3,7 @@ package uk.ac.cf.spring.team_4_project.visitor;
 import org.springframework.cglib.core.Local;
 import org.springframework.stereotype.Service;
 import org.springframework.validation.ObjectError;
-import uk.ac.cf.spring.team_4_project.hash.HashDetails;
+import uk.ac.cf.spring.team_4_project.hashing.HashDetails;
 
 import java.lang.reflect.Array;
 import java.time.LocalDateTime;
@@ -67,6 +67,6 @@ public class VisitorServiceImpl implements VisitorService{
         detailsList.add(site_id);
         detailsList.add(authorisation);
         detailsList.add(role);
-        return hashDetails.hash(detailsList);
+        return hashDetails.hashList(detailsList);
     }
 }

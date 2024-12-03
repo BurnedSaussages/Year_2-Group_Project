@@ -1,7 +1,6 @@
 package uk.ac.cf.spring.team_4_project.visitor;
-import uk.ac.cf.spring.team_4_project.clockInOut.ClockInOutService;
-import uk.ac.cf.spring.team_4_project.clockInOut.ClockInOutServiceImpl;
-import uk.ac.cf.spring.team_4_project.hash.HashDetails;
+import com.google.zxing.WriterException;
+import uk.ac.cf.spring.team_4_project.hashing.HashDetails;
 import uk.ac.cf.spring.team_4_project.staff.*;
 import jakarta.servlet.http.HttpSession;
 import jakarta.validation.Valid;
@@ -17,9 +16,13 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.servlet.ModelAndView;
 
+import java.io.IOException;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
+import java.util.Base64;
 import java.util.List;
+
+import static uk.ac.cf.spring.team_4_project.qr.QrCode.getQRCodeImage;
 
 @RequestMapping("/visitor")
 @Controller
@@ -27,11 +30,9 @@ public class VisitorController {
     // dependency injection for visitor service code
     private VisitorService visitorService;
     private StaffServiceImpl staffService;
-    private ClockInOutService test_clock;
-    public VisitorController(VisitorService aVisitorService, StaffServiceImpl aStaffService, ClockInOutService aClockInOutService) {
+    public VisitorController(VisitorService aVisitorService, StaffServiceImpl aStaffService) {
         this.visitorService = aVisitorService;
         this.staffService = aStaffService;
-        this.test_clock = aClockInOutService;
     }
     // This will take users to the continue with google page
 //    @GetMapping("/authenticate")
@@ -73,20 +74,45 @@ public class VisitorController {
             List sites = visitorService.getSites();
             modelAndView.addObject("sites", sites);
         } else {
-            modelAndView = new ModelAndView("redirect:/temp/success");
+            modelAndView = new ModelAndView("redirect:/visitor/home");
             HashDetails hashDetails = new HashDetails();
             visitor.setToken(visitorService.getHashedToken(hashDetails, visitor.getFirstname(), visitor.getSurname(), visitor.getEmail(), visitor.getOrganisation(),
                     visitor.getStart_time(), visitor.getEnd_time(), visitor.getSite_id(), 1, "ROLE_VISITOR"));
             visitorService.addVisitor(visitor);
-
-//            test_clock.clockControl("visitors//sdfhjkdhsfkf");
-//            test_clock.clockControl("visitor//sdfhjkdhsfkf");
-//            test_clock.clockControl("staff//sdfhjkdhsfkf");
-//            test_clock.clockControl("visitorssdfhjkdhsfkf");
-//            test_clock.clockControl("");
         }
         return modelAndView;
     }
     //new Visitor controller here that take code above and redirects the user to their homepage
     //can then create the visitor service
+
+    @GetMapping("/home")
+    public ModelAndView requestVisitorQRCode(HttpSession session, Model model){
+        VisitorDetails visitor = (VisitorDetails) session.getAttribute("visitor");
+        ModelAndView modelAndView = new ModelAndView("/visitors/visitor_home");
+        modelAndView.addObject("visitorDetails", visitor);
+        modelAndView.addObject("sites", visitorService.getSites());
+        // QR Code sourced from https://medium.com/nerd-for-tech/how-to-generate-qr-code-in-java-spring-boot-134adb81f10d
+        StringBuilder qr_string = new StringBuilder();
+        // Getting the details is subject to change depending on how the visitor login works
+        qr_string.append("visitor//");
+        qr_string.append(visitor.getEmail());
+        qr_string.append("//");
+        qr_string.append(visitor.getFirstname());
+        qr_string.append(visitor.getSurname());
+        qr_string.append(visitor.getOrganisation());
+        qr_string.append(visitor.getStart_time());
+        qr_string.append(visitor.getEnd_time());
+        qr_string.append(visitor.getSite_id());
+        qr_string.append("0");
+        qr_string.append("ROLE_VISITOR");
+        byte[] image = new byte[0];
+        try{
+            image = getQRCodeImage(qr_string.toString(),250,250);
+        } catch (WriterException | IOException e) {
+            e.printStackTrace();
+        }
+        String qrcode = Base64.getEncoder().encodeToString(image);
+        modelAndView.addObject("qrcode", qrcode);
+        return modelAndView;
+    }
 }
