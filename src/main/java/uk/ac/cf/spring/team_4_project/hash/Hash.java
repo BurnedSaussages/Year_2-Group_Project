@@ -24,6 +24,7 @@ public class Hash {
         for(Object detail : hashed_details){
             concat_params.append(detail.toString());
         }
+        System.out.println(concat_params);
         return encoder().encode(concat_params);
     }
 

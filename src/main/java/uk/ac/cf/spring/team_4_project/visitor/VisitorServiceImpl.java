@@ -48,4 +48,6 @@ public class VisitorServiceImpl implements VisitorService{
 //    public List getStaff(Long id) {
 //        return visitorRepository.getStaff(id);
 //    }
+    @Override
+    public List getToken(VisitorDetails visitor){return visitorRepository.getToken(visitor);}
 }

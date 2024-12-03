@@ -22,7 +22,7 @@ main{
 }
 
 .qr-card{
-    width: 20vw;
+    width: 15vw;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -30,11 +30,11 @@ main{
     border: 2px solid #CD531D;
     border-radius: 5px;
     font-family: 'Comfortaa', sans-serif;
+    padding: 5px;
 }
 
 .qr{
-    height: 45%;
-    width: 100%;
+    height: 200px;
 }
 
 .user-details{
@@ -45,3 +45,11 @@ main{
     margin-bottom: 10px;
 }
 
+@media only screen and (max-width: 1020px){
+    .qr-card{
+        height: 250px;
+        width: 45vw;
+        flex-direction: row;
+    }
+
+}

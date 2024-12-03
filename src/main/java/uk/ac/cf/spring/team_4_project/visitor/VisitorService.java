@@ -10,4 +10,5 @@ public interface VisitorService {
     List getSites();
     // code for if client wants visitors to be able to pick staff members
     //    List getStaff(Long id);
+    List getToken(VisitorDetails visitor);
 }
