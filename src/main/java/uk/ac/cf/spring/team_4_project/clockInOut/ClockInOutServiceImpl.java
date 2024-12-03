@@ -13,6 +13,7 @@ public class ClockInOutServiceImpl implements ClockInOutService{
     private VisitorRepository visitorRepository;
 
     public void clockControl(String qr_val) {
+        System.out.println(qr_val);
         String[] user_type = qr_val.split("//");
         if (user_type.length > 1) {
             if (user_type[0].equals("visitors")) {
