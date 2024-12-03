@@ -4,11 +4,8 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 
-import java.time.LocalDateTime;
-import java.util.ArrayList;
 import java.util.List;
-
-public class Hash {
+public class HashDetails {
 
     // Encoder used for hashing and comparing hashed values.
     @Bean
@@ -37,18 +34,5 @@ public class Hash {
             concat_params.append(detail.toString());
         }
         return encoder().matches(concat_params, hashed);
-    }
-
-    public static void main(String[] args) {
-        LocalDateTime time = LocalDateTime.now();
-        Hash hash = new Hash();
-        List<Object> list = new ArrayList<>();
-        list.add("Staff");
-        list.add("guy@gmail.com");
-        list.add(time);
-        String hashed_details = hash.hash(list);
-        System.out.println(hashed_details);
-        System.out.println(hash.hashChecker(hashed_details, list));
-
     }
 }

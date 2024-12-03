@@ -18,8 +18,8 @@ public class SecurityConfig {
 //    private DataSource dataSource;
     // This stores all the url endpoints that will be accessible by all users of the web app
     public static final String[] ENDPOINT_WHITELIST = {
-        "/", "/css/**", "/js/**", "/staff/scannedQR", "/visitor-app", "/staff/scanQR", "/img/**", "/fonts/**", "/contact", "/temp/**", "/newStaff"
-    };
+            "/", "/css/**","/visitor-app", "/img/**", "/fonts/**", "/contact", "/temp/**", "/newStaff", "/error/**", "/error", "/js/**", "/staff/scannedQR", "/visitor-app", "/staff/scanQR",
+};
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity httpSecurity) throws Exception {
         httpSecurity
@@ -38,7 +38,9 @@ public class SecurityConfig {
                 .oauth2Login(oauth2Login -> oauth2Login
                         .loginPage("/authenticate")
                         .defaultSuccessUrl("/visitor_staff_redirect"))
-
+                .exceptionHandling(exceptionHandling -> exceptionHandling
+                        .accessDeniedPage("/error/403")
+                )
                 .formLogin(withDefaults());
 
 

@@ -1,14 +1,11 @@
 package uk.ac.cf.spring.team_4_project.hash;
 
-import jakarta.validation.constraints.AssertTrue;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.cglib.core.Local;
 import org.springframework.test.web.servlet.MockMvc;
 
-import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
@@ -24,7 +21,7 @@ public class HashTests {
     @Test
     public void listOfOneHashesCorrectly(){
         // Given
-        Hash hash = new Hash();
+        HashDetails hash = new HashDetails();
         List<Object> list = new ArrayList<>();
         list.add("test1");
 
@@ -38,7 +35,7 @@ public class HashTests {
     @Test
     public void listOfFiveHashesCorrectly(){
         // Given
-        Hash hash = new Hash();
+        HashDetails hash = new HashDetails();
         List<Object> list = new ArrayList<>();
         LocalDateTime time = LocalDateTime.now();
         list.add("test1");
@@ -57,7 +54,7 @@ public class HashTests {
     @Test
     public void listOfTenHashesCorrectly(){
         // Given
-        Hash hash = new Hash();
+        HashDetails hash = new HashDetails();
         List<Object> list = new ArrayList<>();
         LocalDateTime time = LocalDateTime.now();
         list.add("test1");
@@ -82,7 +79,7 @@ public class HashTests {
     @Test
     public void listOfDifferentTypesHashesCorrectly(){
         // Given
-        Hash hash = new Hash();
+        HashDetails hash = new HashDetails();
         List<Object> list = new ArrayList<>();
         LocalDateTime time = LocalDateTime.now();
         list.add("test1");
@@ -99,7 +96,7 @@ public class HashTests {
     @Test
     public void incorrectHashIsNotTrue(){
         // Given
-        Hash hash = new Hash();
+        HashDetails hash = new HashDetails();
         List<Object> list = new ArrayList<>();
         List<Object> bad_list = new ArrayList<>();
         LocalDateTime time = LocalDateTime.now();
@@ -117,7 +114,7 @@ public class HashTests {
     @Test
     public void hashWorksWithNoParameters(){
         // Given
-        Hash hash = new Hash();
+        HashDetails hash = new HashDetails();
         List<Object> list = new ArrayList<>();
 
         // When
@@ -130,7 +127,7 @@ public class HashTests {
     @Test
     public void hashHandlesSpecialCharacters(){
         // Given
-        Hash hash = new Hash();
+        HashDetails hash = new HashDetails();
         List<Object> list = new ArrayList<>();
         list.add("test@gmail.com");
         list.add("&&");
@@ -145,7 +142,7 @@ public class HashTests {
     @Test
     public void differentHashesForCaseSensitivity(){
         // Given
-        Hash hash = new Hash();
+        HashDetails hash = new HashDetails();
         List<Object> list = new ArrayList<>();
         list.add("hello");
         List<Object> list2 = new ArrayList<>();
