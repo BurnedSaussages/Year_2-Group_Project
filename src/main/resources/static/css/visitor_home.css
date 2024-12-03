@@ -48,7 +48,7 @@ main{
 @media only screen and (max-width: 1020px){
     .qr-card{
         height: 250px;
-        width: 45vw;
+        width: 75qvw;
         flex-direction: row;
     }
 
