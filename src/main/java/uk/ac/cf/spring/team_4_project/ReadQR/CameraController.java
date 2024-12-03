@@ -25,7 +25,7 @@ import java.util.Map;
 @RequiredArgsConstructor
 @Controller
 public class CameraController {
-
+    private byte iterator = 1;
     private final ClockInOutService clockInOutService;
 
     @PostMapping("/staff/scannedQR")
@@ -43,7 +43,11 @@ public class CameraController {
             ResponseEntity<String> response = ResponseEntity.ok(result.getText());
             String text = response.getBody();
             System.out.println(text);
-            clockInOutService.clockControl(text);
+            if (iterator % 2 == 0) {
+                clockInOutService.clockControl(text);
+                this.iterator = 0;
+            }
+            iterator++;
             return new ModelAndView("ReadQR/confirmQR").addObject("success","Successful Scan");
         } catch (NotFoundException e) { // if qr code is not found
             return new ModelAndView("ReadQR/confirmQR").addObject("success","No QR Code found");
