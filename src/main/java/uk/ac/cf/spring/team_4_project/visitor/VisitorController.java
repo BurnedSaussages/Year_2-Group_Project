@@ -75,9 +75,10 @@ public class VisitorController {
             visitorService.addVisitor(visitor);
             try {
                 // Send approval email
-                emailService.sendApprovalEmail(visitor.getEmail(), visitor.getFirstname(), visitor.getSurname());
+                emailService.sendApprovalEmail(visitor.getEmail(), visitor.getFirstname());
             } catch (MessagingException e) {
-                // return error page 
+                System.out.println("shits broken");
+                // return error page
                 e.printStackTrace();
             }
         }

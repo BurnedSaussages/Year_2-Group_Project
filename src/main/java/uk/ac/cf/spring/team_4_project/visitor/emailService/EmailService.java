@@ -6,8 +6,6 @@ import org.springframework.mail.javamail.JavaMailSender;
 import org.springframework.mail.javamail.MimeMessageHelper;
 import org.springframework.stereotype.Service;
 
-//import javax.mail.MessagingException;
-//import javax.mail.internet.MimeMessage;
 
 @Service
 public class EmailService {
@@ -19,14 +17,14 @@ public class EmailService {
         this.javaMailSender = javaMailSender;
     }
 
-    public void sendApprovalEmail(String toEmail, String name, String surname) throws MessagingException {
+    public void sendApprovalEmail(String toEmail, String firstname) throws MessagingException {
         MimeMessage message = javaMailSender.createMimeMessage();
         MimeMessageHelper helper = new MimeMessageHelper(message, true);
 
         // Set up email details
         helper.setTo(toEmail);
-        helper.setSubject("Your Account Has Been Approved");
-        helper.setText("Hello " + name + ",\n\nYour visitor account has been successfully approved. You can now access the site.\n\nBest regards,\nThe Team");
+        helper.setSubject("Your Account Has Been reqeusted");
+        helper.setText("Hello " + firstname + ",\n\nYour visitor account has been successfully sent for request and pending approval.\nMany Thanks\n Wales And Western Utilities");
 
         // Send the email
         javaMailSender.send(message);
