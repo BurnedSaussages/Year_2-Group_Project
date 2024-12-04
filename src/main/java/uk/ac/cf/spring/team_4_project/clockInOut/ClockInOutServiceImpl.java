@@ -23,7 +23,7 @@ public class ClockInOutServiceImpl implements ClockInOutService{
     private final StaffRepository staffRepository;
 
     public Boolean emailValidationOWASPRegex(String email) {
-        String regexPattern = "^[a-zA-Z0-9_+&*-]+(?:\\.[a-zA-Z0-9_+&*-]+)*@(?:[a-zA-Z0-9-]+\\.)+[a-zA-Z]{2,7}$";
+        String regexPattern = "^[a-zA-Z0-9_+&*-]+(?:\\.[a-zA-Z0-9_+&*-]+)*@(?:[a-zA-Z0-9-]+\\.)+[a-zA-Z]{2,7}$"; // Link for where I found the OWASP regex validation https://www.baeldung.com/java-email-validation-regex
         System.out.println(email.matches(regexPattern));
         return email.matches(regexPattern);
     }
@@ -34,17 +34,23 @@ public class ClockInOutServiceImpl implements ClockInOutService{
         if (emailValidationOWASPRegex(qr_details[1]).equals(true)){
             if (qr_details.length == 3) {
                 if (qr_details[0].equals("visitors")) {
-                    System.out.println("use visitors table");
+//                    System.out.println("use visitors table");
                     // add validation to ensure
                     try {
-                        VisitorCheckInOut(qr_details[1], qr_val, LocalDateTime.now());
+                        String successVisitorClock = VisitorCheckInOut(qr_details[1], qr_val, LocalDateTime.now());
+                        if (successVisitorClock.equals("bad token")) {
+                            return "bad credentials"; // can change later to get custom errors
+                        }
                     } catch (IndexOutOfBoundsException e) {
                         return "bad credentials"; // can change later to get custom errors
                     }
                 } else if (qr_details[0].equals("staff")) {
                     System.out.println("use staff table");
                     try {
-                        StaffCheckInOut(qr_details[1], qr_val, LocalDateTime.now());
+                        String successStaffClock = StaffCheckInOut(qr_details[1], qr_val, LocalDateTime.now());
+                        if (successStaffClock.equals("bad token")) {
+                            return "bad credentials"; // can change later to get custom errors
+                        }
                     } catch (IndexOutOfBoundsException e) {
                         return "bad credentials"; // can change later to get custom errors
                     }
@@ -63,7 +69,7 @@ public class ClockInOutServiceImpl implements ClockInOutService{
         return "success";
     }
 
-    public void VisitorCheckInOut(String email, String qr_val, LocalDateTime request_time) {
+    public String VisitorCheckInOut(String email, String qr_val, LocalDateTime request_time) {
         HashDetails hashDetails = new HashDetails();
         System.out.println(email);
         List<String> raw_token = visitorRepository.getToken(email);
@@ -87,12 +93,14 @@ public class ClockInOutServiceImpl implements ClockInOutService{
                 // add to clock in
                 visitorRepository.clockInVisitor(email, request_time);
             }
+            return "success";
         } else {
             System.out.println("Token doesn't match");
+            return "bad token";
         }
     }
 
-    public void StaffCheckInOut(String email, String qr_val, LocalDateTime request_time) {
+    public String StaffCheckInOut(String email, String qr_val, LocalDateTime request_time) {
         HashDetails hashDetails = new HashDetails();
         System.out.println(email);
         List<String> raw_token = staffRepository.getToken(email);
@@ -117,8 +125,10 @@ public class ClockInOutServiceImpl implements ClockInOutService{
                 // clock in
                 staffRepository.clockInStaff(email, request_time);
             }
+            return "success";
         } else {
             System.out.println("Token doesn't match");
+            return "bad token";
         }
     }
 
