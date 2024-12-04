@@ -4,7 +4,6 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.RowMapper;
 import org.springframework.stereotype.Repository;
 
-import java.util.Collection;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
@@ -50,12 +49,6 @@ public class VisitorRepositoryImpl implements VisitorRepository {
         return sites.stream().map(site -> List.of(site.get("site_id"), site.get("location_name")))
                 .collect(Collectors.toList());
     }
-
-    public List getToken(VisitorDetails visitor){
-        String email = visitor.getEmail();
-        String sql = "SELECT token FROM visitors WHERE email=\"%s\"".formatted(email);
-        return jdbc.queryForList(sql);
-    }
     // code for if client wants visitors to be able to pick staff members
 //    public List getStaff(Long id) {
 //        String sql = "SELECT CONCAT(firstname, ' ', surname) AS 'name' FROM staff WHERE site_id = ?";
@@ -64,5 +57,10 @@ public class VisitorRepositoryImpl implements VisitorRepository {
     public List getCountVisitors() {
         String sql = "SELECT COUNT(*) FROM visitors";
         return jdbc.queryForList(sql, String.class);
+    }
+
+    public Map getUserInfo(VisitorDetails visitor){
+        String sql = "SELECT firstname, surname, organisation, start_time, end_time, site_id FROM visitors WHERE email=\"%s\"".formatted(visitor.getEmail());
+        return jdbc.queryForMap(sql);
     }
 }
