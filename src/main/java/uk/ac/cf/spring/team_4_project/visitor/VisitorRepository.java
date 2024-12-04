@@ -9,5 +9,6 @@ public interface VisitorRepository {
     // code for if client wants visitors to be able to pick staff members
 //    List getStaff(Long id);
     List getCountVisitors();
+    Boolean CheckEmailExists(String email);
     List getToken(VisitorDetails visitor);
 }

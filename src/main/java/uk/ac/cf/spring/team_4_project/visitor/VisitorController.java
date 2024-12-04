@@ -51,6 +51,7 @@ public class VisitorController {
             String name = user.getAttribute("name");
             String email = user.getAttribute("email");//checks if oauth token with the authenticated user email mathces an email in the staff database
             // get the session for the user
+            System.out.println("In the get" + user);
             VisitorDetails visitor = (VisitorDetails) session.getAttribute("visitor");
             // if null (it should be), then will set the current values for the visitor using the visitor service interface
             if (visitor == null) {

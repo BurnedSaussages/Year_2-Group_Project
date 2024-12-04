@@ -14,6 +14,7 @@ INSERT INTO staff (firstname, surname, site_id, email) VALUES ('Chandler', 'Bing
 INSERT INTO staff (firstname, surname, site_id, email) VALUES ('Monica', 'Bing', 2, 'mbing@gmail.com');
 INSERT INTO staff (firstname, surname, site_id, email) VALUES ('Phoebe', 'Buffay',4, 'buffay@gmail.com');
 INSERT INTO staff (firstname, surname, site_id, email) VALUES ('Joey', 'Tribbiani',4, 'tribbiani@gmail.com');
+INSERT INTO staff (firstname, surname, site_id, email, role) VALUES ('Finn', 'Gallagher', 4, 'finng1107@gmail.com', 'ROLE_ADMIN');
 
 INSERT INTO staff (firstname, surname, site_id, email)
 VALUES
@@ -30,6 +31,8 @@ VALUES
     ('Matthew', 'White', NULL, 'matthew.white@example.com'),
     ('Sophia', 'Martinez', 3, 'sophia.martinez@example.com'),
     ('Sam', 'Carter', 1, 'samtc.1107@gmail.com');
+
+SELECT * FROM visitors;
 
 INSERT INTO visitors (firstname, surname, organisation, email, start_time, end_time, staff_id, site_id)
 VALUES

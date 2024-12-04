@@ -45,6 +45,10 @@ public class VisitorServiceImpl implements VisitorService{
         visitorRepository.addVisitor(visitor);
     }
     @Override
+    public Boolean CheckEmail(String email){
+        return visitorRepository.CheckEmailExists(email);
+    }
+    @Override
     public List getSites() {
         return visitorRepository.getSites();
     }
