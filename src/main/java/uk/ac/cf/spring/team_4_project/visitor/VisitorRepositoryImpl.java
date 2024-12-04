@@ -74,6 +74,10 @@ public class VisitorRepositoryImpl implements VisitorRepository {
         String sql = "SELECT visitor_id FROM visitors WHERE email = ?";
         return jdbc.queryForList(sql, Long.class, email);
     }
+    public List<Integer> getVisitorAuthorisation(String email) {
+        String sql = "SELECT authorisation FROM VISITORS WHERE email = ?";
+        return jdbc.queryForList(sql, Integer.class, email);
+    }
     public List<Long> isVisitorInClockTable(String email) {
         String sql = "SELECT COUNT(*) FROM clock_in_out_visitor WHERE visitor_id = ?";
         return jdbc.queryForList(sql, Long.class, getVisitorId(email).get(0));

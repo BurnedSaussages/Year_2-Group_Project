@@ -17,4 +17,5 @@ public interface VisitorRepository {
     void clockInVisitor(String email, LocalDateTime request_time);
     List<Object> latestVisitorClockEntry(String email);
     void clockOutVisitor(String email, LocalDateTime request_time);
+    List<Integer> getVisitorAuthorisation(String email);
 }

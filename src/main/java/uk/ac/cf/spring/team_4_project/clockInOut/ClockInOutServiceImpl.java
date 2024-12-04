@@ -38,7 +38,7 @@ public class ClockInOutServiceImpl implements ClockInOutService{
                     // add validation to ensure
                     try {
                         String successVisitorClock = VisitorCheckInOut(qr_details[1], qr_val, LocalDateTime.now());
-                        if (successVisitorClock.equals("bad token")) {
+                        if (successVisitorClock.equals("bad token") || successVisitorClock.equals("not authorised")) {
                             return "bad credentials"; // can change later to get custom errors
                         }
                     } catch (IndexOutOfBoundsException e) {
@@ -72,6 +72,11 @@ public class ClockInOutServiceImpl implements ClockInOutService{
     public String VisitorCheckInOut(String email, String qr_val, LocalDateTime request_time) {
         HashDetails hashDetails = new HashDetails();
         System.out.println(email);
+        List<Integer> raw_authorisation = visitorRepository.getVisitorAuthorisation(email);
+        if (raw_authorisation.get(0) == 0) {
+            System.out.println("Not authorised");
+            return "not authorised";
+        }
         List<String> raw_token = visitorRepository.getToken(email);
         System.out.println(raw_token.get(0));
         boolean token_match = hashDetails.hashChecker(raw_token.get(0), qr_val);
