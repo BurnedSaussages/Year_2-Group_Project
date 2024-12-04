@@ -44,7 +44,10 @@ public class CameraController {
             String text = response.getBody();
             System.out.println(text);
             if (iterator % 2 == 0) {
-                clockInOutService.clockControl(text);
+                String throwError = clockInOutService.clockControl(text);
+                if (throwError.equals("bad credentials")) {
+                    throw new IOException();
+                }
                 this.iterator = 0;
             }
             iterator++;

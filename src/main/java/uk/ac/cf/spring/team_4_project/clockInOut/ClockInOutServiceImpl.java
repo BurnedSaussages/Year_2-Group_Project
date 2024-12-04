@@ -2,6 +2,8 @@ package uk.ac.cf.spring.team_4_project.clockInOut;
 
 import lombok.RequiredArgsConstructor;
 import net.bytebuddy.asm.Advice;
+import org.apache.hc.core5.http.HttpStatus;
+import org.openqa.selenium.NotFoundException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import uk.ac.cf.spring.team_4_project.hashing.HashDetails;
@@ -20,23 +22,45 @@ public class ClockInOutServiceImpl implements ClockInOutService{
     private final VisitorRepository visitorRepository;
     private final StaffRepository staffRepository;
 
-    public void clockControl(String qr_val) {
+    public Boolean emailValidationOWASPRegex(String email) {
+        String regexPattern = "^[a-zA-Z0-9_+&*-]+(?:\\.[a-zA-Z0-9_+&*-]+)*@(?:[a-zA-Z0-9-]+\\.)+[a-zA-Z]{2,7}$";
+        System.out.println(email.matches(regexPattern));
+        return email.matches(regexPattern);
+    }
+
+    public String clockControl(String qr_val) {
         System.out.println(qr_val);
         String[] qr_details = qr_val.split("//");
-        if (qr_details.length == 3) {
-            if (qr_details[0].equals("visitors")) {
-                System.out.println("use visitors table");
-                // add validation to ensure
-                VisitorCheckInOut(qr_details[1], qr_val, LocalDateTime.now());
-            } else if (qr_details[0].equals("staff")) {
-                System.out.println("use staff table");
-                StaffCheckInOut(qr_details[1], qr_val, LocalDateTime.now());
+        if (emailValidationOWASPRegex(qr_details[1]).equals(true)){
+            if (qr_details.length == 3) {
+                if (qr_details[0].equals("visitors")) {
+                    System.out.println("use visitors table");
+                    // add validation to ensure
+                    try {
+                        VisitorCheckInOut(qr_details[1], qr_val, LocalDateTime.now());
+                    } catch (IndexOutOfBoundsException e) {
+                        return "bad credentials"; // can change later to get custom errors
+                    }
+                } else if (qr_details[0].equals("staff")) {
+                    System.out.println("use staff table");
+                    try {
+                        StaffCheckInOut(qr_details[1], qr_val, LocalDateTime.now());
+                    } catch (IndexOutOfBoundsException e) {
+                        return "bad credentials"; // can change later to get custom errors
+                    }
+                } else {
+                    System.out.println("invalid qr - sub");
+                    return "bad credentials"; // can change later to get custom errors
+                }
             } else {
-                System.out.println("invalid qr - sub");
+                System.out.println("Incorrect format for qr - total");
+                return "bad credentials"; // can change later to get custom errors
             }
         } else {
-            System.out.println("Incorrect format for qr - total");
+            System.out.println("bad email");
+            return "bad credentials"; // can change later to get custom errors
         }
+        return "success";
     }
 
     public void VisitorCheckInOut(String email, String qr_val, LocalDateTime request_time) {
