@@ -14,15 +14,15 @@
         <img th:src="@{/img/wwu_logo.png}" class="home-link" alt="Wales and Western Utilities Logo">
     </a>
     <div class="buttons">
-        <button class="nav-button" sec:authorize="!isAuthenticated()">
+        <button class="nav-button" sec:authorize="!isAuthenticated()" onclick="window.location.href = '/visitor/home'">
             <a href="/authenticate" class="text-link">Log In</a>
             <a href="/authenticate" class="profile-link"><img th:src="@{/img/profile.png}" alt="Profile Page Icon"></a>
         </button>
-        <button class="nav-button" sec:authorize="isAuthenticated()">
+        <button class="nav-button" sec:authorize="isAuthenticated()" onclick="window.location.href = '/visitor/home'">
             <a href="/visitor/home" class="text-link">Profile</a>
             <a href="/visitor/home" class="profile-link"><img th:src="@{/img/profile.png}" alt="Profile Page Icon"></a>
         </button>
-        <button class="nav-button">
+        <button class="nav-button" onclick="window.location.href = '/contact'">
             <a href="/contact" class="text-link">Get in Touch</a>
             <a href="/contact" class="profile-link"><img th:src="@{/img/contact.png}" alt="Contact Us Icon"></a>
         </button>

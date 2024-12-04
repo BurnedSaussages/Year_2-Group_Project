@@ -30,11 +30,12 @@ public class ViewLandingTests {
 
         // When
         String content = result.getResponse().getContentAsString();
+        System.out.println(content);
 
         // Then
         assertTrue(content.contains("<a href=\"/\" class=\"home-link\">"));
         assertTrue(content.contains("<img src=\"/img/wwu_logo.png\" class=\"home-link\" alt=\"Wales and Western Utilities Logo\">"));
-        assertTrue(content.contains("<button class=\"nav-button\">"));
+        assertTrue(content.contains("<button class=\"nav-button\" onclick=\"window.location.href = '/visitor/home'\">"));
         assertTrue(content.contains("<a href=\"/authenticate\" class=\"text-link\">Log In</a>"));
         assertTrue(content.contains("<a href=\"/authenticate\" class=\"profile-link\"><img src=\"/img/profile.png\" alt=\"Profile Page Icon\"></a>"));
         assertTrue(content.contains("<a href=\"/contact\" class=\"text-link\">Get in Touch</a>"));
@@ -57,7 +58,7 @@ public class ViewLandingTests {
       assertTrue(content.contains("<div class=\"left\">"));
       assertTrue(content.contains("<h1 class=\"welcome-title\">WELCOME!</h1>"));
       assertTrue(content.contains("<p class=\"welcome-text\">"));
-      assertTrue(content.contains("<button class=\"button-anim\">"));
+      assertTrue(content.contains("<button class=\"button-anim\" onclick=\"window.location.href = '/authenticate'\">"));
       assertTrue(content.contains("<div class=\"right\"></div>"));
   }
   @Test
