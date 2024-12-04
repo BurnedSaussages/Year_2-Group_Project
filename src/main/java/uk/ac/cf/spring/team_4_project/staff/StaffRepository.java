@@ -1,7 +1,15 @@
 package uk.ac.cf.spring.team_4_project.staff;
 
 
+import java.time.LocalDateTime;
+import java.util.List;
+
 public interface StaffRepository {
     boolean ifStaffExists(String email);
     void save(Staff CreateStaff);
+    List<String> getToken(String email);
+    List<Long> isStaffInClockTable(String email);
+    void clockInStaff(String email, LocalDateTime request_time);
+    List<Object> latestStaffClockEntry(String email);
+    void clockOutStaff(String email, LocalDateTime request_time);
 }

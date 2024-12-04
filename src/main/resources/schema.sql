@@ -17,6 +17,7 @@ CREATE TABLE staff (
    firstname    VARCHAR(50) NOT NULL,
    surname    VARCHAR(50) NOT NULL,
    site_id    BIGINT,
+   token    VARCHAR(64) NOT NULL,
    email    VARCHAR(250) NOT NULL,
    role    VARCHAR(25) DEFAULT 'ROLE_STAFF',
    CONSTRAINT fk_staff_site_id
@@ -35,15 +36,9 @@ CREATE TABLE visitors (
   token    VARCHAR(64),
   start_time    DATETIME NOT NULL,
   end_time    DATETIME NOT NULL,
-  staff_id    BIGINT,
   site_id    BIGINT,
   authorisation    INT NOT NULL DEFAULT 0,
   role    VARCHAR(25) NOT NULL DEFAULT 'ROLE_VISITOR',
-  CONSTRAINT fk_visitors_staff_id
-      FOREIGN KEY (staff_id)
-      REFERENCES staff(staff_id)
-      ON UPDATE CASCADE
-      ON DELETE SET NULL,
   CONSTRAINT fk_visitors_site_id
       FOREIGN KEY (site_id)
       REFERENCES site(site_id)

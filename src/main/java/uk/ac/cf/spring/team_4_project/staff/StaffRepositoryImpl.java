@@ -4,6 +4,9 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.RowMapper;
 import org.springframework.stereotype.Repository;
 
+import java.time.LocalDateTime;
+import java.util.List;
+
 @Repository
 public class StaffRepositoryImpl implements StaffRepository {
     private final JdbcTemplate jdbc;
@@ -45,4 +48,41 @@ public class StaffRepositoryImpl implements StaffRepository {
                 aStaff.getEmail()
         );
     }
+    @Override
+    public List<String> getToken(String email) {
+        String sql = "SELECT token FROM staff WHERE email = ?";
+        return jdbc.queryForList(sql, String.class, email);
+    }
+    public List<Long> getStaffId(String email) {
+        String sql = "SELECT visitor_id FROM staff WHERE email = ?";
+        return jdbc.queryForList(sql, Long.class, email);
+    }
+    public List<Long> isStaffInClockTable(String email) {
+        String sql = "SELECT COUNT(*) FROM clock_in_out_staff WHERE staff_id = ?";
+        return jdbc.queryForList(sql, Long.class, getStaffId(email).get(0));
+    }
+    public void clockInStaff(String email, LocalDateTime request_time) {
+        String sql = "INSERT INTO clock_in_out_staff" + "(staff_id, clock_in_time)" + "VALUES(?,?)";
+        jdbc.update(sql,
+                getStaffId(email).get(0),
+                request_time);
+    }
+    @Override
+    public List<Object> latestStaffClockEntry(String email) {
+        String sql = "SELECT clock_out_time FROM clock_in_out_staff " +
+                "WHERE staff_clock_id = (SELECT MAX(staff_clock_id) FROM clock_in_out_staff WHERE staff_id = ?)";
+        return jdbc.queryForList(sql, Object.class, getStaffId(email).get(0));
+    }
+    public void clockOutStaff(String email, LocalDateTime request_time) {
+        String sql = "UPDATE clock_in_out_staff SET clock_out_time = ? WHERE staff_clock_id = ?";
+        jdbc.update(sql,
+                request_time,
+                getLatestStaffEntryId(email).get(0));
+    }
+    public List<Long> getLatestStaffEntryId(String email) {
+        String sql = "SELECT staff_clock_id FROM clock_in_out_staff " +
+                "WHERE staff_clock_id = (SELECT MAX(staff_clock_id) FROM clock_in_out_staff WHERE staff_id = ?)";
+        return jdbc.queryForList(sql, Long.class, getStaffId(email).get(0));
+    }
+
 }
