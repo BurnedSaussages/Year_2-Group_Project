@@ -1,15 +1,23 @@
-#main_detail_container {
-    margin-top: 150px;
-    display: flex;
-    flex-direction: row;
-    justify-content: center;
+@font-face {
+    font-family: 'Comfortaa';
+    src: url(../fonts/Comfortaa/Comfortaa-VariableFont_wght.ttf) format('truetype');
 }
+
+#main_detail_container {
+    margin-top: 100px;
+    display: flex;
+    justify-content: center;
+    gap: 50px;
+}
+
 #set_details, #unset_details {
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
+    gap: 10px;
 }
+
 .detail_container {
     display: flex;
     flex-direction: column;
@@ -17,20 +25,24 @@
     align-items: center;
     margin: 5px;
 }
+
 .detail_label {
     font-size: small;
 }
+
 .no_edit_input {
     border-style: none;
     text-align: center;
     font-weight: 500;
 }
+
 .edit_input {
     border-radius: 20px;
     border-style: solid;
     border-color: black;
     border-width: 1px;
 }
+
 .no_edit_input, .edit_input {
     padding-top: 2px;
     padding-bottom: 2px;
@@ -38,3 +50,122 @@
     padding-right: 6px;
 }
 
+.edit_input {
+    border-radius: 0;
+    padding: 5px;
+    border: 2px solid #e0aa7e;
+    font-family: 'Comfortaa', sans-serif;
+    width: 25vw;
+    height: 5vh;
+}
+
+#site_id.edit_input {
+    width: 15vw;
+}
+
+button {
+    padding: 10px;
+    font-family: 'Comfortaa', sans-serif;
+    color: #FFF;
+    font-size: 16px;
+    background-color: #CD531D;
+    border: 0;
+    border-radius: 7px;
+    width: 130px;
+    transition: all 0.2s ease;
+    margin-top: 10px;
+}
+
+button:hover {
+    cursor: pointer;
+    box-shadow: inset 130px 0 0 0 #94350c;
+}
+
+.detail_label, .no_edit_input {
+    font-family: 'Comfortaa', sans-serif;
+}
+
+/*Dropdown styling*/
+
+
+.custom-select {
+    position: relative;
+    font-family: Arial;
+}
+
+.custom-select select {
+    display: none; /*hide original SELECT element:*/
+}
+
+/*style the arrow inside the select element:*/
+.select-selected:after {
+    position: absolute;
+    content: "";
+    top: 14px;
+    right: 10px;
+    width: 0;
+    height: 0;
+    border: 6px solid transparent;
+    border-color: #7f7f7f transparent transparent transparent;
+}
+
+/*point the arrow upwards when the select box is open (active):*/
+.select-selected.select-arrow-active:after {
+    border-color: transparent transparent #7f7f7f transparent;
+    top: 7px;
+}
+
+/*style the items (options), including the selected item:*/
+.select-items div, .select-selected {
+    color: #7F7F7F;
+    padding: 8px 10px;
+    font-size: 14px;
+    border: 2px solid transparent;
+    border-top: 0;
+    border-bottom: 0;
+    border-color: #e0aa7e;
+    cursor: pointer;
+    user-select: none;
+    background-color: #fff;
+}
+
+.select-selected {
+    border: 2px solid #e0aa7e;
+}
+
+.select-items:last-child {
+    border-bottom: 2px solid #e0aa7e;
+}
+
+/*style items (options):*/
+.select-items {
+    position: absolute;
+    background-color: #00000000;
+    top: 100%;
+    left: 0;
+    right: 0;
+    z-index: 99;
+}
+
+/*hide the items when the select box is closed:*/
+.select-hide {
+    display: none;
+}
+
+.select-items div:hover, .same-as-selected {
+    background-color: #feeee3;
+}
+
+#unset_details .detail_container {
+    display: flex;
+    align-items: flex-start;
+    justify-content: flex-start;
+    flex-direction: column;
+    gap: 10px;
+}
+
+@media only screen and (max-width: 960px) {
+    .content_wrapper {
+        background-color: green;
+    }
+}

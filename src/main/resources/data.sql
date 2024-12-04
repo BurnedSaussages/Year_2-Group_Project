@@ -29,7 +29,8 @@ VALUES
     ('Emma', 'Thomas', 1, 'emma.thomas@example.com'),
     ('Matthew', 'White', NULL, 'matthew.white@example.com'),
     ('Sophia', 'Martinez', 3, 'sophia.martinez@example.com'),
-    ('Sam', 'Carter', 1, 'samtc.1107@gmail.com');
+    ('Sam', 'Carter', 1, 'samtc.1107@gmail.com'),
+    ('Finn', 'Gallagher', 1, 'finng1107@gmail.com');
 
 INSERT INTO visitors (firstname, surname, organisation, email, start_time, end_time, staff_id, site_id)
 VALUES
