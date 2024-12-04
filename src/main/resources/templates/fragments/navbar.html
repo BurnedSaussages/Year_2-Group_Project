@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" xmlns:sec="http://www.w3.org/1999/xhtml">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -14,13 +14,21 @@
         <img th:src="@{/img/wwu_logo.png}" class="home-link" alt="Wales and Western Utilities Logo">
     </a>
     <div class="buttons">
-        <button class="nav-button">
+        <button class="nav-button" sec:authorize="!isAuthenticated()">
             <a href="/authenticate" class="text-link">Log In</a>
             <a href="/authenticate" class="profile-link"><img th:src="@{/img/profile.png}" alt="Profile Page Icon"></a>
+        </button>
+        <button class="nav-button" sec:authorize="isAuthenticated()">
+            <a href="/visitor/home" class="text-link">Profile</a>
+            <a href="/visitor/home" class="profile-link"><img th:src="@{/img/profile.png}" alt="Profile Page Icon"></a>
         </button>
         <button class="nav-button">
             <a href="/contact" class="text-link">Get in Touch</a>
             <a href="/contact" class="profile-link"><img th:src="@{/img/contact.png}" alt="Contact Us Icon"></a>
+        </button>
+        <button class="nav-button" sec:authorize="isAuthenticated()">
+            <a href="" class="text-link">Log Out</a>
+            <a href="" class="profile-link"><img th:src="@{/img/exit.png}" alt="Logout Icon"></a>
         </button>
     </div>
 </nav>
