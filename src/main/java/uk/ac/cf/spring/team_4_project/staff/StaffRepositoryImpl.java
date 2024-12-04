@@ -48,13 +48,15 @@ public class StaffRepositoryImpl implements StaffRepository {
                 aStaff.getEmail()
         );
     }
-    @Override
+
+    // USED FOR CHECK-IN-OUT
+
     public List<String> getToken(String email) {
         String sql = "SELECT token FROM staff WHERE email = ?";
         return jdbc.queryForList(sql, String.class, email);
     }
     public List<Long> getStaffId(String email) {
-        String sql = "SELECT visitor_id FROM staff WHERE email = ?";
+        String sql = "SELECT staff_id FROM staff WHERE email = ?";
         return jdbc.queryForList(sql, Long.class, email);
     }
     public List<Long> isStaffInClockTable(String email) {

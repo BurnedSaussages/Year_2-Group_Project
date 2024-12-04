@@ -42,7 +42,7 @@ public class ClockInOutServiceImpl implements ClockInOutService{
     public void VisitorCheckInOut(String email, String qr_val, LocalDateTime request_time) {
         HashDetails hashDetails = new HashDetails();
         System.out.println(email);
-        List<String> raw_token = staffRepository.getToken(email);
+        List<String> raw_token = visitorRepository.getToken(email);
         System.out.println(raw_token.get(0));
         boolean token_match = hashDetails.hashChecker(raw_token.get(0), qr_val);
         if (token_match) {
@@ -71,25 +71,26 @@ public class ClockInOutServiceImpl implements ClockInOutService{
     public void StaffCheckInOut(String email, String qr_val, LocalDateTime request_time) {
         HashDetails hashDetails = new HashDetails();
         System.out.println(email);
-        List<String> raw_token = visitorRepository.getToken(email);
+        List<String> raw_token = staffRepository.getToken(email);
         System.out.println(raw_token.get(0));
         boolean token_match = hashDetails.hashChecker(raw_token.get(0), qr_val);
         if (token_match) {
-            System.out.println("continue to check in/out");
+            System.out.println("continue to staff check in/out");
             if (isStaffInClockTable(email).get(0) > 0) {
                 System.out.print("checking if latest entry checkout is null...");
                 if (staffRepository.latestStaffClockEntry(email).get(0) == null) {
                     System.out.println("null");
-                    // add clock out to visitor
+                    // clock out
                     staffRepository.clockOutStaff(email, request_time);
                     System.out.println("complete");
                 } else {
+                    // clock in
                     System.out.println("not null - add new check in");
                     staffRepository.clockInStaff(email, request_time);
                 }
             } else {
                 System.out.println("adding to check in");
-                // add to clock in
+                // clock in
                 staffRepository.clockInStaff(email, request_time);
             }
         } else {
