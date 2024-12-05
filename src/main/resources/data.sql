@@ -33,7 +33,6 @@ VALUES
     ('Daiyan', 'Khan', 1, '$2a$12$NO1B7kHb1qoWJecSGkgYWujH6sVrPiRmDzysyTqZiIdRKLLr7GMdS', 'armour42arg@gmail.com'),
     ('Finn', 'Gallagher', 1, 'token', 'finng1107@gmail.com');
 
-SELECT * FROM visitors;
 INSERT INTO visitors (firstname, surname, organisation, email, token, start_time, end_time, site_id)
 VALUES
     ('John', 'Doe', 'TechCorp', 'john.doe@techcorp.com', null,'2024-11-28 09:00:00', '2024-11-28 11:00:00', 1),

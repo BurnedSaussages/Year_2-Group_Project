@@ -7,6 +7,10 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.servlet.ModelAndView;
+import uk.ac.cf.spring.team_4_project.hashing.HashDetails;
+
+import java.util.ArrayList;
+import java.util.List;
 
 @Controller
 public class StaffController {
@@ -37,6 +41,16 @@ public class StaffController {
             //return modelAndView;// refactor the return to the end.
         }
         else {
+            HashDetails hashDetails = new HashDetails();
+            List<Object> token_params = new ArrayList<>();
+            token_params.add("staff//");
+            token_params.add(staff.getEmail());
+            token_params.add("//");
+            token_params.add(staff.getFirstname());
+            token_params.add(staff.getSurname());
+            token_params.add(staff.getSite_id());
+            token_params.add("ROLE_STAFF");
+            staff.setToken(hashDetails.hashList(token_params));
             staffService.save(staff);
             modelAndView = new ModelAndView("redirect:/");
             //return modelAndView; // refactor the return to the end.

@@ -24,6 +24,7 @@ public class StaffRepositoryImpl implements StaffRepository {
                 rs.getString("firstname"),
                 rs.getString("surname"),
                 rs.getString("email"),
+                rs.getString("token"),
                 rs.getLong("site_id")
         );
     }
@@ -46,12 +47,13 @@ public class StaffRepositoryImpl implements StaffRepository {
     private void insert(Staff aStaff) { //insterts data into the database
         String staffInsertSQL =
                 "insert into staff " +
-                        "(firstname,surname,site_id,email)" +
-                        " values (?,?,?,?)";
+                        "(firstname,surname,site_id, token, email)" +
+                        " values (?,?,?,?,?)";
         jdbc.update(staffInsertSQL,
                 aStaff.getFirstname(),
                 aStaff.getSurname(),
                 aStaff.getSite_id(),
+                aStaff.getToken(),
                 aStaff.getEmail()
         );
     }

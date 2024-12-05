@@ -9,8 +9,9 @@ public class Staff {
     private String firstname;
     private String surname;
     private String email;
+    private String token;
     private Long site_id;
     public Staff() {
-        this("", "", "", 0L);
+        this("", "", "", "", 0L);
     }
 }
