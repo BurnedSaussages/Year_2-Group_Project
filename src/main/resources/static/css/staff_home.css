@@ -18,6 +18,12 @@ main{
     gap: 20px;
 }
 
+.nav-container{
+    display: flex;
+    justify-content: space-evenly;
+    gap: 30px;
+}
+
 .welcome{
     font-family: 'Comfortaa', sans-serif;
     color: #CD531D;

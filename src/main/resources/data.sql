@@ -8,41 +8,42 @@ INSERT INTO site (location_name) VALUES ('Cardiff');
 INSERT INTO site (location_name) VALUES ('Aberystwyth');
 
 # Staff temp data
-INSERT INTO staff (firstname, surname, site_id, email) VALUES ('Rachel', 'Green', 5, 'rachel@gmail.com');
-INSERT INTO staff (firstname, surname, site_id, email) VALUES ('Ross', 'Geller', 1, 'ross@gmail.com');
-INSERT INTO staff (firstname, surname, site_id, email) VALUES ('Chandler', 'Bing', 3, 'cbing@gmail.com');
-INSERT INTO staff (firstname, surname, site_id, email) VALUES ('Monica', 'Bing', 2, 'mbing@gmail.com');
-INSERT INTO staff (firstname, surname, site_id, email) VALUES ('Phoebe', 'Buffay',4, 'buffay@gmail.com');
-INSERT INTO staff (firstname, surname, site_id, email) VALUES ('Joey', 'Tribbiani',4, 'tribbiani@gmail.com');
+INSERT INTO staff (firstname, surname, site_id, token, email) VALUES ('Rachel', 'Green', 5, 'token', 'rachel@gmail.com');
+INSERT INTO staff (firstname, surname, site_id, token, email) VALUES ('Ross', 'Geller', 1, 'token', 'ross@gmail.com');
+INSERT INTO staff (firstname, surname, site_id, token, email) VALUES ('Chandler', 'Bing', 3, 'token', 'cbing@gmail.com');
+INSERT INTO staff (firstname, surname, site_id, token, email) VALUES ('Monica', 'Bing', 2, 'token', 'mbing@gmail.com');
+INSERT INTO staff (firstname, surname, site_id, token, email) VALUES ('Phoebe', 'Buffay',4, 'token', 'buffay@gmail.com');
+INSERT INTO staff (firstname, surname, site_id, token, email) VALUES ('Joey', 'Tribbiani',4, 'token', 'tribbiani@gmail.com');
 
-INSERT INTO staff (firstname, surname, site_id, email)
+INSERT INTO staff (firstname, surname, site_id, token, email)
 VALUES
-    ('John', 'Doe', 1, 'john.doe@example.com'),
-    ('John', 'Doe', 1, 'william.king3@btinternet.com'),
-    ('Iron', 'mike', 2, 'armour42arg@gmail.com'),
-    ('Jane', 'Smith', 2, 'jane.smith@example.com'),
-    ('Michael', 'Brown', 1, 'michael.brown@example.com'),
-    ('Emily', 'Davis', 3, 'emily.davis@example.com'),
-    ('Christopher', 'Wilson', NULL, 'christopher.wilson@example.com'),
-    ('Jessica', 'Taylor', 2, 'jessica.taylor@example.com'),
-    ('Daniel', 'Anderson', 3, 'daniel.anderson@example.com'),
-    ('Emma', 'Thomas', 1, 'emma.thomas@example.com'),
-    ('Matthew', 'White', NULL, 'matthew.white@example.com'),
-    ('Sophia', 'Martinez', 3, 'sophia.martinez@example.com'),
-    ('Sam', 'Carter', 1, 'samtc.1107@gmail.com'),
-    ('Finn', 'Gallagher', 1, 'finng1107@gmail.com');
+    ('John', 'Doe', 1, 'token', 'john.doe@example.com'),
+    ('Will', 'King', 1, '$2a$12$a/GH0Bho95q2wGQn7z.nsOVe7j4b89YYqNOqZBf8qEXsURZeOwaAS', 'william.king3@btinternet.com'),
+    ('Jane', 'Smith', 2, 'token', 'jane.smith@example.com'),
+    ('Michael', 'Brown', 1, 'token', 'michael.brown@example.com'),
+    ('Emily', 'Davis', 3, 'token', 'emily.davis@example.com'),
+    ('Christopher', 'Wilson', 4, 'token', 'christopher.wilson@example.com'),
+    ('Jessica', 'Taylor', 2, 'token', 'jessica.taylor@example.com'),
+    ('Daniel', 'Anderson', 3, 'token', 'daniel.anderson@example.com'),
+    ('Emma', 'Thomas', 1, 'token', 'emma.thomas@example.com'),
+    ('Matthew', 'White', 4, 'token', 'matthew.white@example.com'),
+    ('Sophia', 'Martinez', 3, 'token', 'sophia.martinez@example.com'),
+    ('Sam', 'Carter', 1, '$2a$12$uL6omYy6PZcwdEUl81hKZ.gJml04CNDAfBkF3bQloF7LqezWmi1EW', 'samtc.1107@gmail.com'),
+    ('Daiyan', 'Khan', 1, '$2a$12$NO1B7kHb1qoWJecSGkgYWujH6sVrPiRmDzysyTqZiIdRKLLr7GMdS', 'armour42arg@gmail.com'),
+    ('Finn', 'Gallagher', 1, 'token', 'finng1107@gmail.com');
 
-INSERT INTO visitors (firstname, surname, organisation, email, start_time, end_time, staff_id, site_id)
+INSERT INTO visitors (firstname, surname, organisation, email, token, start_time, end_time, site_id)
 VALUES
-    ('John', 'Doe', 'TechCorp', 'john.doe@techcorp.com', '2024-11-28 09:00:00', '2024-11-28 11:00:00', 1, 1),
-    ('Jane', 'Smith', 'HealthWorks', 'jane.smith@healthworks.org', '2024-11-28 10:30:00', '2024-11-28 12:30:00',  1, 3),
-    ('Michael', 'Brown', 'EcoSolutions', 'michael.brown@ecosolutions.com', '2024-11-28 14:00:00', '2024-11-28 15:30:00', 3, 2),
-    ('Emily', 'Johnson', 'CityGov', 'emily.johnson@citygov.gov', '2024-11-28 08:00:00', '2024-11-28 10:00:00', 1, 3),
-    ('Chris', 'Davis', 'EduFuture', 'chris.davis@edufuture.edu', '2024-11-28 13:00:00', '2024-11-28 16:00:00', 1, 1),
-    ('Sophia', 'Wilson', 'GreenWorld', 'sophia.wilson@greenworld.net', '2024-11-28 09:15:00', '2024-11-28 11:15:00', 1, 1),
-    ('James', 'Taylor', 'NextGen', 'james.taylor@nextgen.com', '2024-11-28 11:00:00', '2024-11-28 13:00:00', 1, 4),
-    ('Olivia', 'Martinez', 'HealthTech', 'olivia.martinez@healthtech.org', '2024-11-28 13:30:00', '2024-11-28 15:30:00', 1, 2),
-    ('Liam', 'Clark', 'BuildNow', 'liam.clark@buildnow.com', '2024-11-28 10:00:00', '2024-11-28 12:00:00', 1, 1),
-    ('Emma', 'Lopez', 'CitySolutions', 'emma.lopez@citysolutions.net', '2024-11-28 15:00:00', '2024-11-28 16:30:00', 1, 2),
-    ('Noah', 'Garcia', 'FutureInnovators', 'noah.garcia@futureinnovators.com', '2024-11-28 08:30:00', '2024-11-28 10:30:00', 1, 1),
-    ('Ava', 'Anderson', 'CleanEnergy', 'ava.anderson@cleanenergy.com', '2024-11-28 14:15:00', '2024-11-28 15:45:00', 1, 2);
+    ('John', 'Doe', 'TechCorp', 'john.doe@techcorp.com', null,'2024-11-28 09:00:00', '2024-11-28 11:00:00', 1),
+    ('Jane', 'Smith', 'HealthWorks', 'jane.smith@healthworks.org', null, '2024-11-28 10:30:00', '2024-11-28 12:30:00', 3),
+    ('Michael', 'Brown', 'EcoSolutions', 'michael.brown@ecosolutions.com', null, '2024-11-28 14:00:00', '2024-11-28 15:30:00', 2),
+    ('Emily', 'Johnson', 'CityGov', 'emily.johnson@citygov.gov', null, '2024-11-28 08:00:00', '2024-11-28 10:00:00', 3),
+    ('Chris', 'Davis', 'EduFuture', 'chris.davis@edufuture.edu', null, '2024-11-28 13:00:00', '2024-11-28 16:00:00', 1),
+    ('Sophia', 'Wilson', 'GreenWorld', 'sophia.wilson@greenworld.net', null, '2024-11-28 09:15:00', '2024-11-28 11:15:00', 1),
+    ('James', 'Taylor', 'NextGen', 'james.taylor@nextgen.com', null, '2024-11-28 11:00:00', '2024-11-28 13:00:00', 4),
+    ('Olivia', 'Martinez', 'HealthTech', 'olivia.martinez@healthtech.org', null, '2024-11-28 13:30:00', '2024-11-28 15:30:00', 2),
+    ('Liam', 'Clark', 'BuildNow', 'liam.clark@buildnow.com', null, '2024-11-28 10:00:00', '2024-11-28 12:00:00', 1),
+    ('Emma', 'Lopez', 'CitySolutions', 'emma.lopez@citysolutions.net', null, '2024-11-28 15:00:00', '2024-11-28 16:30:00', 2),
+    ('Noah', 'Garcia', 'FutureInnovators', 'noah.garcia@futureinnovators.com', null, '2024-11-28 08:30:00', '2024-11-28 10:30:00', 1),
+    ('Ava', 'Anderson', 'CleanEnergy', 'ava.anderson@cleanenergy.com', null, '2024-11-28 14:15:00', '2024-11-28 15:45:00', 2),
+    ('Daiyan', 'Khan', 'Team 4', 'Armour42@hotmail.com', '$2a$10$kaboWklk6LD7HNfiJYS72uUqz/yNzpz2RqNPM1zXpi0RpJcn0kbgG','2026-02-21 00:00:00', '2026-02-21 23:59:00', 1);

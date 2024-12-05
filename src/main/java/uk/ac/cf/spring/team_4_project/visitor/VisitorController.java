@@ -17,13 +17,16 @@ import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.servlet.ModelAndView;
+
+import java.time.LocalDate;
 import java.util.Map.Entry;
 import java.io.IOException;
-import java.util.Base64;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
+import java.util.Base64;
 import java.util.List;
 import java.util.Map;
+import java.sql.Timestamp;
 
 import static uk.ac.cf.spring.team_4_project.qr.QrCode.getQRCodeImage;
 
@@ -95,11 +98,18 @@ public class VisitorController {
 
         Map<String, Object> visitorDetails = visitorService.getUserInfo(visitor);
         StringBuilder qr_string = new StringBuilder();
-        qr_string.append("visitor//");
+        qr_string.append("visitors//");
         qr_string.append(visitor.getEmail());
         qr_string.append("//");
         for (Map.Entry<String, Object> item : visitorDetails.entrySet()){
-            qr_string.append(item.getValue());
+            if (item.getValue() instanceof Timestamp) {
+                Timestamp timestamp = (Timestamp) item.getValue();
+                java.time.LocalDateTime localDateTime = timestamp.toLocalDateTime();
+                System.out.println("LocalDateTime: " + localDateTime);
+                qr_string.append(localDateTime);
+            } else{
+                qr_string.append(item.getValue());
+            }
         }
         modelAndView.addObject("sites", visitorService.getSites());
         // QR Code sourced from https://medium.com/nerd-for-tech/how-to-generate-qr-code-in-java-spring-boot-134adb81f10d

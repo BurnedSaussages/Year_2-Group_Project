@@ -36,10 +36,10 @@ public class VisitorRequestPermissionTests {
 
     @Test
     public void checkLengthVisitorsIncreasesByOne() throws Exception {
-        VisitorDetails visitor = new VisitorDetails("Bob", "Marley", "boobym@gmail.com", "reggae", "", LocalDateTime.now(), LocalDateTime.now(), 1L, 1L);
+        VisitorDetails visitor = new VisitorDetails("Bob", "Marley", "boobym@gmail.com", "reggae", "", LocalDateTime.now(), LocalDateTime.now(), 1L);
         visitorRepository.addVisitor(visitor);
 
-        assertEquals("13", visitorRepository.getCountVisitors().get(0));
+        assertEquals("14", visitorRepository.getCountVisitors().get(0));
     }
 
     @Test

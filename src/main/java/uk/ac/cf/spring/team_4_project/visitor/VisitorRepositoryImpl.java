@@ -4,6 +4,7 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.RowMapper;
 import org.springframework.stereotype.Repository;
 
+import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
@@ -26,12 +27,11 @@ public class VisitorRepositoryImpl implements VisitorRepository {
                 rs.getString("token"),
                 rs.getTimestamp("start_time").toLocalDateTime(),
                 rs.getTimestamp("end_time").toLocalDateTime(),
-                rs.getLong("staff_id"),
                 rs.getLong("site_id"));
     }
     public void addVisitor(VisitorDetails visitor) {
-        String sql = "INSERT INTO visitors" + "(firstname, surname, email, organisation, token, start_time, end_time, staff_id, site_id)" +
-                "VALUES(?,?,?,?,?,?,?,?,?)";
+        String sql = "INSERT INTO visitors" + "(firstname, surname, email, organisation, token, start_time, end_time, site_id)" +
+                "VALUES(?,?,?,?,?,?,?,?)";
         jdbc.update(sql,
                 visitor.getFirstname(),
                 visitor.getSurname(),
@@ -40,7 +40,6 @@ public class VisitorRepositoryImpl implements VisitorRepository {
                 visitor.getToken(),
                 visitor.getStart_time(),
                 visitor.getEnd_time(),
-                visitor.getStaff_id(),
                 visitor.getSite_id());
     }
     public List getSites() {
@@ -49,11 +48,15 @@ public class VisitorRepositoryImpl implements VisitorRepository {
         return sites.stream().map(site -> List.of(site.get("site_id"), site.get("location_name")))
                 .collect(Collectors.toList());
     }
-    // code for if client wants visitors to be able to pick staff members
-//    public List getStaff(Long id) {
-//        String sql = "SELECT CONCAT(firstname, ' ', surname) AS 'name' FROM staff WHERE site_id = ?";
-//        return jdbc.queryForList(sql, String.class, id);
-//    }
+
+    public List getToken(VisitorDetails visitor){
+        String email = visitor.getEmail();
+        String sql = "SELECT token FROM visitors WHERE email=\"%s\"".formatted(email);
+        return jdbc.queryForList(sql);
+    }
+
+    // USED FOR CHECK-IN-OUT
+
     public List getCountVisitors() {
         String sql = "SELECT COUNT(*) FROM visitors";
         return jdbc.queryForList(sql, String.class);
@@ -62,5 +65,43 @@ public class VisitorRepositoryImpl implements VisitorRepository {
     public Map getUserInfo(VisitorDetails visitor){
         String sql = "SELECT firstname, surname, organisation, start_time, end_time, site_id FROM visitors WHERE email=\"%s\"".formatted(visitor.getEmail());
         return jdbc.queryForMap(sql);
+    }
+    public List<String> getToken(String email) {
+        String sql = "SELECT token FROM visitors WHERE email = ?";
+        return jdbc.queryForList(sql, String.class, email);
+    }
+    public List<Long> getVisitorId(String email) {
+        String sql = "SELECT visitor_id FROM visitors WHERE email = ?";
+        return jdbc.queryForList(sql, Long.class, email);
+    }
+    public List<Integer> getVisitorAuthorisation(String email) {
+        String sql = "SELECT authorisation FROM VISITORS WHERE email = ?";
+        return jdbc.queryForList(sql, Integer.class, email);
+    }
+    public List<Long> isVisitorInClockTable(String email) {
+        String sql = "SELECT COUNT(*) FROM clock_in_out_visitor WHERE visitor_id = ?";
+        return jdbc.queryForList(sql, Long.class, getVisitorId(email).get(0));
+    }
+    public void clockInVisitor(String email, LocalDateTime request_time) {
+        String sql = "INSERT INTO clock_in_out_visitor" + "(visitor_id, clock_in_time)" + "VALUES(?,?)";
+        jdbc.update(sql,
+                getVisitorId(email).get(0),
+                request_time);
+    }
+    public List<Object> latestVisitorClockEntry(String email) {
+        String sql = "SELECT clock_out_time FROM clock_in_out_visitor " +
+                "WHERE visitor_clock_id = (SELECT MAX(visitor_clock_id) FROM clock_in_out_visitor WHERE visitor_id = ?)";
+        return jdbc.queryForList(sql, Object.class, getVisitorId(email).get(0));
+    }
+    public void clockOutVisitor(String email, LocalDateTime request_time) {
+        String sql = "UPDATE clock_in_out_visitor SET clock_out_time = ? WHERE visitor_clock_id = ?";
+        jdbc.update(sql,
+                request_time,
+                getLatestVisitorEntryId(email).get(0));
+    }
+    public List<Long> getLatestVisitorEntryId(String email) {
+        String sql = "SELECT visitor_clock_id FROM clock_in_out_visitor " +
+                "WHERE visitor_clock_id = (SELECT MAX(visitor_clock_id) FROM clock_in_out_visitor WHERE visitor_id = ?)";
+        return jdbc.queryForList(sql, Long.class, getVisitorId(email).get(0));
     }
 }
