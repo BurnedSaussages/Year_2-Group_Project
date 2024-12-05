@@ -30,11 +30,10 @@ public class SecurityConfig {
                         .requestMatchers("/visitor_staff_redirect").authenticated()
 
                         // this ensures that only users that have authenticated with osuath2 can access the 'request-access' page
-
-                        .requestMatchers("/staff/homepage").hasAnyRole("STAFF", "ADMIN")
+                        // checks the roles for accessing each url
+                        .requestMatchers("/staff/homepage","/staff/scannedQR","/staff/scanQR").hasAnyRole("STAFF", "ADMIN")
                         .requestMatchers("/visitor/home").hasRole("VISITOR")
-                        .requestMatchers("/visitor/request-access").hasRole("PRE_VISITOR")
-                        .requestMatchers("/visitor/visitor_waiting").hasRole("PRE_VISITOR")
+                        .requestMatchers("/visitor/request-access","/visitor/visitor_waiting").hasRole("PRE_VISITOR")
                         .requestMatchers("/newStaff").hasRole("ADMIN"))
 
                         //.requestMatchers("/admin/homepage")l.hasRole("ADMIN")
