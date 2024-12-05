@@ -22,13 +22,12 @@ public class VisitorDetails {
     @Future(message = "Cannot set a time in the past")
     @NotNull(message = "Must choose a date to continue")
     private LocalDateTime end_time;
-    private Long staff_id;
     @Min(value = 1, message = "invalid location submitted")
     private Long site_id;
 
     // used method overloading here to set the names, as with gmail, a user doesn't always need to input their surname
     public VisitorDetails() {
-        this("", "", "", "", "", LocalDateTime.now(), LocalDateTime.now(), 1L, 0L);
+        this("", "", "", "", "", LocalDateTime.now(), LocalDateTime.now(), 0L);
     }
     public void setInitDetails(String firstname, String surname, String email) {
         this.firstname = firstname;

@@ -53,9 +53,10 @@ public class VisitorTokenTests {
         // putting details into list for hashChecker function
         List<Object> testDetailsConcatenated = new ArrayList<>();
         testDetailsConcatenated.add("visitors//");
+        testDetailsConcatenated.add(visitor.getEmail());
+        testDetailsConcatenated.add("//");
         testDetailsConcatenated.add(visitor.getFirstname());
         testDetailsConcatenated.add(visitor.getSurname());
-        testDetailsConcatenated.add(visitor.getEmail());
         testDetailsConcatenated.add(visitor.getOrganisation());
         testDetailsConcatenated.add(visitor.getStart_time());
         testDetailsConcatenated.add(visitor.getEnd_time());

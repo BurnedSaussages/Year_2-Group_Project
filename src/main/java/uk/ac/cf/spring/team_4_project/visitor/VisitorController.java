@@ -1,6 +1,5 @@
 package uk.ac.cf.spring.team_4_project.visitor;
 import com.google.zxing.WriterException;
-import uk.ac.cf.spring.team_4_project.qr.QrCode;
 import uk.ac.cf.spring.team_4_project.hashing.HashDetails;
 import uk.ac.cf.spring.team_4_project.staff.*;
 import jakarta.servlet.http.HttpSession;
@@ -18,9 +17,9 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.servlet.ModelAndView;
 
 import java.io.IOException;
-import java.util.Base64;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
+import java.util.Base64;
 import java.util.List;
 
 import static uk.ac.cf.spring.team_4_project.qr.QrCode.getQRCodeImage;
@@ -85,6 +84,7 @@ public class VisitorController {
     }
     //new Visitor controller here that take code above and redirects the user to their homepage
     //can then create the visitor service
+
     @GetMapping("/home")
     public ModelAndView requestVisitorQRCode(HttpSession session, Model model){
         VisitorDetails visitor = (VisitorDetails) session.getAttribute("visitor");
