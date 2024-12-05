@@ -153,6 +153,26 @@ public class clockInOutVisitorTests {
         assertEquals(0, num_rows);
     }
 
+    @Test
+    public void checkWhenEmailIsNotAnEMailNothingIsAddedToStaffClockTable() throws Exception {
+        LocalDateTime start = LocalDateTime.now().minusDays(2);
+        LocalDateTime end = LocalDateTime.now().plusDays(2);
+
+        ByteArrayOutputStream outputStream = new ByteArrayOutputStream();
+        System.setOut(new PrintStream(outputStream));
+
+        createTestStaff("staff", start, end);
+        clockInOutService.clockControl(badEmailTestQR("staff", start, end));
+
+        String sql = "SELECT COUNT(*) FROM clock_in_out_staff";
+
+        List<Byte> num_rows_raw = jdbc.queryForList(sql, Byte.class);
+        byte num_rows = num_rows_raw.get(0);
+
+        assertTrue(outputStream.toString().contains("Bad email"));
+        assertEquals(0, num_rows);
+    }
+
     // methods to set up tests
 
     public void createTestVisitor(String table, int authorisation, LocalDateTime start, LocalDateTime end) {
@@ -263,6 +283,24 @@ public class clockInOutVisitorTests {
         newList.add(table);
         newList.add("//");
         newList.add("spectreH@badmail.com");
+        newList.add("//");
+        newList.add("Harvey");
+        newList.add("Spectre");
+        newList.add(1);
+        newList.add("ROLE_STAFF");
+
+        StringBuilder concatList = new StringBuilder();
+        for (Object item : newList) {
+            concatList.append(item);
+        }
+        return concatList.toString();
+    }
+
+    public String badEmailTestQR(String table, LocalDateTime start, LocalDateTime end) {
+        List<Object> newList = new ArrayList<>();
+        newList.add(table);
+        newList.add("//");
+        newList.add("spectreHimnotanemail.com");
         newList.add("//");
         newList.add("Harvey");
         newList.add("Spectre");

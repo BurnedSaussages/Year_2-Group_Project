@@ -55,13 +55,9 @@ public class VisitorRepositoryImpl implements VisitorRepository {
         String sql = "SELECT token FROM visitors WHERE email=\"%s\"".formatted(email);
         return jdbc.queryForList(sql);
     }
-    // code for if client wants visitors to be able to pick staff members
-//    public List getStaff(Long id) {
-//        String sql = "SELECT CONCAT(firstname, ' ', surname) AS 'name' FROM staff WHERE site_id = ?";
-//        return jdbc.queryForList(sql, String.class, id);
-//    }
 
     // USED FOR CHECK-IN-OUT
+
     public List getCountVisitors() {
         String sql = "SELECT COUNT(*) FROM visitors";
         return jdbc.queryForList(sql, String.class);
