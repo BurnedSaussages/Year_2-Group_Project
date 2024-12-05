@@ -1,4 +1,4 @@
-package uk.ac.cf.spring.team_4_project;
+package uk.ac.cf.spring.team_4_project.staff;
 
 
 import org.junit.jupiter.api.Test;

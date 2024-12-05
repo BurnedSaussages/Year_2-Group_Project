@@ -50,6 +50,12 @@ public class VisitorRepositoryImpl implements VisitorRepository {
         return sites.stream().map(site -> List.of(site.get("site_id"), site.get("location_name")))
                 .collect(Collectors.toList());
     }
+
+    public List getToken(VisitorDetails visitor){
+        String email = visitor.getEmail();
+        String sql = "SELECT token FROM visitors WHERE email=\"%s\"".formatted(email);
+        return jdbc.queryForList(sql);
+    }
     // code for if client wants visitors to be able to pick staff members
 //    public List getStaff(Long id) {
 //        String sql = "SELECT CONCAT(firstname, ' ', surname) AS 'name' FROM staff WHERE site_id = ?";
@@ -57,6 +63,6 @@ public class VisitorRepositoryImpl implements VisitorRepository {
 //    }
     public List getCountVisitors() {
         String sql = "SELECT COUNT(*) FROM visitors";
-        return jdbc.queryForList(sql);
+        return jdbc.queryForList(sql, String.class);
     }
 }
