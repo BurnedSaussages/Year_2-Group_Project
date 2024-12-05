@@ -35,6 +35,7 @@ public class ClockInOutServiceImpl implements ClockInOutService{
                         String successVisitorClock = VisitorCheckInOut(qr_details[1], qr_val, LocalDateTime.now());
                         // If any of these values are returned, bad credentials will cause an 'IOException' to be thrown for the 'CameraController' to catch
                         if (successVisitorClock.equals("bad token") || successVisitorClock.equals("not authorised")) {
+                            System.out.println("5");
                             return "bad credentials"; // can change later to get custom errors
                         }
                     } catch (IndexOutOfBoundsException e) {
@@ -71,7 +72,6 @@ public class ClockInOutServiceImpl implements ClockInOutService{
     public String VisitorCheckInOut(String email, String qr_val, LocalDateTime request_time) {
         // This is so that methods within the HashDetails class can be used in the method
         HashDetails hashDetails = new HashDetails();
-
         // This checks whether the visitor is authorised and if not, if block will return errors which bubble up to return 'bad credentials' - if email is wrong, 'IOException' will still be thrown and nothing will be added to the database
         List<Integer> raw_authorisation = visitorRepository.getVisitorAuthorisation(email);
         if (raw_authorisation.get(0) == 0) {
