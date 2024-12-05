@@ -76,7 +76,7 @@ public class VisitorController {
             List sites = visitorService.getSites();
             modelAndView.addObject("sites", sites);
         } else {
-            modelAndView = new ModelAndView("redirect:/visitor/home");
+            modelAndView = new ModelAndView("redirect:/visitor/visitor_waiting");
             HashDetails hashDetails = new HashDetails();
             visitor.setToken(visitorService.getHashedToken(hashDetails, visitor.getFirstname(), visitor.getSurname(), visitor.getEmail(), visitor.getOrganisation(),
                     visitor.getStart_time(), visitor.getEnd_time(), visitor.getSite_id(), 1, "ROLE_VISITOR"));
@@ -118,6 +118,6 @@ public class VisitorController {
     }
     @GetMapping("/visitor_waiting")
     public String visitorWaitingPage(){
-        return "redirect:/visitor_waiting";
+        return "visitors/visitor_waiting";
     }
 }

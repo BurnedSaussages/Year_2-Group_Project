@@ -18,7 +18,7 @@ public class SecurityConfig {
 //    private DataSource dataSource;
     // This stores all the url endpoints that will be accessible by all users of the web app
     public static final String[] ENDPOINT_WHITELIST = {
-            "/", "/css/**","/visitor-app", "/img/**", "/fonts/**", "/contact", "/temp/**", "/newStaff", "/error/**", "/error", "/js/**", "/staff/scannedQR", "/visitor-app", "/staff/scanQR",
+            "/", "/css/**","/visitor-app", "/img/**", "/fonts/**", "/contact", "/temp/**", "/error/**", "/error", "/js/**", "/staff/scannedQR", "/visitor-app", "/staff/scanQR",
 };
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity httpSecurity) throws Exception {
@@ -33,7 +33,9 @@ public class SecurityConfig {
 
                         .requestMatchers("/staff/homepage").hasAnyRole("STAFF", "ADMIN")
                         .requestMatchers("/visitor/home").hasRole("VISITOR")
-                        .requestMatchers("/visitor/request-access").hasRole("PRE_VISITOR"))
+                        .requestMatchers("/visitor/request-access").hasRole("PRE_VISITOR")
+                        .requestMatchers("/visitor/visitor_waiting").hasRole("PRE_VISITOR")
+                        .requestMatchers("/newStaff").hasRole("ADMIN"))
 
                         //.requestMatchers("/admin/homepage")l.hasRole("ADMIN")
                         //.requestMatchers("/staff/scanQR").hasRole("STAFF")
