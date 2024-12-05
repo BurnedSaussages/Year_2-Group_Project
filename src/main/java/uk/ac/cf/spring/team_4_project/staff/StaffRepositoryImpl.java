@@ -1,5 +1,6 @@
 package uk.ac.cf.spring.team_4_project.staff;
 
+import org.bytedeco.opencv.presets.opencv_core;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.RowMapper;
 import org.springframework.stereotype.Repository;
@@ -32,6 +33,12 @@ public class StaffRepositoryImpl implements StaffRepository {
         Integer count = jdbc.queryForObject(sql, Integer.class, email);
         return count > 0;
     }//checks whether that email is in the database and returns true if they are
+    @Override
+    public boolean isAdmin(String email){
+        String sql = "SELECT COUNT(*) FROM staff WHERE email = ? AND role = 'ROLE_ADMIN'";
+        Integer count = jdbc.queryForObject(sql, Integer.class, email);
+        return count > 0;
+    }
     @Override
     public void save(Staff aStaff) { //function is called when data is saved
         insert(aStaff);

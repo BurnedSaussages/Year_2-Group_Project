@@ -6,6 +6,7 @@ import java.util.List;
 
 public interface StaffRepository {
     boolean ifStaffExists(String email);
+    boolean isAdmin(String email);
     void save(Staff CreateStaff);
 
     // This block: Used for ClockInOut - visitors

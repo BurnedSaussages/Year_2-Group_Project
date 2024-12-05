@@ -11,6 +11,7 @@ public interface VisitorService {
     // This will set values for the visitor when they first authenticate - name(s) and email address
     void addInitDetails(VisitorDetails visitor, String name, String email);
     void addVisitor(VisitorDetails visitor);
+    Boolean CheckEmail(String email);
     List getSites();
     // code for if client wants visitors to be able to pick staff members
     //    List getStaff(Long id);

@@ -48,7 +48,11 @@ public class VisitorRepositoryImpl implements VisitorRepository {
         return sites.stream().map(site -> List.of(site.get("site_id"), site.get("location_name")))
                 .collect(Collectors.toList());
     }
-
+    public Boolean CheckEmailExists(String email){
+        String sql = "SELECT COUNT(*) FROM visitors WHERE email = ?";
+        Integer count = jdbc.queryForObject(sql, Integer.class, email);
+        return count > 0;
+    }
     public List getToken(VisitorDetails visitor){
         String email = visitor.getEmail();
         String sql = "SELECT token FROM visitors WHERE email=\"%s\"".formatted(email);

@@ -18,7 +18,8 @@ public class SecurityConfig {
 //    private DataSource dataSource;
     // This stores all the url endpoints that will be accessible by all users of the web app
     public static final String[] ENDPOINT_WHITELIST = {
-            "/", "/css/**", "/visitor-app", "/img/**", "/fonts/**", "/contact", "/temp/**", "/newStaff", "/error/**", "/error", "/js/**", "/staff/scannedQR", "/staff/scanQR",
+            "/", "/css/**","/visitor-app", "/img/**", "/fonts/**", "/contact", "/temp/**", "/error/**", "/error", "/js/**", "/staff/scannedQR", "/visitor-app", "/staff/scanQR",
+
 };
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity httpSecurity) throws Exception {
@@ -28,9 +29,16 @@ public class SecurityConfig {
                         // this will make sure that only users that have not already authenticated with oauth2 can access the authenticate page
                         .requestMatchers("/authenticate").not().hasAuthority("OIDC_USER")
                         .requestMatchers("/visitor_staff_redirect").authenticated()
+
                         // this ensures that only users that have authenticated with osuath2 can access the 'request-access' page
-                        .requestMatchers("/visitor/**").hasAuthority("OIDC_USER")
-                        .requestMatchers("/staff/homepage").hasRole("STAFF"))
+                        // checks the roles for accessing each url
+                        .requestMatchers("/staff/homepage","/staff/scannedQR","/staff/scanQR").hasAnyRole("STAFF", "ADMIN")
+                        .requestMatchers("/visitor/home").hasRole("VISITOR")
+                        .requestMatchers("/visitor/request-access","/visitor/visitor_waiting").hasRole("PRE_VISITOR")
+                        .requestMatchers("/newStaff").hasRole("ADMIN"))
+
+                        //.requestMatchers("/admin/homepage")l.hasRole("ADMIN")
+                        //.requestMatchers("/staff/scanQR").hasRole("STAFF")
                         // ensures a staff member is authenticated to access the homepage
                 // this sets the login for oauth2 to the 'authenticate' url and ensures that once they have successfully authenticated, are redirected to the 'request-access' url
                 .oauth2Login(oauth2Login -> oauth2Login
