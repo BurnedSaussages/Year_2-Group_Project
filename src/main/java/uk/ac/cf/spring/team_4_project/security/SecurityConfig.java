@@ -36,7 +36,6 @@ public class SecurityConfig {
                         .requestMatchers("/visitor/home").hasRole("VISITOR")
                         .requestMatchers("/visitor/request-access","/visitor/visitor_waiting").hasRole("PRE_VISITOR")
                         .requestMatchers("/newStaff").hasRole("ADMIN"))
-
                         //.requestMatchers("/admin/homepage")l.hasRole("ADMIN")
                         //.requestMatchers("/staff/scanQR").hasRole("STAFF")
                         // ensures a staff member is authenticated to access the homepage
@@ -47,7 +46,14 @@ public class SecurityConfig {
                 .exceptionHandling(exceptionHandling -> exceptionHandling
                         .accessDeniedPage("/error/403")
                 )
-                .formLogin(withDefaults());
+                .formLogin(withDefaults())
+                .logout(logout -> logout
+                        .logoutUrl("/logout")
+                        .logoutSuccessUrl("/") // Redirect to homepage after logout
+                        .invalidateHttpSession(true) // Invalidate session
+                        .clearAuthentication(true)   // Clear authentication
+                        .deleteCookies("JSESSIONID") // Delete session cookie
+                );
 
 
         return httpSecurity.build();

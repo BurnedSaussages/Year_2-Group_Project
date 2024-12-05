@@ -26,7 +26,6 @@ public class SecurityController {
         this.visitorService = visitorService;
         this.staffService = aStaffService;
     }
-
     @GetMapping("/authenticate")
     public String visitorAuth() {
         return "visitors/visitor_authenticate";
