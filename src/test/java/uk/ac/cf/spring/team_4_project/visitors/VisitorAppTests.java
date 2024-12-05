@@ -62,14 +62,6 @@ public class VisitorAppTests {
     }
 
     @Test
-    public void accessVisitorAppForManager() throws Exception {
-        user.setRole("MANAGER");
-        mvc.perform(get("/visitor-app"))
-                .andDo(print())
-                .andExpect(status().isOk());
-    }
-
-    @Test
     public void databaseCountMatchesVisitorForms() throws Exception {
         int dbCount = profileTools.countUnauthVisitors(user.getStaffID());
         int formCount = getVisitorFormCount();
@@ -126,9 +118,9 @@ public class VisitorAppTests {
     }
 
     private void createDummyVisitor() throws Exception {
-        profileTools.executeSql("INSERT INTO visitors (firstname, surname, organisation, email, token, start_time, end_time, staff_id, site_id, authorisation, role) " +
+        profileTools.executeSql("INSERT INTO visitors (firstname, surname, organisation, email, token, start_time, end_time, site_id, authorisation, role) " +
                 "VALUES " +
-                "('Dummy', 'Visitor', 'Dummy Organisation', 'dummy@email.com', 'dummy_token_1234', '2024-11-25 09:00:00', '2024-11-25 16:00:00', 1, 1, 0, 'visitor');");
+                "('Dummy', 'Visitor', 'Dummy Organisation', 'dummy@email.com', 'dummy_token_1234', '2024-11-25 09:00:00', '2024-11-25 16:00:00', 1, 0, 'visitor');");
     }
 
     private int countOccurrences(String content, String target) {

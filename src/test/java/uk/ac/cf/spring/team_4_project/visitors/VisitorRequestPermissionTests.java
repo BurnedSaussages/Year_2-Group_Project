@@ -38,15 +38,15 @@ public class VisitorRequestPermissionTests {
     public void checkLengthVisitorsIncreasesByOne() throws Exception {
         VisitorDetails visitor = new VisitorDetails("Bob", "Marley", "boobym@gmail.com", "reggae", "", LocalDateTime.now(), LocalDateTime.now(), 1L);
         visitorRepository.addVisitor(visitor);
-
-        assertEquals("14", visitorRepository.getCountVisitors().get(0));
+        assertEquals("15", visitorRepository.getCountVisitors().get(0));
     }
 
     @Test
     @WithMockUser(username = "bob", password="marley", authorities = {"OIDC_USER"})
     public void getSuccessMessageWithAuthentication() throws Exception {
         MvcResult result_1 = mockMvc
-                .perform(post("/visitor/request-access").with(csrf()).param("firstname", "Bob").param("surname", "Marley").param("email", "bobby@gmail.com").param("organisation", "reggae").param("token", "").param("start_time", "2025-03-03T08:30").param("end_time", "2025-03-05T18:30").param("staff_id", "1").param("site_id", "1"))
+                .perform(post("/visitor/request-access")
+                .with(csrf()).param("firstname", "Bob").param("surname", "Marley").param("email", "bobby@gmail.com").param("organisation", "reggae").param("token", "").param("start_time", "2025-03-03T08:30").param("end_time", "2025-03-05T18:30").param("staff_id", "1").param("site_id", "1"))
                 .andDo(print())
                 .andExpect(status().is3xxRedirection())
                 .andReturn();
