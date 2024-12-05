@@ -1,10 +1,25 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" xmlns:sec="http://www.w3.org/1999/xhtml">
 <head>
     <meta charset="UTF-8">
     <title>Staff Homepage</title>
+    <link rel="stylesheet" th:href="@{/css/staff_home.css}">
+    <link th:replace="~{fragments/navbar :: navbar-styling}">
 </head>
 <body>
-    <h1>Welcome to the Staff Homepage!</h1>
+<nav th:replace="~{fragments/navbar :: navbar}"></nav>
+<main>
+    <h1 class="welcome">Welcome to the Staff Homepage!</h1>
+    <div class="nav-container">
+        <div class="nav-icon" onclick="window.location.href = '/staff/scanQR';">
+            <img th:src="@{/img/scan.png}" alt="QR Code scanner logo">
+            <a class="link" href="/staff/scanQR">Scan a QR code</a>
+        </div>
+        <div class="nav-icon" onclick="window.location.href = '/visitor-app'">
+            <img th:src="@{/img/approve.png}" alt="Approve logo">
+            <a class="link" href="/visitor-app">Approve/Deny requests</a>
+        </div>
+    </div>
+</main>
 </body>
 </html>

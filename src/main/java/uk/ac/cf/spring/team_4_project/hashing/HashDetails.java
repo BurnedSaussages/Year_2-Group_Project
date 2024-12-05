@@ -5,7 +5,6 @@ import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 
 import java.util.List;
-
 public class HashDetails {
 
     // Encoder used for hashing and comparing hashed values.
@@ -36,5 +35,8 @@ public class HashDetails {
             concat_params.append(detail.toString());
         }
         return encoder().matches(concat_params, hashed);
+    }
+    public Boolean hashChecker(String hashed, String string_to_compare) {
+        return encoder().matches(string_to_compare, hashed);
     }
 }

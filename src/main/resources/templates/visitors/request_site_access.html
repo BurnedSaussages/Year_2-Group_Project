@@ -1,19 +1,15 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" xmlns:sec="http://www.w3.org/1999/xhtml">
 <head>
     <meta charset="UTF-8">
     <title>Request Form</title>
     <link rel="stylesheet" th:href="@{/css/request_access.css}">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
-          rel=stylesheet
-          integrity="sha384-9ndCyUaIbzAi2FUVXJi0CjmCapSmO7SnpJef0486qhLnuZ2cdeRhO02iuK6FUUVM"
-          crossorigin="anonymous">
 </head>
 <body>
 <h1 hidden>Success!</h1>
 <div>
     <form th:action="@{/visitor/request-access}" th:method="post" th:object="${visitorDetails}">
-        <div id="main_detail_container">
+        <div id="main_detail_container" class="content_wrapper">
             <div id="set_details">
                 <div class="detail_container">
                     <label class="detail_label" th:for="*{firstname}">Firstname</label>
@@ -48,11 +44,11 @@
                     <input class="edit_input" th:field="*{end_time}" type="datetime-local" placeholder="End time">
                     <div class="alert alert-warning" th:error="*{end_time}" th:if="${#fields.hasErrors('end_time')}">Must enter date that is in the future</div>
                 </div>
-                <div class="detail_container">
+                <div class="detail_container custom_select">
                     <label class="detail_label" th:for="*{site_id}">Location</label>
-                    <select class="edit_input" th:field="*{site_id}">
-                        <option value="0">Select Location</option>
-                        <option th:value="${site[0]}" th:each="site : ${sites}" th:text="${site[1]}" ></option>
+                    <select class="edit_input form_drop" id="example_drop" th:field="*{site_id}">
+                        <option class="form_option" value="0">Select Location</option>
+                        <option class="form_option" th:value="${site[0]}" th:each="site : ${sites}" th:text="${site[1]}" ></option>
                     </select>
                     <div class="alert alert-warning" th:error="*{site_id}" th:if="${#fields.hasErrors('site_id')}">Please select a valid Location</div>
         <!--            <input th:field="*{site_id}" type="text" placeholder="site_id">-->
@@ -65,12 +61,10 @@
             </div>
         </div>
     </form>
-<!--    <div th:each="site:${sites}">-->
+    <!--    <div th:each="site:${sites}">-->
 <!--        <div th:text="${site}"></div>-->
 <!--    </div>-->
 </div>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"
-        integrity="sha384-geWF76RCwLtnZ8qwWowPQNguL3RmwHVBC9FhGdlKrxdiJJigb/j/68SIy3Te4Bkz"
-        crossorigin="anonymous"></script>
+<script th:src="@{/js/form_template.js}"></script>
 </body>
 </html>

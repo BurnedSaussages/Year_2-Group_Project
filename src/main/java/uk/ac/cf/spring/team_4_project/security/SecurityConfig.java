@@ -19,6 +19,7 @@ public class SecurityConfig {
     // This stores all the url endpoints that will be accessible by all users of the web app
     public static final String[] ENDPOINT_WHITELIST = {
             "/", "/css/**","/visitor-app", "/img/**", "/fonts/**", "/contact", "/temp/**", "/error/**", "/error", "/js/**", "/staff/scannedQR", "/visitor-app", "/staff/scanQR",
+
 };
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity httpSecurity) throws Exception {
@@ -38,7 +39,6 @@ public class SecurityConfig {
 
                         //.requestMatchers("/admin/homepage")l.hasRole("ADMIN")
                         //.requestMatchers("/staff/scanQR").hasRole("STAFF")
-
                         // ensures a staff member is authenticated to access the homepage
                 // this sets the login for oauth2 to the 'authenticate' url and ensures that once they have successfully authenticated, are redirected to the 'request-access' url
                 .oauth2Login(oauth2Login -> oauth2Login
