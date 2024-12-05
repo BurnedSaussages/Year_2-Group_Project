@@ -5,7 +5,6 @@ import org.springframework.jdbc.core.RowMapper;
 import org.springframework.stereotype.Repository;
 
 import java.time.LocalDateTime;
-import java.util.Collection;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
@@ -61,6 +60,11 @@ public class VisitorRepositoryImpl implements VisitorRepository {
     public List getCountVisitors() {
         String sql = "SELECT COUNT(*) FROM visitors";
         return jdbc.queryForList(sql, String.class);
+    }
+
+    public Map getUserInfo(VisitorDetails visitor){
+        String sql = "SELECT firstname, surname, organisation, start_time, end_time, site_id FROM visitors WHERE email=\"%s\"".formatted(visitor.getEmail());
+        return jdbc.queryForMap(sql);
     }
     public List<String> getToken(String email) {
         String sql = "SELECT token FROM visitors WHERE email = ?";

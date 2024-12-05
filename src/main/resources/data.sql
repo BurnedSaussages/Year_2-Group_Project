@@ -29,7 +29,8 @@ VALUES
     ('Matthew', 'White', 4, 'token', 'matthew.white@example.com'),
     ('Sophia', 'Martinez', 3, 'token', 'sophia.martinez@example.com'),
     ('Sam', 'Carter', 1, '$2a$12$uL6omYy6PZcwdEUl81hKZ.gJml04CNDAfBkF3bQloF7LqezWmi1EW', 'samtc.1107@gmail.com'),
-    ('Daiyan', 'Khan', 1, '$2a$12$NO1B7kHb1qoWJecSGkgYWujH6sVrPiRmDzysyTqZiIdRKLLr7GMdS', 'armour42arg@gmail.com');
+    ('Daiyan', 'Khan', 1, '$2a$12$NO1B7kHb1qoWJecSGkgYWujH6sVrPiRmDzysyTqZiIdRKLLr7GMdS', 'armour42arg@gmail.com'),
+    ('Finn', 'Gallagher', 1, 'token', 'finng1107@gmail.com');
 
 INSERT INTO visitors (firstname, surname, organisation, email, token, start_time, end_time, site_id)
 VALUES
