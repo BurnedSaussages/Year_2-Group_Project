@@ -116,4 +116,8 @@ public class VisitorController {
         modelAndView.addObject("qrcode", qrcode);
         return modelAndView;
     }
+    @GetMapping("/visitor_waiting")
+    public String visitorWaitingPage(){
+        return "redirect:/visitor_waiting";
+    }
 }

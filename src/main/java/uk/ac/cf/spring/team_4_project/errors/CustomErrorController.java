@@ -14,6 +14,7 @@ public class CustomErrorController implements ErrorController {
     public String testErrorGeneric(){
         return "/error/error";
     } //for testing purposes
+
     @RequestMapping("/error")
     public String handleError(HttpServletRequest request) {
         Object status = request.getAttribute(RequestDispatcher.ERROR_STATUS_CODE);

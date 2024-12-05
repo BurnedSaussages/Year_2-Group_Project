@@ -40,16 +40,14 @@ public class SecurityController {
             String email = user.getAttribute("email");
             String role = determineRole(email);
             updateAuthorities(authentication, role);
-            System.out.println(role);
             System.out.println(authentication);
-
             switch (role){
                 case "ROLE_ADMIN":
-                    return "redirect:/staff/homepage";
                 case "ROLE_STAFF":
+                    System.out.println("Go to staff homepage");
                     return "redirect:/staff/homepage";
                 case "ROLE_VISITOR":
-                    return "redirect:/visitor/home";
+                    return "redirect:/visitor/visitor_waiting";
                 case "ROLE_PRE_VISITOR":
                     return "redirect:/visitor/request-access";
                 default:
@@ -74,9 +72,7 @@ public class SecurityController {
     private void updateAuthorities(Authentication authentication, String role) {
         List<GrantedAuthority> updatedAuthorities =
                 new ArrayList<>(authentication.getAuthorities());
-
         updatedAuthorities.add(new SimpleGrantedAuthority(role));
-
         OAuth2User principal = (OAuth2User) authentication.getPrincipal();
         // Create a new OAuth2AuthenticationToken with updated authorities
         OAuth2AuthenticationToken newAuth = new OAuth2AuthenticationToken(
@@ -86,7 +82,5 @@ public class SecurityController {
         );
         SecurityContextHolder.getContext().setAuthentication(newAuth);
     }
-
-
 }
 

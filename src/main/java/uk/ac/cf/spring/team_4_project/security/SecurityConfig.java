@@ -28,12 +28,14 @@ public class SecurityConfig {
                         // this will make sure that only users that have not already authenticated with oauth2 can access the authenticate page
                         .requestMatchers("/authenticate").not().hasAuthority("OIDC_USER")
                         .requestMatchers("/visitor_staff_redirect").authenticated()
+
                         // this ensures that only users that have authenticated with osuath2 can access the 'request-access' page
-                        .requestMatchers("/visitor/**").hasAnyAuthority("ROLE_VISITOR", "ROLE_PRE_VISITOR")
 
                         .requestMatchers("/staff/homepage").hasAnyRole("STAFF", "ADMIN")
-                        .requestMatchers("/visitor/home").hasRole("VISITOR"))
-                        //.requestMatchers("/admin/homepage").hasRole("ADMIN")
+                        .requestMatchers("/visitor/home").hasRole("VISITOR")
+                        .requestMatchers("/visitor/request-access").hasRole("PRE_VISITOR"))
+
+                        //.requestMatchers("/admin/homepage")l.hasRole("ADMIN")
                         //.requestMatchers("/staff/scanQR").hasRole("STAFF")
 
                         // ensures a staff member is authenticated to access the homepage
