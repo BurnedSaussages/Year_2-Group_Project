@@ -1,16 +1,10 @@
 package uk.ac.cf.spring.team_4_project.visitor;
 
-import org.springframework.cglib.core.Local;
 import org.springframework.stereotype.Service;
-import org.springframework.validation.ObjectError;
 import uk.ac.cf.spring.team_4_project.hashing.HashDetails;
 
-import java.lang.reflect.Array;
 import java.time.LocalDateTime;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collection;
-import java.util.List;
+import java.util.*;
 
 @Service
 public class VisitorServiceImpl implements VisitorService{
@@ -57,9 +51,10 @@ public class VisitorServiceImpl implements VisitorService{
     public String getHashedToken(HashDetails hashDetails, String firstname, String surname, String email, String organisation, LocalDateTime start_time, LocalDateTime end_time, Long site_id, int authorisation, String role) {
         List<Object> detailsList = new ArrayList<>();
         detailsList.add("visitors//");
+        detailsList.add(email);
+        detailsList.add("//");
         detailsList.add(firstname);
         detailsList.add(surname);
-        detailsList.add(email);
         detailsList.add(organisation);
         detailsList.add(start_time);
         detailsList.add(end_time);
@@ -67,5 +62,9 @@ public class VisitorServiceImpl implements VisitorService{
         detailsList.add(authorisation);
         detailsList.add(role);
         return hashDetails.hashList(detailsList);
+    }
+
+    public Map getUserInfo(VisitorDetails visitor){
+        return visitorRepository.getUserInfo(visitor);
     }
 }

@@ -1,6 +1,7 @@
 package uk.ac.cf.spring.team_4_project.visitor;
 import jakarta.mail.MessagingException;
 import com.google.zxing.WriterException;
+import jakarta.servlet.ServletOutputStream;
 import uk.ac.cf.spring.team_4_project.qr.QrCode;
 import uk.ac.cf.spring.team_4_project.hashing.HashDetails;
 import uk.ac.cf.spring.team_4_project.hashing.HashDetails;
@@ -20,11 +21,15 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.servlet.ModelAndView;
 import uk.ac.cf.spring.team_4_project.visitor.emailService.EmailService;
 
+import java.time.LocalDate;
+import java.util.Map.Entry;
 import java.io.IOException;
-import java.util.Base64;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
+import java.util.Base64;
 import java.util.List;
+import java.util.Map;
+import java.sql.Timestamp;
 
 import static uk.ac.cf.spring.team_4_project.qr.QrCode.getQRCodeImage;
 
@@ -104,20 +109,26 @@ public class VisitorController {
         VisitorDetails visitor = (VisitorDetails) session.getAttribute("visitor");
         ModelAndView modelAndView = new ModelAndView("/visitors/visitor_home");
         modelAndView.addObject("visitorDetails", visitor);
-        modelAndView.addObject("sites", visitorService.getSites());
-        // QR Code sourced from https://medium.com/nerd-for-tech/how-to-generate-qr-code-in-java-spring-boot-134adb81f10d
+
+        Map<String, Object> visitorDetails = visitorService.getUserInfo(visitor);
         StringBuilder qr_string = new StringBuilder();
-        // Getting the details is subject to change depending on how the visitor login works
-        qr_string.append("visitor//");
+        qr_string.append("visitors//");
         qr_string.append(visitor.getEmail());
         qr_string.append("//");
-        qr_string.append(visitor.getFirstname());
-        qr_string.append(visitor.getSurname());
-        qr_string.append(visitor.getOrganisation());
-        qr_string.append(visitor.getStart_time());
-        qr_string.append(visitor.getEnd_time());
-        qr_string.append(visitor.getSite_id());
-        qr_string.append("0");
+        for (Map.Entry<String, Object> item : visitorDetails.entrySet()){
+            if (item.getValue() instanceof Timestamp) {
+                Timestamp timestamp = (Timestamp) item.getValue();
+                java.time.LocalDateTime localDateTime = timestamp.toLocalDateTime();
+                System.out.println("LocalDateTime: " + localDateTime);
+                qr_string.append(localDateTime);
+            } else{
+                qr_string.append(item.getValue());
+            }
+        }
+        modelAndView.addObject("sites", visitorService.getSites());
+        // QR Code sourced from https://medium.com/nerd-for-tech/how-to-generate-qr-code-in-java-spring-boot-134adb81f10d
+        // Getting the details is subject to change depending on how the visitor login works
+        qr_string.append("1");
         qr_string.append("ROLE_VISITOR");
         byte[] image = new byte[0];
         try{
