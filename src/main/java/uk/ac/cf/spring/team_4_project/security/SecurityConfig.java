@@ -18,7 +18,7 @@ public class SecurityConfig {
 //    private DataSource dataSource;
     // This stores all the url endpoints that will be accessible by all users of the web app
     public static final String[] ENDPOINT_WHITELIST = {
-            "/", "/css/**","/visitor-app", "/img/**", "/fonts/**", "/contact", "/temp/**", "/error/**", "/error", "/js/**", "/staff/scannedQR", "/visitor-app", "/staff/scanQR",
+            "/", "/css/**","/visitor-app", "/img/**", "/fonts/**", "/contact", "/temp/**", "/error/**", "/error", "/js/**", "/staff/scannedQR", "/staff/scanQR",
 
 };
     @Bean
@@ -32,7 +32,7 @@ public class SecurityConfig {
 
                         // this ensures that only users that have authenticated with osuath2 can access the 'request-access' page
                         // checks the roles for accessing each url
-                        .requestMatchers("/staff/homepage","/staff/scannedQR","/staff/scanQR").hasAnyRole("STAFF", "ADMIN")
+                        .requestMatchers("/staff/homepage","/staff/scannedQR","/staff/scanQR","/visitor-app").hasAnyRole("STAFF", "ADMIN")
                         .requestMatchers("/visitor/home").hasRole("VISITOR")
                         .requestMatchers("/visitor/request-access","/visitor/visitor_waiting").hasRole("PRE_VISITOR")
                         .requestMatchers("/newStaff").hasRole("ADMIN"))

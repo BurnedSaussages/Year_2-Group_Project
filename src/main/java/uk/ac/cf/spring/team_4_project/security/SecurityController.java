@@ -46,7 +46,7 @@ public class SecurityController {
                     System.out.println("Go to staff homepage");
                     return "redirect:/staff/homepage";
                 case "ROLE_VISITOR":
-                    return "redirect:/visitor/visitor_waiting";
+                    return "redirect:/visitor/home";
                 case "ROLE_PRE_VISITOR":
                     return "redirect:/visitor/request-access";
                 default:
@@ -55,18 +55,22 @@ public class SecurityController {
         }
         return "redirect:visitor/request-access";
     } //put the redirects here
-    private String determineRole(String email){
+    private String determineRole(String email) {
         if (staffService.checkStaff(email)) {
             if (staffService.isAdmin(email)) {
                 return "ROLE_ADMIN";
             } else {
                 return "ROLE_STAFF";
             }
-        }if(visitorService.CheckEmail(email)){
-            return "ROLE_VISITOR";
-        }else{
-            return "ROLE_PRE_VISITOR";
         }
+        if (visitorService.CheckEmail(email)) {
+            if (visitorService.getVisitorAuthorisation(email).contains(1)) {
+                return "ROLE_VISITOR";
+            }
+        }
+        System.out.println("pre-visitor");
+        return "ROLE_PRE_VISITOR";
+
     }
     private void updateAuthorities(Authentication authentication, String role) {
         List<GrantedAuthority> updatedAuthorities =
