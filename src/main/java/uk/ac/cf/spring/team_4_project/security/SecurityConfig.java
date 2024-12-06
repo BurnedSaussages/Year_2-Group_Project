@@ -34,8 +34,10 @@ public class SecurityConfig {
                         // checks the roles for accessing each url
                         .requestMatchers("/staff/homepage","/staff/scannedQR","/staff/scanQR","/visitor-app").hasAnyRole("STAFF", "ADMIN")
                         .requestMatchers("/visitor/home").hasRole("VISITOR")
-                        .requestMatchers("/visitor/request-access","/visitor/visitor_waiting").hasRole("PRE_VISITOR")
+                        .requestMatchers("/visitor/request-access").hasRole("PRE_VISITOR")
+                        .requestMatchers("/visitor/visitor_waiting").hasAnyRole("PRE_VISITOR","WAITING_VISITOR")
                         .requestMatchers("/newStaff").hasRole("ADMIN"))
+
                         //.requestMatchers("/admin/homepage")l.hasRole("ADMIN")
                         //.requestMatchers("/staff/scanQR").hasRole("STAFF")
                         // ensures a staff member is authenticated to access the homepage

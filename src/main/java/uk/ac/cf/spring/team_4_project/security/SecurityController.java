@@ -49,6 +49,8 @@ public class SecurityController {
                     return "redirect:/visitor/home";
                 case "ROLE_PRE_VISITOR":
                     return "redirect:/visitor/request-access";
+                case "ROLE_WAITING_VISITOR":
+                    return "redirect:visitor/visitor_waiting";
                 default:
                     return "redirect:/generic-error";
             }
@@ -66,6 +68,8 @@ public class SecurityController {
         if (visitorService.CheckEmail(email)) {
             if (visitorService.getVisitorAuthorisation(email).contains(1)) {
                 return "ROLE_VISITOR";
+            }else{
+                return "ROLE_WAITING_VISITOR";
             }
         }
         System.out.println("pre-visitor");
