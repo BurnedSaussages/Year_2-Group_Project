@@ -91,11 +91,11 @@ public class VisitorController {
             visitor.setToken(visitorService.getHashedToken(hashDetails, visitor.getFirstname(), visitor.getSurname(), visitor.getEmail(), visitor.getOrganisation(),
                     visitor.getStart_time(), visitor.getEnd_time(), visitor.getSite_id(), 1, "ROLE_VISITOR"));
             visitorService.addVisitor(visitor);
+            //try and catch which sends approval email and if not sent returns a error message
             try {
                 // Send approval email
                 emailService.sendApprovalEmail(visitor.getEmail(), visitor.getFirstname());
             } catch (MessagingException e) {
-                System.out.println("shits broken");
                 // return error page
                 e.printStackTrace();
             }
