@@ -18,8 +18,7 @@ public class SecurityConfig {
 //    private DataSource dataSource;
     // This stores all the url endpoints that will be accessible by all users of the web app
     public static final String[] ENDPOINT_WHITELIST = {
-            "/", "/css/**","/visitor-app", "/img/**", "/fonts/**", "/contact", "/temp/**", "/error/**", "/error", "/js/**", "/staff/scannedQR", "/visitor-app", "/staff/scanQR",
-            "/newStaff"
+            "/", "/css/**","/visitor-app", "/img/**", "/fonts/**", "/contact", "/temp/**", "/error/**", "/error", "/js/**", "/staff/scannedQR", "/visitor-app", "/staff/scanQR"
 
 };
     @Bean
@@ -33,7 +32,7 @@ public class SecurityConfig {
 
                         // this ensures that only users that have authenticated with ouath2 can access the 'request-access' page
                         // checks the roles for accessing each url
-                        .requestMatchers("/staff/homepage","/staff/scannedQR","/staff/scanQR").hasAnyRole("STAFF", "ADMIN")
+                        .requestMatchers("/staff/homepage","/staff/scannedQR","/staff/scanQR", "/staff/QR").hasAnyRole("STAFF", "ADMIN")
                         .requestMatchers("/visitor/home").hasRole("VISITOR")
                         .requestMatchers("/visitor/request-access","/visitor/visitor_waiting").hasRole("PRE_VISITOR")
                         .requestMatchers("/newStaff").hasRole("ADMIN"))
@@ -44,7 +43,7 @@ public class SecurityConfig {
                 // this sets the login for oauth2 to the 'authenticate' url and ensures that once they have successfully authenticated, are redirected to the 'request-access' url
                 .oauth2Login(oauth2Login -> oauth2Login
                         .loginPage("/authenticate")
-                        .defaultSuccessUrl("/visitor_staff_redirect"))
+                        .defaultSuccessUrl("/visitor_staff_redirect", true))
                 .exceptionHandling(exceptionHandling -> exceptionHandling
                         .accessDeniedPage("/error/403")
                 )

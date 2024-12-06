@@ -7,6 +7,8 @@ import org.springframework.stereotype.Repository;
 
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
 
 @Repository
 public class StaffRepositoryImpl implements StaffRepository {
@@ -44,7 +46,7 @@ public class StaffRepositoryImpl implements StaffRepository {
     public void save(Staff aStaff) { //function is called when data is saved
         insert(aStaff);
     }
-    private void insert(Staff aStaff) { //insterts data into the database
+    private void insert(Staff aStaff) { //inserts data into the database
         String staffInsertSQL =
                 "insert into staff " +
                         "(firstname,surname,site_id, token, email)" +
@@ -56,6 +58,17 @@ public class StaffRepositoryImpl implements StaffRepository {
                 aStaff.getToken(),
                 aStaff.getEmail()
         );
+    }
+
+    // Getting site_id for QR code
+    public List<Byte> getSiteIDForQR(String email) {
+        String sql = "SELECT site_id FROM staff WHERE email = ?";
+        return jdbc.queryForList(sql, Byte.class, email);
+    }
+    //Getting forename and surname for staff members
+    public List<Map<String, Object>> getStaffNames(String email) {
+        String sql = "SELECT firstname, surname FROM staff WHERE email = ?";
+        return jdbc.queryForList(sql, email);
     }
 
     // USED FOR CHECK-IN-OUT

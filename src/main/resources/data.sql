@@ -30,7 +30,7 @@ VALUES
     ('Matthew', 'White', 4, 'token', 'matthew.white@example.com'),
     ('Sophia', 'Martinez', 3, 'token', 'sophia.martinez@example.com'),
     ('Sam', 'Carter', 1, '$2a$12$uL6omYy6PZcwdEUl81hKZ.gJml04CNDAfBkF3bQloF7LqezWmi1EW', 'samtc.1107@gmail.com'),
-    ('Daiyan', 'Khan', 1, '$2a$12$NO1B7kHb1qoWJecSGkgYWujH6sVrPiRmDzysyTqZiIdRKLLr7GMdS', 'armour42arg@gmail.com'),
+    ('Daiyan', 'Khan', 1, '$2a$12$Q70pMMVvr0LdtsArKAHbQeLk9HTJysAPBstDlDsF5IjnwFr9z5nra', 'armour42arg@gmail.com'),
     ('Finn', 'Gallagher', 1, 'token', 'finng1107@gmail.com');
 
 INSERT INTO visitors (firstname, surname, organisation, email, token, start_time, end_time, site_id)
@@ -46,11 +46,14 @@ VALUES
     ('Liam', 'Clark', 'BuildNow', 'liam.clark@buildnow.com', null, '2024-11-28 10:00:00', '2024-11-28 12:00:00', 1),
     ('Emma', 'Lopez', 'CitySolutions', 'emma.lopez@citysolutions.net', null, '2024-11-28 15:00:00', '2024-11-28 16:30:00', 2),
     ('Noah', 'Garcia', 'FutureInnovators', 'noah.garcia@futureinnovators.com', null, '2024-11-28 08:30:00', '2024-11-28 10:30:00', 1),
-    ('Ava', 'Anderson', 'CleanEnergy', 'ava.anderson@cleanenergy.com', null, '2024-11-28 14:15:00', '2024-11-28 15:45:00', 2),
-    ('Daiyan', 'Khan', 'Team 4', 'Armour42@hotmail.com', '$2a$10$kaboWklk6LD7HNfiJYS72uUqz/yNzpz2RqNPM1zXpi0RpJcn0kbgG','2026-02-21 00:00:00', '2026-02-21 23:59:00', 1);
+    ('Ava', 'Anderson', 'CleanEnergy', 'ava.anderson@cleanenergy.com', null, '2024-11-28 14:15:00', '2024-11-28 15:45:00', 2);
 
+INSERT INTO visitors (firstname, surname, organisation, email, token, start_time, end_time, site_id, authorisation)
+VALUES
+('Daiyan', 'Khan', 'Team 4', 'Armour42@hotmail.com', '$2a$10$kaboWklk6LD7HNfiJYS72uUqz/yNzpz2RqNPM1zXpi0RpJcn0kbgG','2026-02-21 00:00:00', '2026-02-21 23:59:00', 1, 1);
 
 INSERT INTO visitors (firstname, surname, organisation, email, token, start_time, end_time, site_id, authorisation)
 VALUES
 ('Database', 'Dummy', 'Frog corp', 'samtc.1107.v2@gmail.com', '$2a$10$qRDWhUztqh5q92wcDC9Tj.luoH0tyqtYw9wloEfVd/TQD75nnpDiW', '2026-01-01 12:00:00', '2026-01-02 12:00:00', 1, 1);
 
+SELECT * FROM staff WHERE staff_id = (SELECT MAX(staff_id) FROM staff);
