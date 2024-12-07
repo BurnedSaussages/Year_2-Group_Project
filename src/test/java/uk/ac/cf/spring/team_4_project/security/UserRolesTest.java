@@ -41,6 +41,19 @@ public class UserRolesTest {
                 .andExpect(status().isOk());
     }
     @Test
+    @WithMockUser(roles= "WAITING_VISITOR")
+    void waitingVisitorCanNotAccessRequestAccessPage() throws Exception{
+        mockMvc.perform(get("/visitor/request-access"))
+                .andExpect(status().isForbidden());
+    }
+    @Test
+    @WithMockUser(roles = "WAITING_VISITOR")
+    void waitingVisitorAreRedirectedToHomePage() throws Exception {
+        mockMvc.perform(get("/visitor/visitor_waiting"))
+                .andExpect(status().is3xxRedirection())
+                .andExpect(redirectedUrl("/")); // Verifies the redirection to the home page
+    }
+    @Test
     @WithMockUser(authorities = "OIDC_USER")
     void hasAuthorityButNoRole() throws Exception {
         mockMvc.perform(get("/staff/homepage"))
