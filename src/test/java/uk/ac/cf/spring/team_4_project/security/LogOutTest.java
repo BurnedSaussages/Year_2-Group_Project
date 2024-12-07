@@ -24,4 +24,5 @@ public class LogOutTest {
                 .andExpect(redirectedUrl("/")) // Expect redirection to the home page
                 .andExpect(cookie().maxAge("JSESSIONID", 0)); // Ensure the session cookie is cleared
     }
+
 }

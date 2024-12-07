@@ -53,6 +53,7 @@ public class UserRolesTest {
                 .andExpect(status().is3xxRedirection())
                 .andExpect(redirectedUrl("/")); // Verifies the redirection to the home page
     }
+    //add test to test for alert when waiting visitor is sent to the homepage
     @Test
     @WithMockUser(authorities = "OIDC_USER")
     void hasAuthorityButNoRole() throws Exception {
