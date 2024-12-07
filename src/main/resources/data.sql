@@ -14,12 +14,12 @@ INSERT INTO staff (firstname, surname, site_id, token, email) VALUES ('Chandler'
 INSERT INTO staff (firstname, surname, site_id, token, email) VALUES ('Monica', 'Bing', 2, 'token', 'mbing@gmail.com');
 INSERT INTO staff (firstname, surname, site_id, token, email) VALUES ('Phoebe', 'Buffay',4, 'token', 'buffay@gmail.com');
 INSERT INTO staff (firstname, surname, site_id, token, email) VALUES ('Joey', 'Tribbiani',4, 'token', 'tribbiani@gmail.com');
-INSERT INTO staff (firstname, surname, site_id, email, token, role) VALUES ('Finn', 'Gallagher', 4, 'finng1107@gmail.com','token', 'ROLE_ADMIN');
+INSERT INTO staff (firstname, surname, site_id, email, token, role) VALUES ('Finn', 'Gallagher', 4, 'finng1107@gmail.com','$2a$12$G9ff.mDGlNDnQmc2Eu3QeeyIvSXwe6P8bb3iXAoBCrCgHbZRHmQ7K', 'ROLE_ADMIN');
 
 INSERT INTO staff (firstname, surname, site_id, token, email)
 VALUES
     ('John', 'Doe', 1, 'token', 'john.doe@example.com'),
-    ('Will', 'King', 1, '$2a$12$a/GH0Bho95q2wGQn7z.nsOVe7j4b89YYqNOqZBf8qEXsURZeOwaAS', 'william.king3@btinternet.com'),
+    ('Will', 'King', 1, '$2a$12$PNzFZ1zJkEPOvBpvu6xzVeGpazFvpM0hYtp85D1hHc.CmEL0r.e36', 'william.king3@btinternet.com'),
     ('Jane', 'Smith', 2, 'token', 'jane.smith@example.com'),
     ('Michael', 'Brown', 1, 'token', 'michael.brown@example.com'),
     ('Emily', 'Davis', 3, 'token', 'emily.davis@example.com'),
@@ -29,9 +29,8 @@ VALUES
     ('Emma', 'Thomas', 1, 'token', 'emma.thomas@example.com'),
     ('Matthew', 'White', 4, 'token', 'matthew.white@example.com'),
     ('Sophia', 'Martinez', 3, 'token', 'sophia.martinez@example.com'),
-    ('Sam', 'Carter', 1, '$2a$12$uL6omYy6PZcwdEUl81hKZ.gJml04CNDAfBkF3bQloF7LqezWmi1EW', 'samtc.1107@gmail.com'),
-    ('Daiyan', 'Khan', 1, '$2a$12$Q70pMMVvr0LdtsArKAHbQeLk9HTJysAPBstDlDsF5IjnwFr9z5nra', 'armour42arg@gmail.com'),
-    ('Finn', 'Gallagher', 1, 'token', 'finng1107@gmail.com');
+    ('Sam', 'Carter', 1, '$2a$12$C.eDDKWrUvtKOaF8eZ5Pse52yqbXGf2kgxH1OuZulsGV62CIN545e', 'samtc.1107@gmail.com'),
+    ('Daiyan', 'Khan', 1, '$2a$12$Q70pMMVvr0LdtsArKAHbQeLk9HTJysAPBstDlDsF5IjnwFr9z5nra', 'armour42arg@gmail.com');
 
 INSERT INTO visitors (firstname, surname, organisation, email, token, start_time, end_time, site_id)
 VALUES
