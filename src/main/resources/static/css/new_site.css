@@ -8,11 +8,12 @@
     flex-direction: column;
 }
 
-.errorMsg{
+.alert-warning, .additional-alert{
     background-color: #ffb9b9;
     border: 2px solid #da0909;
-    border-radius: 10px;
-    padding: 10px;
+    padding: 5px;
+    margin-top: 5px;
     width: fit-content;
     font-family: 'Comfortaa', sans-serif;
+    font-size: 0.8rem;
 }
