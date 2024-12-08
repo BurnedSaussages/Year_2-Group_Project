@@ -7,34 +7,33 @@ navigator.mediaDevices.getUserMedia({video: true})//streams your camera into "vi
     .then((stream) => {
         video.srcObject = stream;
         video.addEventListener("loadedmetadata", () => {
-            video.play();
-            startQRDetection();
+            video.play(); //starts a video
+            startQRDetection(); //starts checking if a qr code is visible
         });
     })
     .catch(alert);
 function startQRDetection() {
-    const ctx = canvas.getContext("2d");
+    const ctx = canvas.getContext("2d"); //copies what is on the video
     ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
     const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
-    if(jsQR(imageData.data, imageData.width, imageData.height)) {
+    if(jsQR(imageData.data, imageData.width, imageData.height)) { //checks if the data  in the image has a qr code
         QRCode.toDataURL(jsQR(imageData.data, imageData.width, imageData.height).data, function (err, url) {
-            QRDetection(url);
+            QRDetection(url); // uses the data to generate text and in turn generate a new qr code with no noise, then sends it to be scanned
         });
     }
-    setTimeout(startQRDetection, 500);
+    setTimeout(startQRDetection, 500); //waits half a second then scans again
 }
-function QRDetection(url) {
-    let imageData = url
+function QRDetection(imageData) {
     let encodedImageData = encodeURIComponent(imageData); // turns the canvas into an image/png url to transport data
     let csrfToken = document.getElementById("csrf").textContent;
     let data = "_csrf=" + csrfToken + "&image_data=" + encodedImageData;
-    $.ajax({
+    $.ajax({ //ajax tests if there is a scannable qr code in the image
         url: '/staff/scannedQRAjax',
         data: data,
         processData: false,
         type: 'POST',
         success: function (response) {
-            if (!response.includes("<h1>No QR Code found</h1>")) {
+            if (!response.includes("<h1>No QR Code found</h1>")) { // if the image stores a scannable qrcode then it will submit a form
                 input.value = imageData;
                 submit.click();
             }

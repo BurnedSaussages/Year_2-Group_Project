@@ -45,7 +45,7 @@ public class CameraController {
     @PostMapping("/staff/scannedQRAjax")
     public ModelAndView ajax(@RequestParam("image_data") String imageData) throws IOException, NotFoundException {
         try { //-https://simplesolution.dev/spring-boot-read-and-decode-qr-code-image-file/
-            String text = scan(imageData);
+            String text = scan(imageData); //gets the text of the image
             return new ModelAndView("ReadQR/confirmQR").addObject("success","Successful Scan");
         } catch (NotFoundException e) { // if qr code is not found
             return new ModelAndView("ReadQR/confirmQR").addObject("success","No QR Code found");
@@ -68,7 +68,7 @@ public class CameraController {
         BinaryBitmap binaryBitmap = new BinaryBitmap(hybridBinarizer); // creates binary bitmap from the data
         MultiFormatReader multiFormatReader = new MultiFormatReader(); // creates a zxing qr code / barcode reader
         Map<DecodeHintType, Object> hints = new HashMap<>();
-        hints.put(DecodeHintType.PURE_BARCODE, Boolean.FALSE);
+        hints.put(DecodeHintType.PURE_BARCODE, Boolean.FALSE); // lets the scanner know that the image is pure qr code with no background noise
         Result result = multiFormatReader.decode(binaryBitmap, hints);
         ResponseEntity<String> response = ResponseEntity.ok(result.getText());
         return response.getBody();
