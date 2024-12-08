@@ -43,13 +43,11 @@ public class CameraController {
             ResponseEntity<String> response = ResponseEntity.ok(result.getText());
             String text = response.getBody();
             System.out.println(text);
-            if (iterator % 2 == 0) {
-                String throwError = clockInOutService.clockControl(text);
-                if (throwError.equals("bad credentials")) {
-                    throw new IOException();
-                }
-                this.iterator = 0;
+            String throwError = clockInOutService.clockControl(text);
+            if (throwError.equals("bad credentials")) {
+                throw new IOException();
             }
+            this.iterator = 0;
             iterator++;
             return new ModelAndView("ReadQR/confirmQR").addObject("success","Successful Scan");
         } catch (NotFoundException e) { // if qr code is not found
@@ -58,6 +56,29 @@ public class CameraController {
             return new ModelAndView("ReadQR/confirmQR").addObject("success","Error processing image");
         }
     }
+    @PostMapping("/staff/scannedQRAjax")
+    public ModelAndView ajax(@RequestParam("image_data") String imageData) throws IOException, NotFoundException {
+        try { //-https://simplesolution.dev/spring-boot-read-and-decode-qr-code-image-file/
+//            System.out.println(imageData);
+            String base64Image = imageData.split(",")[1]; //separates import of data url into just image data
+            byte[] decodedBytes = Base64.getDecoder().decode(base64Image); //turns data into byte array
+            BufferedImage bufferedImage = ImageIO.read(new ByteArrayInputStream(decodedBytes)); // turns the byte data into an image
+            BufferedImageLuminanceSource luminanceSource = new BufferedImageLuminanceSource(bufferedImage);
+            HybridBinarizer hybridBinarizer = new HybridBinarizer(luminanceSource);
+            BinaryBitmap binaryBitmap = new BinaryBitmap(hybridBinarizer); // creates binary bitmap from the data
+            MultiFormatReader multiFormatReader = new MultiFormatReader(); // creates a zxing qr code / barcode reader
+            Result result = multiFormatReader.decode(binaryBitmap); // grabs the result
+            ResponseEntity<String> response = ResponseEntity.ok(result.getText());
+            String text = response.getBody();
+            System.out.println(text);
+            return new ModelAndView("ReadQR/confirmQR").addObject("success","Successful Scan");
+        } catch (NotFoundException e) { // if qr code is not found
+            return new ModelAndView("ReadQR/confirmQR").addObject("success","No QR Code found");
+        } catch (IOException e) { // there is an error in the code
+            return new ModelAndView("ReadQR/confirmQR").addObject("success","Error processing image");
+        }
+    }
+
     @GetMapping("/staff/scanQR")
     public ModelAndView video () {
         return new ModelAndView("/ReadQR/video");
