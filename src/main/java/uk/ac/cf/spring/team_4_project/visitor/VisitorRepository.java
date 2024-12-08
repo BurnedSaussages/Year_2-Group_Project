@@ -21,5 +21,5 @@ public interface VisitorRepository {
     List<Integer> getVisitorAuthorisation(String email);
     // This block: Used for ClockInOut - visitors
 
-    Map getUserInfo(VisitorDetails visitor);
+    Map getUserInfo(String email);
 }

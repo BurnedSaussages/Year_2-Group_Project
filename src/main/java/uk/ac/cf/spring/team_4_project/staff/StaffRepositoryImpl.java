@@ -65,6 +65,7 @@ public class StaffRepositoryImpl implements StaffRepository {
         String sql = "SELECT site_id FROM staff WHERE email = ?";
         return jdbc.queryForList(sql, Byte.class, email);
     }
+
     //Getting forename and surname for staff members
     public List<Map<String, Object>> getStaffNames(String email) {
         String sql = "SELECT firstname, surname FROM staff WHERE email = ?";
