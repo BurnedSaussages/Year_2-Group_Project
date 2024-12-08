@@ -11,14 +11,14 @@
 <body>
     <nav th:replace="~{fragments/navbar :: navbar}"></nav>
     <main>
-        <h1 class="welcome">Welcome <span class="username" th:text="${visitorDetails.firstname}">USER!</span></h1>
+        <h1 class="welcome">Welcome <span class="username" th:text="${visitorDetails[0]}">USER!</span></h1>
         <div class="qr-card">
             <!-- Code for generating qr code image -->
             <img th:src="${'data:image/png;base64,' + qrcode}" alt="" class="qr">
             <div class="user-details">
-                <h2 class="username" th:text="${visitorDetails.firstname}">NAME</h2>
-                <p th:text="${visitorDetails.surname}">SURNAME</p>
-                <h2 class="site-name" th:text="${sites[visitorDetails.site_id][1]}"></h2>
+                <h2 class="username" th:text="${visitorDetails[0]}">NAME</h2>
+                <p th:text="${visitorDetails[1]}">SURNAME</p>
+                <h2 class="site-name" th:text="${visitorDetails[2]}"></h2>
             </div>
         </div>
     </main>
