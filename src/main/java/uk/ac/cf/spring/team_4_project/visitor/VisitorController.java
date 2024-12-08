@@ -94,10 +94,10 @@ public class VisitorController {
             visitorService.addVisitor(visitor);
             //try and catch which sends approval email and if not sent returns a error message
             try {
-                // Send approval email
+                // Send approval email once email entered and approved 
                 emailService.sendApprovalEmail(visitor.getEmail(), visitor.getFirstname());
             } catch (MessagingException e) {
-                // return error page
+                // returns error page if email not sent
                 e.printStackTrace();
             }
         }
