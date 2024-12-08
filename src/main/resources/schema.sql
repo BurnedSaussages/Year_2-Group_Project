@@ -18,7 +18,7 @@ CREATE TABLE staff (
    surname    VARCHAR(50) NOT NULL,
    site_id    BIGINT,
    token    VARCHAR(64) NOT NULL,
-   email    VARCHAR(250) NOT NULL,
+   email    VARCHAR(250) NOT NULL UNIQUE,
    role    VARCHAR(25) DEFAULT 'ROLE_STAFF',
    CONSTRAINT fk_staff_site_id
        FOREIGN KEY (site_id)
@@ -31,7 +31,7 @@ CREATE TABLE visitors (
   visitor_id    BIGINT AUTO_INCREMENT PRIMARY KEY,
   firstname    VARCHAR(45) NOT NULL,
   surname    VARCHAR(45) NOT NULL,
-  email    VARCHAR(250) NOT NULL,
+  email    VARCHAR(250) NOT NULL UNIQUE,
   organisation    VARCHAR(45) NOT NULL,
   token    VARCHAR(64),
   start_time    DATETIME NOT NULL,

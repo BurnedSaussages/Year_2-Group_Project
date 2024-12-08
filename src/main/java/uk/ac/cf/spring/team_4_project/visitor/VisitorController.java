@@ -61,7 +61,7 @@ public class VisitorController {
             String email = user.getAttribute("email");//checks if oauth token with the authenticated user email mathces an email in the staff database
             System.out.println("In the get" + user);
 
-            VisitorDetails visitor = visitor = new VisitorDetails();
+            VisitorDetails visitor = new VisitorDetails();
 
             visitorService.addInitDetails(visitor, name, email);
             List sites = visitorService.getSites();
@@ -88,7 +88,7 @@ public class VisitorController {
             visitorService.addVisitor(visitor);
             //try and catch which sends approval email and if not sent returns a error message
             try {
-                // Send approval email once email entered and approved 
+                // Send approval email once email entered and approved
                 emailService.sendApprovalEmail(visitor.getEmail(), visitor.getFirstname());
             } catch (MessagingException e) {
                 // returns error page if email not sent
