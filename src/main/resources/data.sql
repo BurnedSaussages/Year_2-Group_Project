@@ -49,7 +49,7 @@ VALUES
 
 INSERT INTO visitors (firstname, surname, organisation, email, token, start_time, end_time, site_id, authorisation)
 VALUES
-('Daiyan', 'Khan', 'Team 4', 'Armour42@hotmail.com', '$2a$10$kaboWklk6LD7HNfiJYS72uUqz/yNzpz2RqNPM1zXpi0RpJcn0kbgG','2026-02-21 00:00:00', '2026-02-21 23:59:00', 1, 1);
+('Daiyan', 'Khan', 'Team 4 Technology', 'Armour42@hotmail.com', '$2a$10$cE07KpQ8dYynOS5ZkjfokutDnan/28O3SgIOREPFITssOCjRh/J3O','2024-12-08 22:52:00', '2026-02-21 23:59:00', 1, 1);
 
 INSERT INTO visitors (firstname, surname, organisation, email, token, start_time, end_time, site_id, authorisation)
 VALUES
