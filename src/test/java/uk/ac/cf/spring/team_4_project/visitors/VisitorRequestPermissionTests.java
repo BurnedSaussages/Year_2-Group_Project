@@ -42,7 +42,7 @@ public class VisitorRequestPermissionTests {
     }
 
     @Test
-    @WithMockUser(username = "bob", password="marley", authorities = {"OIDC_USER"})
+    @WithMockUser(username = "bob", password="marley", roles = {"PRE_VISITOR"})
     public void getSuccessMessageWithAuthentication() throws Exception {
         MvcResult result_1 = mockMvc
                 .perform(post("/visitor/request-access")
@@ -52,14 +52,15 @@ public class VisitorRequestPermissionTests {
                 .andReturn();
 
         MvcResult result_2 = mockMvc
-                .perform(get("/temp/success"))
+                .perform(get("/visitor/visitor_waiting"))
                 .andDo(print())
                 .andExpect(status().isOk())
                 .andReturn();
 
         String content = result_2.getResponse().getContentAsString();
 
-        assertTrue(content.contains("<h2>Complete</h2>"));
+        assertTrue(content.contains("<h1>this is the visitor waiting page.</h1>"));
+        assertTrue(content.contains("<p>We are just waiting for you to be approved by a staff member</p>"));
     }
 
 }
