@@ -14,6 +14,7 @@ INSERT INTO staff (firstname, surname, site_id, token, email) VALUES ('Chandler'
 INSERT INTO staff (firstname, surname, site_id, token, email) VALUES ('Monica', 'Bing', 2, 'token', 'mbing@gmail.com');
 INSERT INTO staff (firstname, surname, site_id, token, email) VALUES ('Phoebe', 'Buffay',4, 'token', 'buffay@gmail.com');
 INSERT INTO staff (firstname, surname, site_id, token, email) VALUES ('Joey', 'Tribbiani',4, 'token', 'tribbiani@gmail.com');
+INSERT INTO staff (firstname, surname, site_id, email, token, role) VALUES ('Finn', 'Gallagher', 4, 'finng1107@gmail.com','token', 'ROLE_ADMIN');
 
 INSERT INTO staff (firstname, surname, site_id, token, email)
 VALUES
@@ -32,6 +33,7 @@ VALUES
     ('Daiyan', 'Khan', 1, '$2a$12$NO1B7kHb1qoWJecSGkgYWujH6sVrPiRmDzysyTqZiIdRKLLr7GMdS', 'armour42arg@gmail.com'),
     ('Finn', 'Gallagher', 1, 'token', 'finng1107@gmail.com');
 
+SELECT * FROM visitors;
 INSERT INTO visitors (firstname, surname, organisation, email, token, start_time, end_time, site_id)
 VALUES
     ('John', 'Doe', 'TechCorp', 'john.doe@techcorp.com', null,'2024-11-28 09:00:00', '2024-11-28 11:00:00', 1),

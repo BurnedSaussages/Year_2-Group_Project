@@ -9,6 +9,7 @@ public interface VisitorRepository {
     void addVisitor(VisitorDetails visitor);
     List getSites();
     List getCountVisitors();
+    Boolean CheckEmailExists(String email);
     List getToken(VisitorDetails visitor);
 
     // This block: Used for ClockInOut - visitors

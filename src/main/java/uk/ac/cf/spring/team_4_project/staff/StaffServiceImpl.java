@@ -13,6 +13,9 @@ public class StaffServiceImpl implements StaffService{
     public boolean checkStaff(String email){
         return staffRepository.ifStaffExists(email);
     }
+    public boolean isAdmin(String email){
+        return staffRepository.isAdmin(email);
+    }
     @Override
     public void save(Staff staff) {
         staffRepository.save(staff);
