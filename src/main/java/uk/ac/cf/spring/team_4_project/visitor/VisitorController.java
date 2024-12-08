@@ -1,7 +1,9 @@
 package uk.ac.cf.spring.team_4_project.visitor;
+import jakarta.mail.MessagingException;
 import com.google.zxing.WriterException;
 import jakarta.servlet.ServletOutputStream;
 import uk.ac.cf.spring.team_4_project.qr.QrCode;
+import uk.ac.cf.spring.team_4_project.hashing.HashDetails;
 import uk.ac.cf.spring.team_4_project.hashing.HashDetails;
 import uk.ac.cf.spring.team_4_project.staff.*;
 import jakarta.servlet.http.HttpSession;
@@ -17,6 +19,7 @@ import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.servlet.ModelAndView;
+import uk.ac.cf.spring.team_4_project.visitor.emailService.EmailService;
 
 import java.time.LocalDate;
 import java.util.Map.Entry;
@@ -34,11 +37,14 @@ import static uk.ac.cf.spring.team_4_project.qr.QrCode.getQRCodeImage;
 @Controller
 public class VisitorController {
     // dependency injection for visitor service code
-    private VisitorService visitorService;
-    private StaffServiceImpl staffService;
-    public VisitorController(VisitorService aVisitorService, StaffServiceImpl aStaffService) {
+    private final VisitorService visitorService;
+    private final StaffServiceImpl staffService;
+    private final EmailService emailService;
+    public VisitorController(VisitorService aVisitorService, StaffServiceImpl aStaffService, EmailService aEmailService) {
         this.visitorService = aVisitorService;
         this.staffService = aStaffService;
+        this.emailService = aEmailService;
+
     }
     // This will take users to the continue with google page
 //    @GetMapping("/authenticate")
@@ -86,6 +92,14 @@ public class VisitorController {
             visitor.setToken(visitorService.getHashedToken(hashDetails, visitor.getFirstname(), visitor.getSurname(), visitor.getEmail(), visitor.getOrganisation(),
                     visitor.getStart_time(), visitor.getEnd_time(), visitor.getSite_id(), 1, "ROLE_VISITOR"));
             visitorService.addVisitor(visitor);
+            //try and catch which sends approval email and if not sent returns a error message
+            try {
+                // Send approval email once email entered and approved 
+                emailService.sendApprovalEmail(visitor.getEmail(), visitor.getFirstname());
+            } catch (MessagingException e) {
+                // returns error page if email not sent
+                e.printStackTrace();
+            }
         }
         return modelAndView;
     }
