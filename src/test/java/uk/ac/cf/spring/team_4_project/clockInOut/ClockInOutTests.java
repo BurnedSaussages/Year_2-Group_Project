@@ -18,7 +18,7 @@ import static org.junit.jupiter.api.Assertions.*;
 
 @SpringBootTest
 @DirtiesContext(classMode = DirtiesContext.ClassMode.AFTER_EACH_TEST_METHOD)
-public class clockInOutVisitorTests {
+public class ClockInOutTests {
     @Autowired
     private ClockInOutService clockInOutService;
     @Autowired
