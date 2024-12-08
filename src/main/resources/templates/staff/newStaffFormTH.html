@@ -20,11 +20,13 @@
             <label class="form-label" for="LastName">Last Name:</label>
             <input class="form-input" id="LastName" th:field="*{surname}" placeholder="Staff Last Name" type="text"/>
             <label class="form-label" for="Email">Email:</label>
-            <input class="form-input" id="Email" th:field="*{email}" placeholder="Staff Email" type="email"/>
+            <input class="form-input" id="Email" th:field="*{email}" placeholder="Staff Email" type="email" pattern="^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$" title="Please enter a valid email address" required />
             <label class="form-label" for="site">Site:</label>
             <input class="form-input" id="site" th:field="*{site_id}" placeholder="Site" type="text"/>
-        </div>        <div class="submit-container">            <button class="submit" type="submit">Submit</button>
-    </div>
+        </div>
+        <div class="submit-container">
+            <button class="submit" type="submit">Submit</button>
+        </div>
     </form>
 </div>
 </body>
