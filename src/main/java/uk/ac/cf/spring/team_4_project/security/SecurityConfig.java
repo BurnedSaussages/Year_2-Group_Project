@@ -1,13 +1,26 @@
 package uk.ac.cf.spring.team_4_project.security;
 
 import jakarta.servlet.annotation.ServletSecurity;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.oauth2.client.authentication.OAuth2AuthenticationToken;
+import org.springframework.security.oauth2.client.web.OAuth2AuthorizedClientRepository;
 import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.oauth2.client.registration.ClientRegistrationRepository;
+import org.springframework.security.oauth2.client.web.DefaultOAuth2AuthorizationRequestResolver;
+import org.springframework.security.oauth2.client.web.OAuth2AuthorizationRequestRedirectFilter;
+import org.springframework.security.oauth2.core.endpoint.OAuth2AuthorizationRequest;
+import org.springframework.security.web.authentication.logout.LogoutSuccessHandler;
 
+
+import java.net.URLEncoder;
+import java.nio.charset.StandardCharsets;
 
 import static org.springframework.security.config.Customizer.withDefaults;
 
@@ -20,9 +33,9 @@ public class SecurityConfig {
     public static final String[] ENDPOINT_WHITELIST = {
             "/", "/css/**","/visitor-app", "/img/**", "/fonts/**", "/contact", "/temp/**", "/error/**", "/error", "/js/**", "/staff/scannedQR", "/staff/scanQR",
 
-};
+    };
     @Bean
-    public SecurityFilterChain securityFilterChain(HttpSecurity httpSecurity) throws Exception {
+    public SecurityFilterChain securityFilterChain(HttpSecurity httpSecurity,ClientRegistrationRepository clientRegistrationRepository) throws Exception {
         httpSecurity
                 .authorizeHttpRequests(request -> request
                         .requestMatchers(ENDPOINT_WHITELIST).permitAll()
@@ -44,23 +57,24 @@ public class SecurityConfig {
                 // this sets the login for oauth2 to the 'authenticate' url and ensures that once they have successfully authenticated, are redirected to the 'request-access' url
                 .oauth2Login(oauth2Login -> oauth2Login
                         .loginPage("/authenticate")
-                        .defaultSuccessUrl("/visitor_staff_redirect"))
+                        .defaultSuccessUrl("/visitor_staff_redirect")
+                        .authorizationEndpoint(authorizationEndpoint ->
+                                authorizationEndpoint.authorizationRequestResolver(
+                                        new CustomLoginResolver(clientRegistrationRepository)
+                                )
+                        )
+                )
                 .exceptionHandling(exceptionHandling -> exceptionHandling
                         .accessDeniedPage("/error/403")
                 )
                 .formLogin(withDefaults())
                 .logout(logout -> logout
                         .logoutUrl("/logout")
-                        .logoutSuccessUrl("/") // Redirect to homepage after logout
-                        .invalidateHttpSession(true) // Invalidate session
-                        .clearAuthentication(true)   // Clear authentication
-                        .deleteCookies("JSESSIONID") // Delete session cookie
-                );
-
+                        .logoutSuccessUrl("/")
+                        .invalidateHttpSession(true)
+                        .clearAuthentication(true)
+                        .deleteCookies("JSESSIONID"));
 
         return httpSecurity.build();
     }
-
-//    @Bean
-
 }

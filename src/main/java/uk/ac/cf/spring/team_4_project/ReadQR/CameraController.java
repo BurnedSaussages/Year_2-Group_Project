@@ -30,7 +30,7 @@ public class CameraController {
 
     @PostMapping("/staff/scannedQR")
     public ModelAndView cameraPhoto(@RequestParam("image_data") String imageData) throws IOException, NotFoundException {
-        try { //-https://simplesolution.dev/spring-boot-read-and-decode-qr-code-image-file/
+        try { //    -https://simplesolution.dev/spring-boot-read-and-decode-qr-code-image-file/
 //            System.out.println(imageData);
             String base64Image = imageData.split(",")[1]; //separates import of data url into just image data
             byte[] decodedBytes = Base64.getDecoder().decode(base64Image); //turns data into byte array

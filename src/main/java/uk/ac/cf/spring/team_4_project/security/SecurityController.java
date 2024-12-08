@@ -22,6 +22,7 @@ public class SecurityController {
     private final StaffServiceImpl staffService;
     private final VisitorService visitorService;
 
+
     public SecurityController(StaffServiceImpl aStaffService,VisitorService visitorService) {
         this.visitorService = visitorService;
         this.staffService = aStaffService;
