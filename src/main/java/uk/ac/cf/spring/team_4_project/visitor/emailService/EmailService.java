@@ -24,7 +24,7 @@ public class EmailService {
         // Set up email details
         helper.setTo(toEmail);
         helper.setSubject("Your Account Has Been reqeusted");
-        helper.setText("Hello " + firstname + ",\n\nYour visitor account has been successfully sent for request and pending approval.\nMany Thanks\n Wales And Western Utilities");
+        helper.setText("Hello " + firstname + ",\n\nYour visitor account has been successfully sent for request and pending approval.\n\nMany Thanks\n\nWales And Western Utilities");
 
         // Send the email
         javaMailSender.send(message);
