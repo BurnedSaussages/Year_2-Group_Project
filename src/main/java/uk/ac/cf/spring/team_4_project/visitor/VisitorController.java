@@ -2,6 +2,7 @@ package uk.ac.cf.spring.team_4_project.visitor;
 import jakarta.mail.MessagingException;
 import com.google.zxing.WriterException;
 import jakarta.servlet.ServletOutputStream;
+import org.springframework.dao.DuplicateKeyException;
 import uk.ac.cf.spring.team_4_project.qr.QrCode;
 import uk.ac.cf.spring.team_4_project.hashing.HashDetails;
 import uk.ac.cf.spring.team_4_project.hashing.HashDetails;
@@ -75,25 +76,30 @@ public class VisitorController {
     public ModelAndView completeVisitorRequest(@Valid @ModelAttribute VisitorDetails visitor, BindingResult bindingResult, Model model) {
         ModelAndView modelAndView;
         System.out.println(visitor);
-        if (bindingResult.hasFieldErrors()) {
-            System.out.println(bindingResult.getAllErrors());
-            modelAndView = new ModelAndView("visitors/request_site_access", model.asMap());
-            List sites = visitorService.getSites();
-            modelAndView.addObject("sites", sites);
-        } else {
-            modelAndView = new ModelAndView("redirect:/visitor/visitor_waiting");
-            HashDetails hashDetails = new HashDetails();
-            visitor.setToken(visitorService.getHashedToken(hashDetails, visitor.getFirstname(), visitor.getSurname(), visitor.getEmail(), visitor.getOrganisation(),
-                    visitor.getStart_time(), visitor.getEnd_time(), visitor.getSite_id(), 1, "ROLE_VISITOR"));
-            visitorService.addVisitor(visitor);
-            //try and catch which sends approval email and if not sent returns a error message
-            try {
-                // Send approval email once email entered and approved
-                emailService.sendApprovalEmail(visitor.getEmail(), visitor.getFirstname());
-            } catch (MessagingException e) {
-                // returns error page if email not sent
-                e.printStackTrace();
+        try {
+            if (bindingResult.hasFieldErrors()) {
+                System.out.println(bindingResult.getAllErrors());
+                modelAndView = new ModelAndView("visitors/request_site_access", model.asMap());
+                List sites = visitorService.getSites();
+                modelAndView.addObject("sites", sites);
+            } else {
+                modelAndView = new ModelAndView("redirect:/visitor/visitor_waiting");
+                HashDetails hashDetails = new HashDetails();
+                visitor.setToken(visitorService.getHashedToken(hashDetails, visitor.getFirstname(), visitor.getSurname(), visitor.getEmail(), visitor.getOrganisation(),
+                        visitor.getStart_time(), visitor.getEnd_time(), visitor.getSite_id(), 1, "ROLE_VISITOR"));
+                visitorService.addVisitor(visitor);
+                //try and catch which sends approval email and if not sent returns a error message
+                try {
+                    // Send approval email once email entered and approved
+                    emailService.sendApprovalEmail(visitor.getEmail(), visitor.getFirstname());
+                } catch (MessagingException e) {
+                    // returns error page if email not sent
+                    e.printStackTrace();
+                }
             }
+        } catch (DuplicateKeyException e) {
+            modelAndView = new ModelAndView("visitors/visitor_waiting");
+            System.out.println("ERROR: User has already requested site access");
         }
         return modelAndView;
     }
