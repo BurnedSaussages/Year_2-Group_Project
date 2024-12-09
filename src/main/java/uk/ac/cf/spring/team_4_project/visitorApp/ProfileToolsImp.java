@@ -19,7 +19,7 @@ public class ProfileToolsImp implements ProfileTools {
     public List<Profile> getProfiles(int staffID) {
         String sql = "SELECT visitor_id, CONCAT(firstname, ' ', surname) AS name, organisation, email " +
                 "FROM visitors " +
-                "WHERE authorisation = 0 AND site_id = (SELECT site_id FROM staff WHERE staff_id = ?)";
+                "WHERE authorisation = 0 AND site_id =  ?";
         RowMapper<Profile> profileMapper = (rs, rowNum) -> new Profile(
                 rs.getInt("visitor_ID"),
                 rs.getString("name"),
@@ -54,7 +54,7 @@ public class ProfileToolsImp implements ProfileTools {
 
     @Override
     public int countUnauthVisitors(int staffID) {
-        String sql = "SELECT COUNT(*) FROM visitors WHERE authorisation = 0 AND site_id = (select site_id FROM staff WHERE staff_id = ?)";
+        String sql = "SELECT COUNT(*) FROM visitors WHERE authorisation = 0 AND site_id = ?";
         return jdbc.queryForObject(sql, Integer.class, staffID);
     }
 
