@@ -4,6 +4,8 @@ USE team_4_project_db;
 GO
 DROP EVENT IF EXISTS auto_clock_out;
 GO
+DROP EVENT IF EXISTS auto_delete_details;
+GO
 SET GLOBAL event_scheduler=ON;
 GO
 DROP TABLE IF EXISTS clock_in_out_staff;
@@ -104,9 +106,21 @@ end ;
 GO
 CREATE EVENT auto_clock_out
     ON SCHEDULE EVERY 1 DAY
-    STARTS TIMESTAMP(concat(CAST(CURRENT_DATE AS VARCHAR(10)), ' ', '00:00:00'))
+    STARTS TIMESTAMP(concat(CAST((CURRENT_DATE + INTERVAL 1 DAY) AS VARCHAR(10)), ' ', '00:00:00'))
     DO BEGIN
         UPDATE clock_in_out_visitor SET clock_out_time = TIMESTAMP(CURRENT_TIME) WHERE clock_out_time IS NULL;
         UPDATE clock_in_out_staff SET clock_out_time = TIMESTAMP(CURRENT_TIME) WHERE clock_out_time IS NULL;
     END ;
 GO
+CREATE EVENT auto_delete_details
+    ON SCHEDULE EVERY 1 DAY
+    STARTS TIMESTAMP(concat(CAST((CURRENT_DATE + INTERVAL 1 DAY) AS VARCHAR(10)), ' ', '00:00:00'))
+    DO BEGIN
+        DECLARE current_dt TIMESTAMP;
+        SET current_dt = CURRENT_TIME;
+
+        DELETE FROM visitors WHERE DATEDIFF(current_dt, end_time) >= 90;
+        DELETE FROM clock_in_out_staff WHERE DATEDIFF(current_dt, clock_out_time) >= 90;
+    END ;
+GO
+
