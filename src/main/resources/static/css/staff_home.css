@@ -8,6 +8,11 @@
     src: url(../fonts/Comfortaa/Comfortaa-VariableFont_wght.ttf) format('truetype');
 }
 
+@font-face {
+    font-family: 'Helvetica';
+    src: url(../fonts/helvetica-neue-5/HelveticaNeueRoman.otf) format('truetype');
+}
+
 main{
     margin: 20px;
     width: 97%;
@@ -15,51 +20,85 @@ main{
     align-items: center;
     justify-content: center;
     flex-direction: column;
-    gap: 20px;
+    gap: 50px;
 }
 
 .nav-container{
-    display: flex;
-    justify-content: space-evenly;
-    gap: 30px;
+    display: grid;
+    grid-template-columns: 300px 300px 300px;
+    grid-template-rows: auto;
+    gap: 50px 20px;
 }
 
 .welcome{
     font-family: 'Comfortaa', sans-serif;
     color: #CD531D;
     letter-spacing: 0.1rem;
-    margin-top: 10px;
+    text-align: center;
+    margin-top: 20px;
 }
 
 .nav-icon{
-    height: 55vh;
-    width: 25vw;
-    background-color: #FFD4C1;
-    color: #000;
+    height: 275px;
+    width: 275px;
+    border: 1.5px solid #000;
+    border-radius: 0 20px 0 20px;
+}
+
+.nav-contents{
+    padding: 10px 20px 10px 20px;
+    height: 90%;
     display: flex;
     flex-direction: column;
-    align-items: center;
-    justify-content: space-around;
-    border-radius: 5px;
-    border: 2px solid #CD531D;
-    transition: 0.2s all ease;
-    margin: 20px 0 0 0;
-    cursor: pointer;
+    justify-content: space-evenly;
 }
 
-.nav-icon img{
-    height: 65%;
+.nav-logo{
+    width: 25%;
 }
 
-.nav-icon a{
+.nav-title{
     font-family: 'Comfortaa', sans-serif;
-    text-decoration: none;
-    color: #000;
-    text-align: center;
-    font-size: 1.5rem;
+    font-weight: 600;
+    letter-spacing: 0.1rem;
+    font-size: 22px;
 }
 
-.nav-icon:hover{
-    transform: scale(110%);
-    box-shadow: 3px 3px 5px rgba(0, 0, 0, 0.16);
+.nav-desc{
+    font-family: 'Helvetica', sans-serif;
+    font-size: 15px;
+    font-weight: 300;
+}
+
+.nav-btn{
+    border-radius: 0 20px 20px 20px;
+    border: 0;
+    background-color: #CB0044;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 85%;
+    height: 35px;
+    font-weight: 200;
+    font-size: 15px;
+    padding: 15px;
+    transition: all 0.2s ease;
+    font-family: 'Comfortaa', sans-serif;
+}
+
+.nav-btn:hover{
+    box-shadow: inset 211px 0 0 0 #7e0029;
+    cursor:pointer;
+}
+
+@media only screen and (max-width: 1000px){
+    .nav-container{
+        grid-template-columns: 350px 350px;
+    }
+}
+@media only screen and (max-width: 500px){
+    .nav-container{
+        grid-template-columns: 300px;
+    }
 }

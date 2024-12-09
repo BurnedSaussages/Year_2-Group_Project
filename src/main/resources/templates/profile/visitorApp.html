@@ -2,36 +2,42 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Visitor Approval</title>
     <link rel="icon" th:href="@{/img/wwu_icon.png}" type="image/x-icon">
+    <link th:replace="~{fragments/navbar :: navbar-styling}">
     <link rel="stylesheet" th:href="@{/css/visitorApp.css}">
 </head>
 <body>
-<div>
-    <h1 class="center">Visitor Profiles</h1>
-    <h1 th:text="${siteName}" class="center"></h1>
-    <div class="center">
-        <div th:if="${profileList.isEmpty()}">
-            <br>
-            <h2>No profiles found.</h2>
-        </div>
-        <div th:each="profile : ${profileList}">
-            <form name="formCount" th:method="post" th:action="@{/visitor-app}" th:object="${profile}">
-                <div>
-                    <h2 th:text="*{name}">Name</h2>
-                </div><br>
-                <div>
-                    <p><strong>Company:</strong> <span th:text="*{company}">Company</span></p>
-                    <p><strong>Email:</strong> <a th:href="'mailto:' + *{email}" th:text="*{email}">Email</a></p>
-                </div>
-                <input name="id" th:value="*{visitorID}" type="hidden"/><br>
-                <div class="centerBtn">
-                    <button class="submit" name="action" type="submit" value="approve">Approve</button>
-                    <button class="submit" name="action" type="submit" value="deny">Deny</button>
-                </div>
-            </form>
+<nav th:replace="~{fragments/navbar :: navbar}"></nav>
+<main>
+    <div class="container">
+        <h1 class="center profile-title">Visitor Profiles</h1>
+        <h1 th:text="${siteName}" class="center"></h1>
+        <div class="profile-container">
+            <div th:if="${profileList.isEmpty()}">
+                <br>
+                <h2>No profiles found.</h2>
+            </div>
+            <div th:each="profile : ${profileList}">
+                <form name="formCount" th:method="post" th:action="@{/visitor-app}" th:object="${profile}">
+                    <div>
+                        <h2 th:text="*{name}">Name</h2>
+                    </div><br>
+                    <div>
+                        <p><strong>Company:</strong> <span th:text="*{company}">Company</span></p>
+                        <p><strong>Email:</strong> <a th:href="'mailto:' + *{email}" th:text="*{email}">Email</a></p>
+                    </div>
+                    <input name="id" th:value="*{visitorID}" type="hidden"/><br>
+                    <div class="centerBtn">
+                        <button class="submit" name="action" type="submit" value="approve">Approve</button>
+                        <button class="submit" name="action" type="submit" value="deny">Deny</button>
+                    </div>
+                </form>
+            </div>
         </div>
     </div>
-</div>
+</main>
+
 </body>
 </html>

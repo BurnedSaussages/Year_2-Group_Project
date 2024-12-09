@@ -1,0 +1,105 @@
+*{
+    margin:0;
+    padding: 0;
+}
+
+@font-face {
+    font-family: 'Comfortaa';
+    src: url(../fonts/Comfortaa/Comfortaa-VariableFont_wght.ttf) format('truetype');
+}
+
+@font-face {
+    font-family: 'Helvetica';
+    src: url(../fonts/helvetica-neue-5/HelveticaNeueRoman.otf) format('truetype');
+}
+
+main{
+    margin-top: 25px;
+    width: 100vw;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 40px;
+}
+
+.main-top{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.welcome{
+    font-family: 'Comfortaa', sans-serif;
+    color: #CD531D;
+    letter-spacing: 0.1rem;
+    padding: 10px;
+}
+
+.user-details{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    font-family: 'Helvetica', sans-serif;
+    gap: 10px;
+    margin-top: -10px;
+}
+
+.scanner{
+    width: 30px;
+    height: 30px;
+    padding: 10px;
+    border: 2px solid #b4b4b4;
+    border-radius: 10px;
+}
+
+.qr{
+    margin-left: -30px;
+}
+
+.qr-card{
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    text-align: left;
+    gap: 10px;
+}
+
+/* Border funky styling */
+
+.qr-card {
+    width: 425px;
+    height: 225px;
+    background:
+            linear-gradient(to right, black 2px, transparent 2px) 0 0,
+            linear-gradient(to right, black 2px, transparent 2px) 0 100%,
+            linear-gradient(to left, black 2px, transparent 2px) 100% 0,
+            linear-gradient(to left, black 2px, transparent 2px) 100% 100%,
+            linear-gradient(to bottom, black 2px, transparent 2px) 0 0,
+            linear-gradient(to bottom, black 2px, transparent 2px) 100% 0,
+            linear-gradient(to top, black 2px, transparent 2px) 0 100%,
+            linear-gradient(to top, black 2px, transparent 2px) 100% 100%;
+
+    background-repeat: no-repeat;
+    background-size: 20px 20px;
+}
+
+@media only screen and (max-width: 600px){
+    .qr-card{
+        flex-direction: column;
+        height: 300px;
+        width:285px;
+    }
+
+    .qr{
+        margin: 0 0 0 5px;
+    }
+
+    .welcome{
+        text-align: center;
+    }
+}
