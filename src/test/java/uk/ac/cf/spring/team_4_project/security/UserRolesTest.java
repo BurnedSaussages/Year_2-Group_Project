@@ -9,7 +9,6 @@ import org.mockito.MockitoAnnotations;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.boot.test.mock.mockito.MockBean;
 import org.springframework.mock.web.MockHttpSession;
 import org.springframework.security.oauth2.client.authentication.OAuth2AuthenticationToken;
 import org.springframework.security.test.context.support.WithMockUser;
@@ -35,20 +34,6 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 public class UserRolesTest {
     @Autowired
     private MockMvc mockMvc;
-    /*
-    @Autowired
-    private StaffServiceImpl staffService;
-
-    @Autowired
-    private VisitorService visitorService;
-
-    @Mock
-    private OAuth2AuthenticationToken mockAuth;
-
-    @BeforeEach
-    void setup() {
-        MockitoAnnotations.openMocks(this);
-    }*/
 
     @Test
     @WithMockUser(roles = "STAFF")
