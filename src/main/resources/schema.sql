@@ -2,6 +2,10 @@ CREATE SCHEMA IF NOT EXISTS team_4_project_db;
 GO
 USE team_4_project_db;
 GO
+DROP EVENT IF EXISTS auto_clock_out;
+GO
+SET GLOBAL event_scheduler=ON;
+GO
 DROP TABLE IF EXISTS clock_in_out_staff;
 GO
 DROP TABLE IF EXISTS clock_in_out_visitor;
@@ -98,9 +102,11 @@ BEGIN
     end if ;
 end ;
 GO
-
-
-UPDATE visitors SET authorisation = 1 WHERE visitor_id = 15;
-GO
-SELECT clock_out_time FROM clock_in_out_visitor WHERE visitor_clock_id = (SELECT MAX(visitor_clock_id) FROM clock_in_out_visitor WHERE visitor_id = 13);
+CREATE EVENT auto_clock_out
+    ON SCHEDULE EVERY 1 DAY
+    STARTS TIMESTAMP(concat(CAST(CURRENT_DATE AS VARCHAR(10)), ' ', '00:00:00'))
+    DO BEGIN
+        UPDATE clock_in_out_visitor SET clock_out_time = TIMESTAMP(CURRENT_TIME) WHERE clock_out_time IS NULL;
+        UPDATE clock_in_out_staff SET clock_out_time = TIMESTAMP(CURRENT_TIME) WHERE clock_out_time IS NULL;
+    END ;
 GO

@@ -69,3 +69,20 @@ VALUES
 GO
 SELECT * FROM staff WHERE staff_id = (SELECT MAX(staff_id) FROM staff);
 GO
+
+# INSERT INTO clock_in_out_visitor (visitor_id, clock_in_time)
+# VALUES
+#     (1, CURRENT_TIME),
+#     (2, CURRENT_TIME),
+#     (4, CURRENT_TIME),
+#     (3, CURRENT_TIME);
+# GO
+INSERT INTO clock_in_out_staff (staff_id, clock_in_time)
+VALUES
+    (1, CURRENT_TIME),
+    (2, CURRENT_TIME),
+    (4, CURRENT_TIME),
+    (3, CURRENT_TIME);
+GO
+
+
