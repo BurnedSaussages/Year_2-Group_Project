@@ -14,12 +14,12 @@ INSERT INTO staff (firstname, surname, site_id, token, email) VALUES ('Chandler'
 INSERT INTO staff (firstname, surname, site_id, token, email) VALUES ('Monica', 'Bing', 2, 'token', 'mbing@gmail.com');
 INSERT INTO staff (firstname, surname, site_id, token, email) VALUES ('Phoebe', 'Buffay',4, 'token', 'buffay@gmail.com');
 INSERT INTO staff (firstname, surname, site_id, token, email) VALUES ('Joey', 'Tribbiani',4, 'token', 'tribbiani@gmail.com');
-INSERT INTO staff (firstname, surname, site_id, email, token, role) VALUES ('Finn', 'Gallagher', 4, 'finng1107@gmail.com','token', 'ROLE_ADMIN');
+INSERT INTO staff (firstname, surname, site_id, email, token, role) VALUES ('Finn', 'Gallagher', 4, 'finng1107@gmail.com','$2a$12$G9ff.mDGlNDnQmc2Eu3QeeyIvSXwe6P8bb3iXAoBCrCgHbZRHmQ7K', 'ROLE_ADMIN');
 
 INSERT INTO staff (firstname, surname, site_id, token, email)
 VALUES
     ('John', 'Doe', 1, 'token', 'john.doe@example.com'),
-    ('Will', 'King', 1, '$2a$12$a/GH0Bho95q2wGQn7z.nsOVe7j4b89YYqNOqZBf8qEXsURZeOwaAS', 'william.king3@btinternet.com'),
+    ('Will', 'King', 1, '$2a$12$PNzFZ1zJkEPOvBpvu6xzVeGpazFvpM0hYtp85D1hHc.CmEL0r.e36', 'william.king3@btinternet.com'),
     ('Jane', 'Smith', 2, 'token', 'jane.smith@example.com'),
     ('Michael', 'Brown', 1, 'token', 'michael.brown@example.com'),
     ('Emily', 'Davis', 3, 'token', 'emily.davis@example.com'),
@@ -29,11 +29,9 @@ VALUES
     ('Emma', 'Thomas', 1, 'token', 'emma.thomas@example.com'),
     ('Matthew', 'White', 4, 'token', 'matthew.white@example.com'),
     ('Sophia', 'Martinez', 3, 'token', 'sophia.martinez@example.com'),
-    ('Sam', 'Carter', 1, '$2a$12$uL6omYy6PZcwdEUl81hKZ.gJml04CNDAfBkF3bQloF7LqezWmi1EW', 'samtc.1107@gmail.com'),
-    ('Daiyan', 'Khan', 1, '$2a$12$NO1B7kHb1qoWJecSGkgYWujH6sVrPiRmDzysyTqZiIdRKLLr7GMdS', 'armour42arg@gmail.com'),
-    ('Finn', 'Gallagher', 1, 'token', 'finng1107@gmail.com');
+    ('Sam', 'Carter', 1, '$2a$12$C.eDDKWrUvtKOaF8eZ5Pse52yqbXGf2kgxH1OuZulsGV62CIN545e', 'samtc.1107@gmail.com'),
+    ('Daiyan', 'Khan', 1, '$2a$12$Q70pMMVvr0LdtsArKAHbQeLk9HTJysAPBstDlDsF5IjnwFr9z5nra', 'armour42arg@gmail.com');
 
-SELECT * FROM visitors;
 INSERT INTO visitors (firstname, surname, organisation, email, token, start_time, end_time, site_id)
 VALUES
     ('John', 'Doe', 'TechCorp', 'john.doe@techcorp.com', null,'2024-11-28 09:00:00', '2024-11-28 11:00:00', 1),
@@ -47,12 +45,15 @@ VALUES
     ('Liam', 'Clark', 'BuildNow', 'liam.clark@buildnow.com', null, '2024-11-28 10:00:00', '2024-11-28 12:00:00', 1),
     ('Emma', 'Lopez', 'CitySolutions', 'emma.lopez@citysolutions.net', null, '2024-11-28 15:00:00', '2024-11-28 16:30:00', 2),
     ('Noah', 'Garcia', 'FutureInnovators', 'noah.garcia@futureinnovators.com', null, '2024-11-28 08:30:00', '2024-11-28 10:30:00', 1),
-    ('Ava', 'Anderson', 'CleanEnergy', 'ava.anderson@cleanenergy.com', null, '2024-11-28 14:15:00', '2024-11-28 15:45:00', 2),
-    ('Daiyan', 'Khan', 'Team 4', 'Armour42@hotmail.com', '$2a$10$kaboWklk6LD7HNfiJYS72uUqz/yNzpz2RqNPM1zXpi0RpJcn0kbgG','2026-02-21 00:00:00', '2026-02-21 23:59:00', 1);
+    ('Ava', 'Anderson', 'CleanEnergy', 'ava.anderson@cleanenergy.com', null, '2024-11-28 14:15:00', '2024-11-28 15:45:00', 2);
 
+INSERT INTO visitors (firstname, surname, organisation, email, token, start_time, end_time, site_id, authorisation)
+VALUES
+('Daiyan', 'Khan', 'Team 4', 'Armour42@hotmail.com', '$2a$10$kaboWklk6LD7HNfiJYS72uUqz/yNzpz2RqNPM1zXpi0RpJcn0kbgG','2026-02-21 00:00:00', '2026-02-21 23:59:00', 1, 1);
 
 INSERT INTO visitors (firstname, surname, organisation, email, token, start_time, end_time, site_id, authorisation)
 VALUES
 ('Database', 'Dummy', 'Frog corp', 'samtc.1107.v2@gmail.com', '$2a$10$qRDWhUztqh5q92wcDC9Tj.luoH0tyqtYw9wloEfVd/TQD75nnpDiW', '2026-01-01 12:00:00', '2026-01-02 12:00:00', 1, 1);
 /*('william', 'King', 'Frog Corp', 'william.king3@btinternet.com', '$2a$10$qRDWhUztqh5q92wcDC9Tj.luoH0tyqtYw9wloEfVd/TQD75nnpDiW', '2026-01-01 12:00:00', '2026-01-02 12:00:00', 1, 0)*/
 
+SELECT * FROM staff WHERE staff_id = (SELECT MAX(staff_id) FROM staff);

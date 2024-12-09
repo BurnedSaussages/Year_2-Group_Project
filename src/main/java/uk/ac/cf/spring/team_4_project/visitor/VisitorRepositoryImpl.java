@@ -59,6 +59,8 @@ public class VisitorRepositoryImpl implements VisitorRepository {
         return jdbc.queryForList(sql);
     }
 
+//    public List<Map<String, Object>> getVisitorDetails()
+
     // USED FOR CHECK-IN-OUT
 
     public List getCountVisitors() {
@@ -66,9 +68,9 @@ public class VisitorRepositoryImpl implements VisitorRepository {
         return jdbc.queryForList(sql, String.class);
     }
 
-    public Map getUserInfo(VisitorDetails visitor){
-        String sql = "SELECT firstname, surname, organisation, start_time, end_time, site_id FROM visitors WHERE email=\"%s\"".formatted(visitor.getEmail());
-        return jdbc.queryForMap(sql);
+    public Map getUserInfo(String email){
+        String sql = "SELECT firstname, surname, organisation, start_time, end_time, site_id FROM visitors WHERE email = ?";
+        return jdbc.queryForMap(sql, email);
     }
     public List<String> getToken(String email) {
         String sql = "SELECT token FROM visitors WHERE email = ?";

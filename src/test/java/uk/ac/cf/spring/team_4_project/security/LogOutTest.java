@@ -29,9 +29,10 @@ public class LogOutTest {
     @WithMockUser(username = "testadmin", roles = {"ADMIN"})
     public void testLogoutClearsAuthentication() throws Exception {
         mockMvc.perform(logout("/logout"))
-                .andExpect(status().is3xxRedirection())
-                .andExpect(redirectedUrl("/"))
-                .andExpect(request().sessionAttributeDoesNotExist("SPRING_SECURITY_CONTEXT")); // Ensure session is cleared
+                .andExpect(status().is3xxRedirection()) // Verify that the response is a redirect
+                .andExpect(redirectedUrl("/"))         // Verify redirection to the logout success URL
+                .andExpect(request().sessionAttributeDoesNotExist("SPRING_SECURITY_CONTEXT")) // Verify session is cleared
+                .andExpect(cookie().value("JSESSIONID", (String) null)); // Verify JSESSIONID cookie is deleted
     }
 
     @Test

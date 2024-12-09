@@ -71,4 +71,6 @@ CREATE TABLE clock_in_out_visitor (
 ) ENGINE = INNODB;
 
 
+UPDATE visitors SET authorisation = 1 WHERE visitor_id = 15;
+
 SELECT clock_out_time FROM clock_in_out_visitor WHERE visitor_clock_id = (SELECT MAX(visitor_clock_id) FROM clock_in_out_visitor WHERE visitor_id = 13);

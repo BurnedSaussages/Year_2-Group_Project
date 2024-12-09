@@ -69,7 +69,7 @@ public class VisitorServiceImpl implements VisitorService{
     }
     public List<Integer> getVisitorAuthorisation(String email){return visitorRepository.getVisitorAuthorisation(email);}
 
-    public Map getUserInfo(VisitorDetails visitor){
-        return visitorRepository.getUserInfo(visitor);
+    public Map getUserInfo(String email){
+        return visitorRepository.getUserInfo(email);
     }
 }
