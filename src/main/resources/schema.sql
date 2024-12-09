@@ -1,17 +1,22 @@
 CREATE SCHEMA IF NOT EXISTS team_4_project_db;
+GO
 USE team_4_project_db;
-
+GO
 DROP TABLE IF EXISTS clock_in_out_staff;
+GO
 DROP TABLE IF EXISTS clock_in_out_visitor;
+GO
 DROP TABLE IF EXISTS visitors;
+GO
 DROP TABLE IF EXISTS staff;
+GO
 DROP TABLE IF EXISTS site;
-
+GO
 CREATE TABLE site (
     site_id    BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY,
     location_name    VARCHAR(45) NOT NULL
 ) ENGINE=INNODB;
-
+GO
 CREATE TABLE staff (
    staff_id    BIGINT AUTO_INCREMENT PRIMARY KEY,
    firstname    VARCHAR(50) NOT NULL,
@@ -26,7 +31,7 @@ CREATE TABLE staff (
        ON UPDATE CASCADE
        ON DELETE SET NULL
 ) ENGINE=INNODB;
-
+GO
 CREATE TABLE visitors (
   visitor_id    BIGINT AUTO_INCREMENT PRIMARY KEY,
   firstname    VARCHAR(45) NOT NULL,
@@ -45,7 +50,7 @@ CREATE TABLE visitors (
       ON UPDATE CASCADE
       ON DELETE SET NULL
 ) ENGINE=INNODB;
-
+GO
 CREATE TABLE clock_in_out_staff (
     staff_clock_id    BIGINT AUTO_INCREMENT PRIMARY KEY,
     staff_id    BIGINT,
@@ -57,7 +62,7 @@ CREATE TABLE clock_in_out_staff (
         ON UPDATE CASCADE
         ON DELETE SET NULL
 ) ENGINE=INNODB;
-
+GO
 CREATE TABLE clock_in_out_visitor (
   visitor_clock_id    BIGINT AUTO_INCREMENT PRIMARY KEY,
   visitor_id    BIGINT,
@@ -69,8 +74,33 @@ CREATE TABLE clock_in_out_visitor (
       ON UPDATE CASCADE
       ON DELETE SET NULL
 ) ENGINE = INNODB;
+GO
+CREATE TRIGGER visitor_check_in
+    BEFORE INSERT ON clock_in_out_visitor
+    FOR EACH ROW
+BEGIN
+    DECLARE earliest_check_in DATETIME;
+    DECLARE latest_check_in DATETIME;
+    DECLARE desired_check_in DATETIME;
+
+    SET earliest_check_in = (SELECT start_time FROM visitors WHERE visitors.visitor_id = new.visitor_id);
+    SET latest_check_in = (SELECT end_time FROM visitors WHERE visitors.visitor_id = new.visitor_id);
+    SET desired_check_in = new.clock_in_time;
+
+    IF earliest_check_in > desired_check_in THEN
+        SIGNAL SQLSTATE '45000'
+            SET MESSAGE_TEXT = 'Site access is yet to commence';
+    end if ;
+
+    IF latest_check_in < desired_check_in THEN
+        SIGNAL SQLSTATE '45000'
+            SET MESSAGE_TEXT = 'Site access has now ended';
+    end if ;
+end ;
+GO
 
 
 UPDATE visitors SET authorisation = 1 WHERE visitor_id = 15;
-
+GO
 SELECT clock_out_time FROM clock_in_out_visitor WHERE visitor_clock_id = (SELECT MAX(visitor_clock_id) FROM clock_in_out_visitor WHERE visitor_id = 13);
+GO
