@@ -6,6 +6,7 @@ import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
 import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.web.servlet.MockMvc;
 
+import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestBuilders.logout;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
@@ -16,13 +17,27 @@ public class LogOutTest {
     private MockMvc mockMvc;
 
     @Test
-    @WithMockUser(username = "testUser", roles = "VISITOR") // Simulate an authenticated user
-    void logoutRedirectsToHomePageAndClearsSession() throws Exception {
-        mockMvc.perform(post("/logout") // Perform a POST request to the logout endpoint
-                        .with(csrf())) // Include CSRF token in the request
-                .andExpect(status().is3xxRedirection()) // Expect a 3xx redirection
-                .andExpect(redirectedUrl("/")) // Expect redirection to the home page
-                .andExpect(cookie().maxAge("JSESSIONID", 0)); // Ensure the session cookie is cleared
+    @WithMockUser(username = "testuser", roles = {"USER"})
+    public void testLogoutRedirectsToHomepage() throws Exception {
+        mockMvc.perform(logout("/logout"))
+                .andExpect(status().is3xxRedirection())
+                .andExpect(redirectedUrl("/")) // Verifies that the user is redirected to "/"
+                .andExpect(cookie().maxAge("JSESSIONID", 0)); // Verifies the JSESSIONID cookie is deleted
     }
 
+    @Test
+    @WithMockUser(username = "testadmin", roles = {"ADMIN"})
+    public void testLogoutClearsAuthentication() throws Exception {
+        mockMvc.perform(logout("/logout"))
+                .andExpect(status().is3xxRedirection())
+                .andExpect(redirectedUrl("/"))
+                .andExpect(request().sessionAttributeDoesNotExist("SPRING_SECURITY_CONTEXT")); // Ensure session is cleared
+    }
+
+    @Test
+    public void testLogoutWithoutAuthenticatedUser() throws Exception {
+        mockMvc.perform(logout("/logout"))
+                .andExpect(status().is3xxRedirection())
+                .andExpect(redirectedUrl("/")); // Verifies logout still works for non-authenticated users
+    }
 }

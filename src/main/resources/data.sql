@@ -19,7 +19,7 @@ INSERT INTO staff (firstname, surname, site_id, email, token, role) VALUES ('Fin
 INSERT INTO staff (firstname, surname, site_id, token, email)
 VALUES
     ('John', 'Doe', 1, 'token', 'john.doe@example.com'),
-    /*('Will', 'King', 1, '$2a$12$a/GH0Bho95q2wGQn7z.nsOVe7j4b89YYqNOqZBf8qEXsURZeOwaAS', 'william.king3@btinternet.com'),*/
+    ('Will', 'King', 1, '$2a$12$a/GH0Bho95q2wGQn7z.nsOVe7j4b89YYqNOqZBf8qEXsURZeOwaAS', 'william.king3@btinternet.com'),
     ('Jane', 'Smith', 2, 'token', 'jane.smith@example.com'),
     ('Michael', 'Brown', 1, 'token', 'michael.brown@example.com'),
     ('Emily', 'Davis', 3, 'token', 'emily.davis@example.com'),
