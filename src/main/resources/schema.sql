@@ -125,3 +125,6 @@ CREATE EVENT auto_delete_details
         DELETE FROM visitors WHERE DATEDIFF(current_dt, end_time) >= 90;
     END ;
 GO
+
+
+SELECT CURRENT_TIMESTAMP;

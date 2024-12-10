@@ -46,17 +46,17 @@ VALUES
 GO
 INSERT INTO visitors (firstname, surname, organisation, email, token, start_time, end_time, site_id)
 VALUES
-    ('John', 'Doe', 'TechCorp', 'john.doe@techcorp.com', null,'2024-11-28 09:00:00', '2024-11-28 11:00:00', 1),
-    ('Jane', 'Smith', 'HealthWorks', 'jane.smith@healthworks.org', null, '2024-11-28 10:30:00', '2024-11-28 12:30:00', 3),
-    ('Michael', 'Brown', 'EcoSolutions', 'michael.brown@ecosolutions.com', null, '2024-11-28 14:00:00', '2024-11-28 15:30:00', 2),
-    ('Emily', 'Johnson', 'CityGov', 'emily.johnson@citygov.gov', null, '2024-11-28 08:00:00', '2024-11-28 10:00:00', 3),
-    ('Chris', 'Davis', 'EduFuture', 'chris.davis@edufuture.edu', null, '2024-11-28 13:00:00', '2024-11-28 16:00:00', 1),
-    ('Sophia', 'Wilson', 'GreenWorld', 'sophia.wilson@greenworld.net', null, '2024-11-28 09:15:00', '2024-11-28 11:15:00', 1),
-    ('James', 'Taylor', 'NextGen', 'james.taylor@nextgen.com', null, '2024-11-28 11:00:00', '2024-11-28 13:00:00', 4),
-    ('Olivia', 'Martinez', 'HealthTech', 'olivia.martinez@healthtech.org', null, '2024-11-28 13:30:00', '2024-11-28 15:30:00', 2),
-    ('Liam', 'Clark', 'BuildNow', 'liam.clark@buildnow.com', null, '2024-11-28 10:00:00', '2024-11-28 12:00:00', 1),
-    ('Emma', 'Lopez', 'CitySolutions', 'emma.lopez@citysolutions.net', null, '2024-11-28 15:00:00', '2024-11-28 16:30:00', 2),
-    ('Noah', 'Garcia', 'FutureInnovators', 'noah.garcia@futureinnovators.com', null, '2024-11-28 08:30:00', '2024-11-28 10:30:00', 1),
+    ('John', 'Doe', 'TechCorp', 'john.doe@techcorp.com', null,'2024-11-28 09:00:00', '2025-11-28 11:00:00', 1),
+    ('Jane', 'Smith', 'HealthWorks', 'jane.smith@healthworks.org', null, '2024-11-28 10:30:00', '2025-11-28 12:30:00', 3),
+    ('Michael', 'Brown', 'EcoSolutions', 'michael.brown@ecosolutions.com', null, '2024-11-28 14:00:00', '2025-11-28 15:30:00', 2),
+    ('Emily', 'Johnson', 'CityGov', 'emily.johnson@citygov.gov', null, '2024-11-28 08:00:00', '2025-11-28 10:00:00', 3),
+    ('Chris', 'Davis', 'EduFuture', 'chris.davis@edufuture.edu', null, '2024-11-28 13:00:00', '2025-11-28 16:00:00', 1),
+    ('Sophia', 'Wilson', 'GreenWorld', 'sophia.wilson@greenworld.net', null, '2024-11-28 09:15:00', '2025-11-28 11:15:00', 1),
+    ('James', 'Taylor', 'NextGen', 'james.taylor@nextgen.com', null, '2024-11-28 11:00:00', '2025-11-28 13:00:00', 4),
+    ('Olivia', 'Martinez', 'HealthTech', 'olivia.martinez@healthtech.org', null, '2024-11-28 13:30:00', '2025-11-28 15:30:00', 2),
+    ('Liam', 'Clark', 'BuildNow', 'liam.clark@buildnow.com', null, '2024-11-28 10:00:00', '2025-11-28 12:00:00', 1),
+    ('Emma', 'Lopez', 'CitySolutions', 'emma.lopez@citysolutions.net', null, '2024-11-28 15:00:00', '2025-11-28 16:30:00', 2),
+    ('Noah', 'Garcia', 'FutureInnovators', 'noah.garcia@futureinnovators.com', null, '2024-11-28 08:30:00', '2025-11-28 10:30:00', 1),
     ('Ava', 'Anderson', 'CleanEnergy', 'ava.anderson@cleanenergy.com', null, '2024-11-28 14:15:00', '2025-05-28 15:45:00', 2);
 GO
 INSERT INTO visitors (firstname, surname, organisation, email, token, start_time, end_time, site_id, authorisation)
