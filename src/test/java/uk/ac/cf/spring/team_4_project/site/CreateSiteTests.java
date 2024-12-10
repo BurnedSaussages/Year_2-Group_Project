@@ -61,7 +61,7 @@ public class CreateSiteTests {
         String redirected_url = result.getResponse().getRedirectedUrl();
 
         // Then
-        assertEquals(redirected_url, "/temp/success");
+        assertEquals(redirected_url, "/staff/homepage");
     }
 
     @Test
