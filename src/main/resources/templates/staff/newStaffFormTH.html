@@ -3,32 +3,37 @@
 <head>
     <meta charset="UTF-8">
     <title>New Employee</title>
+    <link rel="icon" th:href="@{/css/wwu_icon.png}" type="image/x-icon">
+    <link rel="stylesheet" th:href="@{/css/form_template.css}">
+    <link rel="stylesheet" th:href="@{/css/staff_form.css}">
+    <link th:replace="~{fragments/navbar :: navbar-styling}">
 </head>
 <body>
-<form th:action="@{/newStaff}" th:method="post" th:object="${staff}">
-    <div class="mb-3">
-        <label class="form-label" for="FirstName">First Name:</label>
-        <input class="form-control" id="FirstName" th:field="*{firstname}" placeholder="Staff First Name" type="text"/>
-    </div>
+<nav th:replace="~{fragments/navbar :: navbar}"></nav>
+<div class="header">
+    <p>CREATE NEW STAFF MEMBER</p>
+</div>
+<div class="form-container">
+    <form th:action="@{/newStaff}" th:method="post" th:object="${staff}">
+        <div class="form-contents">
+            <label class="form-label" for="FirstName">First Name:</label>
+            <input class="form-input" id="FirstName" th:field="*{firstname}" placeholder="Staff First Name" type="text"/>
 
-    <div class="mb-3">
-        <label class="form-label" for="LastName">Last Name:</label>
-        <input class="form-control" id="LastName" th:field="*{surname}" placeholder="Stafff Last Name" type="text"/>
-    </div>
+            <label class="form-label" for="LastName">Last Name:</label>
+            <input class="form-input" id="LastName" th:field="*{surname}" placeholder="Staff Last Name" type="text"/>
 
-    <div class="mb-3">
-        <label class="form-label" for="Email">Email:</label>
-        <input class="form-control" id="Email" th:field="*{email}" placeholder="Staff Email" type="email"/>
-    </div>
+            <label class="form-label" for="Email">Email:</label>
+            <input class="form-input" id="Email" th:field="*{email}" placeholder="Staff Email" type="email"/>
 
-    <div class="mb-3">
-        <label class="form-label" for="site">Site:</label>
-        <input class="form-control" id="site" th:field="*{site_id}" placeholder="Site" type="text"/>
-    </div>
+            <label class="form-label" for="site">Site:</label>
+            <input class="form-input" id="site" th:field="*{site_id}" placeholder="Site" type="text"/>
+        </div>
 
-    <div class="mb-3">
-        <button class="btn btn-primary" type="submit">Submit</button>
-    </div>
-</form>
+        <div class="submit-container">
+            <button class="submit" type="submit">Submit</button>
+        </div>
+    </form>
+</div>
+
 </body>
 </html>
