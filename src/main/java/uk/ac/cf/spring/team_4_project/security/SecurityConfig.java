@@ -58,7 +58,7 @@ public class SecurityConfig {
                 // this sets the login for oauth2 to the 'authenticate' url and ensures that once they have successfully authenticated, are redirected to the 'request-access' url
                 .oauth2Login(oauth2Login -> oauth2Login
                         .loginPage("/authenticate")
-                        .defaultSuccessUrl("/visitor_staff_redirect")
+                        .defaultSuccessUrl("/visitor_staff_redirect",true)
                         .authorizationEndpoint(authorizationEndpoint ->
                                 authorizationEndpoint.authorizationRequestResolver(
                                         new CustomLoginResolver(clientRegistrationRepository)
