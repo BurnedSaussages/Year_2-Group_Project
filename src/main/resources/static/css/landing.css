@@ -72,7 +72,7 @@ main{
     background-color: #CD531D;
     border: none;
     border-radius: 15px;
-    color: #fff;
+    color: #000000;
     transition: all 0.2s ease;
 }
 
@@ -85,7 +85,7 @@ main{
 }
 
 .button-anim:hover{
-    box-shadow: inset 200px 0 0 0 #93340a;
+    box-shadow: inset 200px 0 0 0 #943a11;
     cursor: pointer;
 }
 
@@ -98,7 +98,8 @@ main{
 }
 
 .button-text{
-    color: #fff;
+    color: #ffffff;
+    font-weight: 600;
     text-decoration: none;
 }
 
@@ -142,6 +143,7 @@ main{
     .left, .welcome-content{
         flex-direction: column;
         align-items: center;
+        padding: 10px;
     }
 
     .welcome-title{
@@ -174,6 +176,5 @@ main{
         letter-spacing: 0.1rem;
         font-size: 18px;
         height: 60px;
-        color: #000000;
     }
 }
