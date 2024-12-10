@@ -1,5 +1,6 @@
 package uk.ac.cf.spring.team_4_project.site;
 
+import com.google.zxing.qrcode.decoder.Mode;
 import jakarta.validation.Valid;
 import org.springframework.ui.Model;
 import org.springframework.stereotype.Controller;
@@ -43,6 +44,16 @@ public class SiteController {
                 modelAndView.addObject("error", "This site already exists.");
             }
         }
+        return modelAndView;
+    }
+    //create button to edit and delete
+    //edit button takes u to sight with the details, then lets u update and submit them
+    //delete site remove it from database
+
+    @GetMapping("/staff/edit-site")
+    public ModelAndView editSite(){
+        ModelAndView modelAndView = new ModelAndView("site/edit_site");
+        modelAndView.addObject("sites", siteService.get_sites());
         return modelAndView;
     }
 }

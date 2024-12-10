@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Site</title>
+</head>
+<body>
+<table>
+    <tr>
+        <th>Location Name</th>
+        <th>Actions</th>
+    </tr>
+    <tr th:each="site : ${sites}">
+        <td th:text="${site.location_name}"></td>
+        <td>
+            <a th:href="@{/staff/edit-site/{locationName}(locationName=${site.location_name})}">Edit</a>
+            <form th:action="@{/staff/delete-site/{locationName}(locationName=${site.location_name})}" method="post">
+                <button type="submit">Delete</button>
+            </form>
+        </td>
+    </tr>
+</table>
+</body>
+</html>

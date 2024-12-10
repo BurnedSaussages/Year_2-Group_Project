@@ -7,4 +7,7 @@ public interface SiteRepository {
     void create_site(Site new_site);
 
     List check_site_count();
+    void deleteSite(String locationName);
+    List<Site> listAllSites();
+    void updateSite(String oldLocationName, String newLocationName);
 }
