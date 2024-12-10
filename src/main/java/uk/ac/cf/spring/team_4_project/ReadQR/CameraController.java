@@ -59,7 +59,7 @@ public class CameraController {
             return new ModelAndView("ReadQR/confirmQR").addObject("success","Error processing image");
         } catch (TransientDataAccessException e) {
             System.out.println("ERROR: Current time out of start and end bounds set for visitor");
-            return new ModelAndView("ReadQR/confirmQR").addObject("success","Unfortunately, your QR code has expired");
+            return new ModelAndView("ReadQR/confirmQR").addObject("success","Unfortunately, your QR code is invalid");
         }
     }
     @GetMapping("/staff/scanQR")
