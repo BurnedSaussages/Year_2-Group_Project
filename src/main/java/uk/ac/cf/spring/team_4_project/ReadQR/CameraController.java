@@ -8,7 +8,6 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.ModelAndView;
 import uk.ac.cf.spring.team_4_project.clockInOut.ClockInOutService;
@@ -33,7 +32,7 @@ public class CameraController {
             System.out.println(text);
             String throwError = clockInOutService.clockControl(text);
             if (throwError.equals("bad credentials")) {
-                throw new IOException();
+                throw new IOException(throwError);
             }
             return new ModelAndView("ReadQR/confirmQR").addObject("success","Successful Scan");
         } catch (NotFoundException e) { // if qr code is not found

@@ -8,7 +8,6 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.ModelAndView;
-import uk.ac.cf.spring.team_4_project.User;
 import uk.ac.cf.spring.team_4_project.staff.StaffService;
 
 import java.util.List;
