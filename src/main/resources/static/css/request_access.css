@@ -78,11 +78,15 @@ button {
 
 button:hover {
     cursor: pointer;
-    box-shadow: inset 130px 0 0 0 #94350c;
+    box-shadow: inset 130px 0 0 0 #96380e
 }
 
 .detail_label, .no_edit_input {
     font-family: 'Comfortaa', sans-serif;
+}
+
+#email.no_edit_input{
+    width: 285px;
 }
 
 /*Dropdown styling*/
@@ -166,6 +170,32 @@ button:hover {
 
 @media only screen and (max-width: 960px) {
     .content_wrapper {
-        background-color: green;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .detail_container, .edit_input{
+        width: 60vw;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    #unset_details{
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .detail_label{
+        width: 100%;
+        text-align: center;
+    }
+
+    #example_drop.edit_input{
+        margin-left: 10px;
     }
 }

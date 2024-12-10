@@ -5,14 +5,32 @@
     margin: 0;
 }
 
+.container{
+    margin-top: 50px;
+}
+
+h1, h2{
+    font-family: 'Comfortaa', sans-serif;
+}
+
+strong, span,p a{
+    font-family: 'Helvetica', sans-serif;
+}
+
 /* Header Styling */
 
-.center {
+.center, .profile-container {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
     gap: 20px;
     text-align: center;
+}
+
+.profile-title{
+    color: #CD531D;
+    font-size: 40px;
+    margin-bottom: 5px;
 }
 
 .centerBtn {
@@ -83,6 +101,10 @@ form {
     margin: 10px;
     width: 300px;
     box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
 }
 
 /* Text Input Box Styling */
@@ -108,6 +130,9 @@ form {
     font-family: 'Helvetica Neue', sans-serif;
 }
 
+.email-container{
+    text-wrap: normal;
+}
 /* Dropdown Styling - Sourced from https://www.w3schools.com/howto/tryit.asp?filename=tryhow_custom_select*/
 
 /*the container must be positioned relative:*/
@@ -221,12 +246,6 @@ form {
     .submit-container{
         justify-content: flex-start;
         margin-top: 20px;
-    }
-    form {
-        width: 90%;
-    }
-    .center {
-        flex-direction: column;
     }
 }
 

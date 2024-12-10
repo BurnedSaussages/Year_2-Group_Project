@@ -63,10 +63,6 @@ nav a, nav img{
 }
 
 @media only screen and (max-width: 510px){
-    .nav-button{
-        height: 60px;
-        width: 60px;
-    }
     .text-link{
         display: none;
     }
@@ -78,22 +74,15 @@ nav a, nav img{
     .profile-link img{
         height: 80%;
     }
-    .home-link{
-        display: none;
-    }
-    .nav{
-        justify-content: space-evenly;
-    }
-}
-
-@media only screen and (max-width: 300px){
     nav{
         height: 40px;
-        justify-content: space-evenly;
+        justify-content: space-between;
     }
 
     .nav-button{
         height: 35px;
         width: 35px;
+        border: 2px solid #CD531D;
     }
 }
+
