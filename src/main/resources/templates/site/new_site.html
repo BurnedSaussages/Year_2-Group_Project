@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Create New Site</title>
+    <link rel="icon" th:href="@{/img/wwu_icon.png}" type="image/x-icon">
+    <link rel="stylesheet" th:href="@{/css/form_template.css}">
+    <link rel="stylesheet" th:href="@{/css/new_site.css}">
+    <link th:replace="~{fragments/navbar :: navbar-styling}">
+    <script th:src="@{/js/new_site.js}" defer></script>
+</head>
+<body>
+    <nav th:replace="~{fragments/navbar :: navbar}"></nav>
+    <main>
+        <div class="header">
+            <p>Create New Site</p>
+        </div>
+        <div class="form-container">
+            <form th:action="@{/staff/create-site}" th:method="post" th:object="${site}">
+                <div class="form-contents">
+                    <div class="input-container">
+                        <label for="location_name" th:for="*{location_name}" class="form-label">Location Name</label>
+                        <input placeholder="Location name..." type="text" class="form-input" id="location_name" th:field="*{location_name}">
+                        <div class="alert alert-warning" th:error="*{location_name}" th:if="${#fields.hasErrors('location_name')}">Name cannot be empty or contain any special characters</div>
+                        <div class="additional-alert" id="error-container" th:text="${error}"></div>
+                    </div>
+                    <div class="submit-container">
+                        <button class="submit" type="submit">SUBMIT</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </main>
+</body>
+</html>

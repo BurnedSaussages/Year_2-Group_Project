@@ -2,8 +2,13 @@ package uk.ac.cf.spring.team_4_project.visitor;
 import jakarta.mail.MessagingException;
 import com.google.zxing.WriterException;
 import jakarta.servlet.ServletOutputStream;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.security.web.authentication.logout.SecurityContextLogoutHandler;
 import uk.ac.cf.spring.team_4_project.qr.QrCode;
 import uk.ac.cf.spring.team_4_project.hashing.HashDetails;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import uk.ac.cf.spring.team_4_project.hashing.HashDetails;
 import uk.ac.cf.spring.team_4_project.staff.*;
 import jakarta.servlet.http.HttpSession;
@@ -161,7 +166,13 @@ public class VisitorController {
         return modelAndView;
     }
     @GetMapping("/visitor_waiting")
-    public String visitorWaitingPage(){
-        return "visitors/visitor_waiting";
+    public String visitorWaitingPage(HttpServletRequest request, HttpServletResponse response,RedirectAttributes redirectAttributes)
+    {
+        //add alert here
+        redirectAttributes.addFlashAttribute("alertMessage", "we are waiting to for the staff approval, can not access site until approval");
+        //force logout user here
+        SecurityContextLogoutHandler logoutHandler = new SecurityContextLogoutHandler();
+        logoutHandler.logout(request, response, SecurityContextHolder.getContext().getAuthentication());
+        return "redirect:/";
     }
 }
