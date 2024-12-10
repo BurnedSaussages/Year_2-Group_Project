@@ -1,11 +1,13 @@
 package uk.ac.cf.spring.team_4_project.visitor;
 import jakarta.mail.MessagingException;
 import com.google.zxing.WriterException;
-import jakarta.servlet.ServletOutputStream;
 import org.springframework.dao.DuplicateKeyException;
-import uk.ac.cf.spring.team_4_project.qr.QrCode;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.security.web.authentication.logout.SecurityContextLogoutHandler;
 import uk.ac.cf.spring.team_4_project.hashing.HashDetails;
-import uk.ac.cf.spring.team_4_project.hashing.HashDetails;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import uk.ac.cf.spring.team_4_project.staff.*;
 import jakarta.servlet.http.HttpSession;
 import jakarta.validation.Valid;
@@ -22,10 +24,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.servlet.ModelAndView;
 import uk.ac.cf.spring.team_4_project.visitor.emailService.EmailService;
 
-import java.time.LocalDate;
-import java.util.Map.Entry;
 import java.io.IOException;
-import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.Base64;
 import java.util.List;
@@ -96,9 +95,10 @@ public class VisitorController {
                     // returns error page if email not sent
                     e.printStackTrace();
                 }
+                return modelAndView;
             }
         } catch (DuplicateKeyException e) {
-            modelAndView = new ModelAndView("visitors/visitor_waiting");
+            modelAndView = new ModelAndView("error/generic-error");
             System.out.println("ERROR: User has already requested site access");
         }
         return modelAndView;
@@ -167,7 +167,13 @@ public class VisitorController {
         return modelAndView;
     }
     @GetMapping("/visitor_waiting")
-    public String visitorWaitingPage(){
-        return "visitors/visitor_waiting";
+    public String visitorWaitingPage(HttpServletRequest request, HttpServletResponse response,RedirectAttributes redirectAttributes)
+    {
+        //add alert here
+        redirectAttributes.addFlashAttribute("alertMessage", "we are waiting to for the staff approval, can not access site until approval");
+        //force logout user here
+        SecurityContextLogoutHandler logoutHandler = new SecurityContextLogoutHandler();
+        logoutHandler.logout(request, response, SecurityContextHolder.getContext().getAuthentication());
+        return "redirect:/";
     }
 }
