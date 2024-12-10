@@ -117,10 +117,9 @@ CREATE EVENT auto_delete_details
     STARTS TIMESTAMP(concat(CAST((CURRENT_DATE + INTERVAL 1 DAY) AS VARCHAR(10)), ' ', '00:00:00'))
     DO BEGIN
         DECLARE current_dt TIMESTAMP;
-        SET current_dt = CURRENT_TIME;
+        SET current_dt = CURRENT_DATE;
 
         DELETE FROM visitors WHERE DATEDIFF(current_dt, end_time) >= 90;
         DELETE FROM clock_in_out_staff WHERE DATEDIFF(current_dt, clock_out_time) >= 90;
     END ;
 GO
-
