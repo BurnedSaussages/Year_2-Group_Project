@@ -26,7 +26,7 @@
                     </div><br>
                     <div>
                         <p><strong>Company:</strong> <span th:text="*{company}">Company</span></p>
-                        <p><strong>Email:</strong> <a th:href="'mailto:' + *{email}" th:text="*{email}">Email</a></p>
+                        <p class="email-container"><strong>Email:</strong> <a th:href="'mailto:' + *{email}" th:text="*{email}">Email</a></p>
                     </div>
                     <input name="id" th:value="*{visitorID}" type="hidden"/><br>
                     <div class="centerBtn">

@@ -85,6 +85,10 @@ button:hover {
     font-family: 'Comfortaa', sans-serif;
 }
 
+#email.no_edit_input{
+    width: 285px;
+}
+
 /*Dropdown styling*/
 
 
