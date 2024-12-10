@@ -70,10 +70,6 @@ public class TriggerAndEventSchedulerTests {
 
         // Checking to make sure that only 3 visitors were deleted, as only 3 of all visitors (already in visitors table and 4 added) have a difference of greater than or equal to 90 days
         assertEquals(15, jdbc.queryForList(getNumberVisitorsFromVisitorsTable, Integer.class).get(0));
-
-        /// ADD MORE ASSERTS
-
-
     }
     @Test
     public void checkVisitorsThatForgetToLogOutAreAutomaticallyLoggedOut() throws Exception {
@@ -184,6 +180,29 @@ public class TriggerAndEventSchedulerTests {
         } catch (TransientDataAccessException e) {
             assertTrue(e.getMessage().contains("Site access has now ended"));
         }
+    }
+    @Test
+    public void checkThatDeletingFromVisitorsTableCascadesIntoVisitorClockTable() throws Exception {
+        // Adding new visitor
+        String create_visitor = "INSERT INTO visitors (firstname, surname, organisation, email, token, start_time, end_time, site_id, authorisation)" +
+                "VALUES ('Jim', 'Kirk', 'Star Fleet', 'JamesT@gmail.com', 'token', TIMESTAMP(CURRENT_TIMESTAMP - INTERVAL 100 DAY), TIMESTAMP(CURRENT_TIMESTAMP + INTERVAL 100 DAY), 1, 1)";
+        jdbc.execute(create_visitor);
+
+        // Adding new visitor to clock in table
+        String clock_in_visitor = "INSERT INTO clock_in_out_visitor (visitor_id, clock_in_time, clock_out_time) VALUES (15, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP)";
+        jdbc.execute(clock_in_visitor);
+
+        // make sure that the visitor is in the clock in out table
+        String check_visitor_in_clock_table = "SELECT COUNT(*) FROM clock_in_out_visitor WHERE visitor_id = 15";
+        assertEquals(1, jdbc.queryForList(check_visitor_in_clock_table, Integer.class).get(0));
+
+        // Deleting visitor from visitors table
+        String delete_visitor = "DELETE FROM visitors WHERE email = 'JamesT@gmail.com'";
+        jdbc.execute(delete_visitor);
+
+        // Check that the visitor has been removed from the clock in out table
+        String check_visitor_not_in_clock_table = "SELECT COUNT(*) FROM clock_in_out_visitor WHERE visitor_id = 15";
+        assertEquals(0, jdbc.queryForList(check_visitor_not_in_clock_table, Integer.class).get(0));
     }
 }
 
