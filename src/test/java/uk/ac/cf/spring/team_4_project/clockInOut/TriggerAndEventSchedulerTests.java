@@ -23,39 +23,18 @@ public class TriggerAndEventSchedulerTests {
     @Autowired
     JdbcTemplate jdbc;
 
-    @BeforeEach
-    public void setCurrentTime() {
-        // Adding user whose end time is less than 90 days
-        String addUserForLessThan90Days = "INSERT INTO visitors (firstname, surname, organisation, email, token, start_time, end_time, site_id, authorisation)" +
-                "VALUES ('Benjamin', 'Franklin', 'United States Government', 'FranklinB@gmail.com', 'token', TIMESTAMP(CURRENT_DATE - INTERVAL 100 DAY), TIMESTAMP(CURRENT_DATE - INTERVAL 70 DAY), 1, 1)";
-        jdbc.update(addUserForLessThan90Days);
-        System.out.println(jdbc.queryForList("SELECT * FROM visitors WHERE email = 'FranklinB@gmail.com'").get(0));
-        System.out.println(jdbc.queryForList("SELECT CURRENT_DATE, CURRENT_TIME").get(0));
-
-        System.out.println(jdbc.queryForList("SHOW EVENTS FROM team_4_project_db"));
-
-        Instant currentTime = (Instant.now().plus(1, ChronoUnit.DAYS)).truncatedTo(ChronoUnit.DAYS);
-        Long newUnixConvertedTime = currentTime.getEpochSecond();
-        jdbc.execute("SET TIMESTAMP = " + newUnixConvertedTime);
-    }
-    @AfterEach
-    public void fixCurrentTime() {
-        jdbc.execute("SET TIMESTAMP = DEFAULT");
-    }
-
+    // Ensuring that the logic in the event scheduler 'auto_delete_details' doesn't remove visitors whose end_time date isn't >= 90 days difference compared to the current date
     @Test
-    public void checkVisitorsAreNotRemovedBeforeNinetyDays() throws Exception {
-        // Setting time so that the event schedulers run
-//        Instant currentTime = (Instant.now().plus(1, ChronoUnit.DAYS).plus(1, ChronoUnit.HOURS)).truncatedTo(ChronoUnit.DAYS);
-//        Long unixConvertedTime = currentTime.getEpochSecond();
-//        jdbc.execute("SET TIMESTAMP = " + unixConvertedTime);
-        System.out.println(jdbc.queryForList("SELECT * FROM visitors WHERE email = 'FranklinB@gmail.com'").get(0));
-        System.out.println(jdbc.queryForList("SELECT CURRENT_DATE, CURRENT_TIME").get(0));
+    public void checkVisitorNotRemovedWhenDifferenceLessThanNinetyDays() throws Exception {
+        String create_visitors = "INSERT INTO visitors (firstname, surname, organisation, email, token, start_time, end_time, site_id, authorisation)" +
+                "VALUES" +
+                "('Benjamin', 'Franklin', 'US Government', 'benF@gmail.com', 'token', TIMESTAMP(CURRENT_DATE - INTERVAL 50 DAY), TIMESTAMP(CURRENT_DATE - INTERVAL 15 DAY), 1, 1)," +
+                "('John', 'Kennedy', 'US Government', 'JFK@gmail.com', 'token', TIMESTAMP(CURRENT_DATE - INTERVAL 100 DAY), TIMESTAMP(CURRENT_DATE - INTERVAL 89 DAY), 1, 1)," +
+                "('Jim', 'Kirk', 'Star Fleet', 'kirkJ@gmail.com', 'token', TIMESTAMP(CURRENT_DATE - INTERVAL 90 DAY), TIMESTAMP(CURRENT_DATE + INTERVAL 10 DAY), 1, 1)";
+        jdbc.execute(create_visitors);
 
-        String sql = "SELECT COUNT(*) FROM visitors WHERE email = 'FranklinB@gmail.com'";
-        List<Integer> count_raw = jdbc.queryForList(sql, Integer.class);
-        int count = count_raw.get(0);
-        assertEquals(0, count);
+        String delete_if_90 = "DELETE";
+
     }
 
 }

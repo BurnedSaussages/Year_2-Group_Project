@@ -106,20 +106,22 @@ end ;
 GO
 CREATE EVENT auto_clock_out
     ON SCHEDULE EVERY 1 DAY
-    STARTS TIMESTAMP(concat(CAST((CURRENT_DATE + INTERVAL 1 DAY) AS VARCHAR(10)), ' ', '00:00:00'))
+    STARTS TIMESTAMP(CURRENT_DATE + INTERVAL 1 DAY)
     DO BEGIN
-        UPDATE clock_in_out_visitor SET clock_out_time = TIMESTAMP(CURRENT_TIME) WHERE clock_out_time IS NULL;
-        UPDATE clock_in_out_staff SET clock_out_time = TIMESTAMP(CURRENT_TIME) WHERE clock_out_time IS NULL;
+        DECLARE date_to_insert TIMESTAMP;
+        SET date_to_insert = TIMESTAMP(CONCAT(CAST((CURRENT_DATE - INTERVAL 1 DAY) AS VARCHAR(10)), ' ', '23:59:59'));
+
+        UPDATE clock_in_out_visitor SET clock_out_time = date_to_insert WHERE clock_out_time IS NULL;
+        UPDATE clock_in_out_staff SET clock_out_time = date_to_insert WHERE clock_out_time IS NULL;
     END ;
 GO
 CREATE EVENT auto_delete_details
     ON SCHEDULE EVERY 1 DAY
-    STARTS TIMESTAMP(concat(CAST((CURRENT_DATE + INTERVAL 1 DAY) AS VARCHAR(10)), ' ', '00:00:00'))
+    STARTS TIMESTAMP(CURRENT_DATE + INTERVAL 1 DAY)
     DO BEGIN
         DECLARE current_dt TIMESTAMP;
         SET current_dt = CURRENT_DATE;
 
         DELETE FROM visitors WHERE DATEDIFF(current_dt, end_time) >= 90;
-        DELETE FROM clock_in_out_staff WHERE DATEDIFF(current_dt, clock_out_time) >= 90;
     END ;
 GO
