@@ -68,7 +68,7 @@ button {
     font-family: 'Comfortaa', sans-serif;
     color: #FFF;
     font-size: 16px;
-    background-color: #CB0044;
+    background-color: #CD531D;
     border: 0;
     border-radius: 7px;
     width: 130px;
@@ -78,7 +78,7 @@ button {
 
 button:hover {
     cursor: pointer;
-    box-shadow: inset 130px 0 0 0 #8d0432
+    box-shadow: inset 130px 0 0 0 #96380e
 }
 
 .detail_label, .no_edit_input {

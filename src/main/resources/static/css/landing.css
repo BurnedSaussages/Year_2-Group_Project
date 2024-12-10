@@ -69,10 +69,10 @@ main{
     padding: 10px;
     width: 200px;
     height: 50px;
-    background-color: #CB0044;
+    background-color: #CD531D;
     border: none;
     border-radius: 15px;
-    color: #fff;
+    color: #000000;
     transition: all 0.2s ease;
 }
 
@@ -85,7 +85,7 @@ main{
 }
 
 .button-anim:hover{
-    box-shadow: inset 200px 0 0 0 #8d0432;
+    box-shadow: inset 200px 0 0 0 #943a11;
     cursor: pointer;
 }
 
@@ -98,7 +98,7 @@ main{
 }
 
 .button-text{
-    color: #fff;
+    color: #ffffff;
     font-weight: 600;
     text-decoration: none;
 }
