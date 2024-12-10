@@ -66,7 +66,7 @@ CREATE TABLE clock_in_out_staff (
         FOREIGN KEY (staff_id)
         REFERENCES staff(staff_id)
         ON UPDATE CASCADE
-        ON DELETE SET NULL
+        ON DELETE CASCADE
 ) ENGINE=INNODB;
 GO
 CREATE TABLE clock_in_out_visitor (
@@ -78,7 +78,7 @@ CREATE TABLE clock_in_out_visitor (
       FOREIGN KEY (visitor_id)
       REFERENCES visitors(visitor_id)
       ON UPDATE CASCADE
-      ON DELETE SET NULL
+      ON DELETE CASCADE
 ) ENGINE = INNODB;
 GO
 CREATE TRIGGER visitor_check_in

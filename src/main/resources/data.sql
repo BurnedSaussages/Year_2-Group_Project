@@ -57,7 +57,7 @@ VALUES
     ('Liam', 'Clark', 'BuildNow', 'liam.clark@buildnow.com', null, '2024-11-28 10:00:00', '2024-11-28 12:00:00', 1),
     ('Emma', 'Lopez', 'CitySolutions', 'emma.lopez@citysolutions.net', null, '2024-11-28 15:00:00', '2024-11-28 16:30:00', 2),
     ('Noah', 'Garcia', 'FutureInnovators', 'noah.garcia@futureinnovators.com', null, '2024-11-28 08:30:00', '2024-11-28 10:30:00', 1),
-    ('Ava', 'Anderson', 'CleanEnergy', 'ava.anderson@cleanenergy.com', null, '2024-11-28 14:15:00', '2024-11-28 15:45:00', 2);
+    ('Ava', 'Anderson', 'CleanEnergy', 'ava.anderson@cleanenergy.com', null, '2023-11-28 14:15:00', '2024-05-28 15:45:00', 2);
 GO
 INSERT INTO visitors (firstname, surname, organisation, email, token, start_time, end_time, site_id, authorisation)
 VALUES
@@ -69,20 +69,3 @@ VALUES
 GO
 SELECT * FROM staff WHERE staff_id = (SELECT MAX(staff_id) FROM staff);
 GO
-
-# INSERT INTO clock_in_out_visitor (visitor_id, clock_in_time)
-# VALUES
-#     (1, CURRENT_TIME),
-#     (2, CURRENT_TIME),
-#     (4, CURRENT_TIME),
-#     (3, CURRENT_TIME);
-# GO
-INSERT INTO clock_in_out_staff (staff_id, clock_in_time)
-VALUES
-    (1, CURRENT_TIME),
-    (2, CURRENT_TIME),
-    (4, CURRENT_TIME),
-    (3, CURRENT_TIME);
-GO
-
-
