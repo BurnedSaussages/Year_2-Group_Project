@@ -54,5 +54,6 @@ VALUES
 INSERT INTO visitors (firstname, surname, organisation, email, token, start_time, end_time, site_id, authorisation)
 VALUES
 ('Database', 'Dummy', 'Frog corp', 'samtc.1107.v2@gmail.com', '$2a$10$qRDWhUztqh5q92wcDC9Tj.luoH0tyqtYw9wloEfVd/TQD75nnpDiW', '2026-01-01 12:00:00', '2026-01-02 12:00:00', 1, 1);
+/*('william', 'King', 'Frog Corp', 'william.king3@btinternet.com', '$2a$10$qRDWhUztqh5q92wcDC9Tj.luoH0tyqtYw9wloEfVd/TQD75nnpDiW', '2026-01-01 12:00:00', '2026-01-02 12:00:00', 1, 0)*/
 
 SELECT * FROM staff WHERE staff_id = (SELECT MAX(staff_id) FROM staff);
