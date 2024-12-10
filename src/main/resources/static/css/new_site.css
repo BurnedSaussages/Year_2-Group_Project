@@ -1,0 +1,19 @@
+.form-input{
+    width: 45vw;
+}
+
+.form-container{
+    gap: 15px;
+    display: flex;
+    flex-direction: column;
+}
+
+.alert-warning, .additional-alert{
+    background-color: #ffb9b9;
+    border: 2px solid #da0909;
+    padding: 5px;
+    margin-top: 5px;
+    width: fit-content;
+    font-family: 'Comfortaa', sans-serif;
+    font-size: 0.8rem;
+}
