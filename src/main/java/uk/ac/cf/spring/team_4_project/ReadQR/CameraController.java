@@ -16,6 +16,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.ModelAndView;
 import org.springframework.dao.TransientDataAccessException;
 import uk.ac.cf.spring.team_4_project.clockInOut.ClockInOutService;
+import uk.ac.cf.spring.team_4_project.clockInOut.QRException;
 
 import javax.imageio.ImageIO;
 import java.awt.image.BufferedImage;
@@ -46,8 +47,8 @@ public class CameraController {
             System.out.println(text);
             if (iterator % 2 == 0) {
                 String throwError = clockInOutService.clockControl(text);
-                if (throwError.equals("bad credentials")) {
-                    throw new IOException();
+                if (throwError.equals("bad credentials") || throwError.equals("bad token")) {
+                    throw new QRException();
                 }
                 this.iterator = 0;
             }
@@ -59,7 +60,10 @@ public class CameraController {
             return new ModelAndView("ReadQR/confirmQR").addObject("success","Error processing image");
         } catch (TransientDataAccessException e) {
             System.out.println("ERROR: Current time out of start and end bounds set for visitor");
-            return new ModelAndView("ReadQR/confirmQR").addObject("success","Unfortunately, your QR code is invalid");
+            return new ModelAndView("ReadQR/confirmQR").addObject("success","You are not within the requested time frame");
+        } catch (QRException e) {
+            System.out.println("ERROR: " + e.getMessage());
+            return new ModelAndView("ReadQR/confirmQR").addObject("success","QR code is invalid");
         }
     }
     @GetMapping("/staff/scanQR")
