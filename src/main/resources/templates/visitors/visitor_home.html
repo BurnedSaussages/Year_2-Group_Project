@@ -3,24 +3,27 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Visitor Landing Page</title>
+    <title>Staff QR Page</title>
     <link rel="icon" th:href="@{/img/wwu_icon.png}" type="image/x-icon">
-    <link rel="stylesheet" th:href="@{/css/visitor_home.css}">
+    <link rel="stylesheet" th:href="@{/css/qr_scan.css}">
     <link th:replace="~{fragments/navbar :: navbar-styling}">
 </head>
 <body>
-    <nav th:replace="~{fragments/navbar :: navbar}"></nav>
-    <main>
-        <h1 class="welcome">Welcome <span class="username" th:text="${visitorDetails.firstname}">USER!</span></h1>
-        <div class="qr-card">
-            <!-- Code for generating qr code image -->
-            <img th:src="${'data:image/png;base64,' + qrcode}" alt="" class="qr">
-            <div class="user-details">
-                <h2 class="username" th:text="${visitorDetails.firstname}">NAME</h2>
-                <p th:text="${visitorDetails.surname}">SURNAME</p>
-                <h2 class="site-name" th:text="${sites[visitorDetails.site_id][1]}"></h2>
-            </div>
+<nav th:replace="~{fragments/navbar :: navbar}"></nav>
+<main>
+    <div class="main-top">
+        <img th:src="@{/img/scanner.png}" alt="Scanning icon" class="scanner">
+        <h1 class="welcome">Scan your QR code, <span class="username" th:text="${visitorDetails[0]}+'!'">USER!</span></h1>
+    </div>
+
+    <div class="qr-card">
+        <!-- Code for generating qr code image -->
+        <img th:src="${'data:image/png;base64,' + qrcode}" alt="" class="qr">
+        <div class="user-details">
+            <h2 class="username" th:text="${visitorDetails[0]}">NAME</h2>
+            <p th:text="${visitorDetails[1]}">SURNAME</p>
         </div>
-    </main>
+    </div>
+</main>
 </body>
 </html>

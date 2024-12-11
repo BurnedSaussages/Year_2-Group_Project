@@ -14,6 +14,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.ModelAndView;
+import org.springframework.dao.TransientDataAccessException;
 import uk.ac.cf.spring.team_4_project.clockInOut.ClockInOutService;
 
 import javax.imageio.ImageIO;
@@ -30,7 +31,7 @@ public class CameraController {
 
     @PostMapping("/staff/scannedQR")
     public ModelAndView cameraPhoto(@RequestParam("image_data") String imageData) throws IOException, NotFoundException {
-        try { //-https://simplesolution.dev/spring-boot-read-and-decode-qr-code-image-file/
+        try { //    -https://simplesolution.dev/spring-boot-read-and-decode-qr-code-image-file/
 //            System.out.println(imageData);
             String base64Image = imageData.split(",")[1]; //separates import of data url into just image data
             byte[] decodedBytes = Base64.getDecoder().decode(base64Image); //turns data into byte array
@@ -56,6 +57,9 @@ public class CameraController {
             return new ModelAndView("ReadQR/confirmQR").addObject("success","No QR Code found");
         } catch (IOException e) { // there is an error in the code
             return new ModelAndView("ReadQR/confirmQR").addObject("success","Error processing image");
+        } catch (TransientDataAccessException e) {
+            System.out.println("ERROR: Current time out of start and end bounds set for visitor");
+            return new ModelAndView("ReadQR/confirmQR").addObject("success","Unfortunately, your QR code is invalid");
         }
     }
     @GetMapping("/staff/scanQR")

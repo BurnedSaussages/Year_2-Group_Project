@@ -67,8 +67,9 @@ public class VisitorServiceImpl implements VisitorService{
         detailsList.add(role);
         return hashDetails.hashList(detailsList);
     }
+    public List<Integer> getVisitorAuthorisation(String email){return visitorRepository.getVisitorAuthorisation(email);}
 
-    public Map getUserInfo(VisitorDetails visitor){
-        return visitorRepository.getUserInfo(visitor);
+    public Map getUserInfo(String email){
+        return visitorRepository.getUserInfo(email);
     }
 }
