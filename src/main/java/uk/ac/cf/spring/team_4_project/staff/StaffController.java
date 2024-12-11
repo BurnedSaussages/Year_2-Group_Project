@@ -1,6 +1,7 @@
 package uk.ac.cf.spring.team_4_project.staff;
 
 import com.google.zxing.WriterException;
+import jakarta.validation.Valid;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.oauth2.client.authentication.OAuth2AuthenticationToken;
 import org.springframework.security.oauth2.core.user.OAuth2User;
@@ -41,10 +42,11 @@ public class StaffController {
     }
 
     @PostMapping("/newStaff")
-    public ModelAndView submitForm(@ModelAttribute Staff staff, BindingResult result, Model model) {
+    public ModelAndView submitForm(@Valid @ModelAttribute Staff staff, BindingResult result, Model model) {
         // Handle employee object, save to database, etc.
         ModelAndView modelAndView;
-        if (result.hasErrors()) {
+        if (result.hasFieldErrors()) {
+            System.out.println(result.getAllErrors());
             modelAndView = new ModelAndView("staff/newStaffFormTH", model.asMap());
             return modelAndView;
             //return modelAndView;// refactor the return to the end.
