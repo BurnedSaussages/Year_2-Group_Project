@@ -36,6 +36,12 @@ public class StaffRepositoryImpl implements StaffRepository {
         Integer count = jdbc.queryForObject(sql, Integer.class, email);
         return count > 0;
     }//checks whether that email is in the database and returns true if they are
+
+    @Override
+    public List check_staff_count(){
+        String sql = "SELECT COUNT (*) From Staff";
+        return jdbc.queryForList(sql,String.class);
+    }
     @Override
     public boolean isAdmin(String email){
         String sql = "SELECT COUNT(*) FROM staff WHERE email = ? AND role = 'ROLE_ADMIN'";
