@@ -1,23 +1,14 @@
 package uk.ac.cf.spring.team_4_project.clockInOut;
 
-import org.apache.catalina.util.ToStringUtil;
-import org.junit.jupiter.api.AfterEach;
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.SpringBootConfiguration;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.dao.TransientDataAccessException;
-import org.springframework.jdbc.SQLWarningException;
 import org.springframework.jdbc.core.JdbcTemplate;
-import org.springframework.jdbc.core.SqlOutParameter;
 import org.springframework.test.annotation.DirtiesContext;
 
-import java.time.Instant;
+
 import java.time.LocalDateTime;
-import java.time.ZoneId;
-import java.time.temporal.ChronoUnit;
-import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -27,7 +18,6 @@ public class TriggerAndEventSchedulerTests {
     @Autowired
     JdbcTemplate jdbc;
 
-    // Ensuring that the logic in the event scheduler 'auto_delete_details' doesn't remove visitors whose end_time date isn't >= 90 days difference compared to the current date
     @Test
     public void checkVisitorNotRemovedWhenDifferenceLessThanNinetyDays() throws Exception {
         // Adding three new users
@@ -38,12 +28,12 @@ public class TriggerAndEventSchedulerTests {
                 "('Jim', 'Kirk', 'Star Fleet', 'kirkJ@gmail.com', 'token', TIMESTAMP(CURRENT_DATE - INTERVAL 90 DAY), TIMESTAMP(CURRENT_DATE + INTERVAL 10 DAY), 1, 1)";
         jdbc.execute(create_visitors);
 
-        // getting a count of all the users currently in the visitors table before the DELETE statement that is used by the event scheduler is used to ensure that there is 17 visitors beforehand
+        // Getting a count of all the users currently in the visitors table before the DELETE statement that is used in the stored procedure (called by the event scheduler 'auto_delete_details') is used, ensuring that there is 17 visitors beforehand
         String getNumberVisitorsFromVisitorsTable = "SELECT COUNT(*) FROM visitors";
         assertEquals(17, jdbc.queryForList(getNumberVisitorsFromVisitorsTable, Integer.class).get(0));
 
-        // Deleting visitors when the difference between the value in the 'end_time' column in the visitors table and teh current date are >= 90 days - used by the event scheduler 'auto_delete_details'
-        String delete_if_90 = "DELETE FROM visitors WHERE DATEDIFF(?, end_time) >= 90";
+        // Stored procedure deleting visitors when the difference between the value in the 'end_time' column in the visitors table and the current date are >= 90 days
+        String delete_if_90 = "CALL delete_visitors_above_ninety_days()";
         jdbc.update(delete_if_90, LocalDateTime.now());
 
         // checking to make sure that no visitors were deleted, as all visitors (included ones added in the test) in the visitors table
@@ -60,12 +50,12 @@ public class TriggerAndEventSchedulerTests {
                 "('Tony', 'Stark', 'Avengers', 'starkT@gmail.com', 'token', TIMESTAMP(CURRENT_DATE - INTERVAL 90 DAY), TIMESTAMP(CURRENT_DATE + INTERVAL 10 DAY), 1, 1)";
         jdbc.execute(create_visitors);
 
-        // Getting a count of all the users currently in the visitors table before the DELETE statement that is used by the event scheduler is used to ensure that there is 18 visitors beforehand
+        // Getting a count of all the users currently in the visitors table before the DELETE statement that is used by the stored procedure is used to ensure that there is 18 visitors beforehand
         String getNumberVisitorsFromVisitorsTable = "SELECT COUNT(*) FROM visitors";
         assertEquals(18, jdbc.queryForList(getNumberVisitorsFromVisitorsTable, Integer.class).get(0));
 
-        // Deleting visitors when the difference between the value in the 'end_time' column in the visitors table and the current date are >= 90 days - used by the event scheduler 'auto_delete_details'
-        String delete_if_90 = "DELETE FROM visitors WHERE DATEDIFF(?, end_time) >= 90";
+        // Deleting visitors when the difference between the value in the 'end_time' column in the visitors table and the current date are >= 90 days
+        String delete_if_90 = "CALL delete_visitors_above_ninety_days()";
         jdbc.update(delete_if_90, LocalDateTime.now());
 
         // Checking to make sure that only 3 visitors were deleted, as only 3 of all visitors (already in visitors table and 4 added) have a difference of greater than or equal to 90 days
@@ -101,8 +91,8 @@ public class TriggerAndEventSchedulerTests {
         assertNull(jdbc.queryForList(checkVisitorClockOutTime, Object.class, 13).get(0));
         assertNull(jdbc.queryForList(checkVisitorClockOutTime, Object.class, 9).get(0));
 
-        // SQL statement used to ensure that visitor is automatically clocked out if not already - event scheduler does this only at midnight every day and also declares and sets a variable that is used to set the clock out time
-        String auto_clock_out = "UPDATE clock_in_out_visitor SET clock_out_time = TIMESTAMP(CONCAT(CAST((CURRENT_DATE - INTERVAL 1 DAY) AS VARCHAR(10)), ' ', '23:59:59')) WHERE clock_out_time IS NULL";
+        // SQL statement used to ensure that visitor is automatically clocked out if not already - event scheduler calls the stored procedure that is being called below at midnight every day
+        String auto_clock_out = "CALL visitor_staff_null()";
         jdbc.execute(auto_clock_out);
 
         // making sure that there are no rows that have a blank clock out column after statement is run
@@ -140,7 +130,7 @@ public class TriggerAndEventSchedulerTests {
         assertNull(jdbc.queryForList(checkStaffClockOutTime, Object.class, 17).get(0));
 
         // SQL statement used to ensure that staff member is automatically clocked out if not already - event scheduler does this only at midnight every day and also declares and sets a variable that is used to set the clock out time
-        String auto_clock_out = "UPDATE clock_in_out_staff SET clock_out_time = TIMESTAMP(CONCAT(CAST((CURRENT_DATE - INTERVAL 1 DAY) AS VARCHAR(10)), ' ', '23:59:59')) WHERE clock_out_time IS NULL";
+        String auto_clock_out = "CALL visitor_staff_null()";
         jdbc.execute(auto_clock_out);
 
         // making sure that there are no rows that have a blank clock out column after statement is run
