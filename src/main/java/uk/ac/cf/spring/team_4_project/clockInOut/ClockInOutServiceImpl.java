@@ -26,8 +26,8 @@ public class ClockInOutServiceImpl implements ClockInOutService{
         // This splits the 'qr_val' based on the delimiter: '//'
         String[] qr_details = qr_val.split("//");
         // If the email is deemed valid by the above method, this block is executed
-        if (emailValidationOWASPRegex(qr_details[1]).equals(true)){
-            if (qr_details.length == 3) {
+        if (qr_details.length == 3) {
+            if (emailValidationOWASPRegex(qr_details[1]).equals(true)){
                 // These if statements will check whether the first part of the split 'qr_val' is a valid value or not
                 if (qr_details[0].equals("visitors")) {
                     // Try block to try and add a visitor or not - if out of bounds exception is caught, bad credentials is returned in order to throw an 'IOException'
@@ -55,13 +55,13 @@ public class ClockInOutServiceImpl implements ClockInOutService{
                     return "bad credentials"; // can change later to get custom errors
                 }
             } else {
-                // This is printed out to the output stream to indicate that the whole of the 'qr_val' is wrong - to do with its length
-                System.out.println("Incorrect format for qr - total");
+                // This is printed out to the output stream to indicate that the email is invalid based on the boolean returned by the method above
+                System.out.println("Bad email");
                 return "bad credentials"; // can change later to get custom errors
             }
         } else {
-            // This is printed out to the output stream to indicate that the email is invalid based on the boolean returned by the method above
-            System.out.println("Bad email");
+            // This is printed out to the output stream to indicate that the whole of the 'qr_val' is wrong - to do with its length
+            System.out.println("Incorrect format for qr - total");
             return "bad credentials"; // can change later to get custom errors
         }
         return "success";
