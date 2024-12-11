@@ -3,17 +3,35 @@
 <head>
     <meta charset="UTF-8">
     <title>Title</title>
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <link rel="icon" th:href="@{/img/wwu_icon.png}" type="image/x-icon">
+    <link rel="stylesheet" th:href="@{/css/form_template.css}">
+    <link rel="stylesheet" th:href="@{/css/edit_site.css}">
+    <link th:replace="~{fragments/navbar :: navbar-styling}">
 </head>
 <body>
-<form th:action="@{/staff/edit-site/{locationName}(locationName=${site.location_name})}" method="post">
-    <!-- The hidden field will hold the current location name -->
-    <input type="hidden" name="oldLocationName" th:value="${site.location_name}" />
+<nav th:replace="~{fragments/navbar :: navbar}"></nav>
+<main>
+    <div class="header">
+        <a href="/staff/edit-site" class="back"><img th:src="@{/img/back-button.png}" alt="Back button icon" class="back"></a>
+        <p>EDIT SITE</p>
+    </div>
+    <div class="form-container edit">
+        <form th:action="@{/staff/edit-site/{locationName}(locationName=${site.location_name})}" method="post">
+            <div class="form-contents">
 
-    <!-- Input for the new location name -->
-    <label for="newLocationName">New Location Name:</label>
-    <input id="newLocationName" name="newLocationName" type="text" />
+                <!-- The hidden field will hold the current location name -->
+                <input class="form-input" type="hidden" name="oldLocationName" th:value="${site.location_name}" />
 
-    <button type="submit">Update</button>
-</form>
+                <!-- Input for the new location name -->
+                <label class="form-label" for="newLocationName">New Location Name:</label>
+                <input class="form-input" id="newLocationName" name="newLocationName" type="text" placeholder="Enter new location name here..."/>
+
+                <button type="submit" class="submit">Update</button>
+            </div>
+        </form>
+    </div>
+</main>
 </body>
 </html>
