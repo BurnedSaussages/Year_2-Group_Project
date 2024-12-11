@@ -14,12 +14,20 @@
         <img th:src="@{/img/wwu_logo.png}" class="home-link" alt="Wales and Western Utilities Logo">
     </a>
     <div class="buttons">
-        <button class="nav-button" sec:authorize="!isAuthenticated()" onclick="window.location.href = '/visitor/home'">
+        <button class="nav-button" sec:authorize="!isAuthenticated()" onclick="window.location.href = '/authenticate'">
             <a href="/authenticate" class="text-link">Log In</a>
             <a href="/authenticate" class="profile-link"><img th:src="@{/img/profile.png}" alt="Profile Page Icon"></a>
         </button>
-        <button class="nav-button" sec:authorize="isAuthenticated()" onclick="window.location.href = '/visitor/home'">
+        <button class="nav-button" sec:authorize="hasRole('VISITOR')" onclick="window.location.href = '/visitor/home'">
             <a href="/visitor/home" class="text-link">Profile</a>
+            <a href="/visitor/home" class="profile-link"><img th:src="@{/img/profile.png}" alt="Profile Page Icon"></a>
+        </button>
+        <button class="nav-button" sec:authorize="hasRole('STAFF')" onclick="window.location.href = '/staff/homepage'">
+            <a href="/staff/homepage" class="text-link">Homepage</a>
+            <a href="/staff/homepage" class="profile-link"><img th:src="@{/img/profile.png}" alt="Profile Page Icon"></a>
+        </button>
+        <button class="nav-button" sec:authorize="hasRole('ADMIN')" onclick="window.location.href = '/'">
+            <a href="/visitor/home" class="text-link">Admin Pages</a>
             <a href="/visitor/home" class="profile-link"><img th:src="@{/img/profile.png}" alt="Profile Page Icon"></a>
         </button>
         <button class="nav-button" onclick="window.location.href = '/contact'">
