@@ -26,8 +26,12 @@
             <a href="/staff/homepage" class="text-link">Homepage</a>
             <a href="/staff/homepage" class="profile-link"><img th:src="@{/img/profile.png}" alt="Profile Page Icon"></a>
         </button>
-        <button class="nav-button" sec:authorize="hasRole('ADMIN')" onclick="window.location.href = '/'">
+        <button class="nav-button" sec:authorize="hasRole('ADMIN')" onclick="window.location.href = '/admin/home'">
             <a href="/visitor/home" class="text-link">Admin Pages</a>
+            <a href="/visitor/home" class="profile-link"><img th:src="@{/img/profile.png}" alt="Profile Page Icon"></a>
+        </button>
+        <button class="nav-button" sec:authorize="hasRole('ADMIN')" onclick="window.location.href = '/staff/homepage'">
+            <a href="/visitor/home" class="text-link">Staff Pages</a>
             <a href="/visitor/home" class="profile-link"><img th:src="@{/img/profile.png}" alt="Profile Page Icon"></a>
         </button>
         <button class="nav-button" onclick="window.location.href = '/contact'">
