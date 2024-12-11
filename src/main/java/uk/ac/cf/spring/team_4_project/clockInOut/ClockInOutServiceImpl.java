@@ -35,7 +35,7 @@ public class ClockInOutServiceImpl implements ClockInOutService{
                         String successVisitorClock = VisitorCheckInOut(qr_details[1], qr_val, LocalDateTime.now());
                         // If any of these values are returned, bad credentials will cause an 'IOException' to be thrown for the 'CameraController' to catch
                         if (successVisitorClock.equals("bad token") || successVisitorClock.equals("not authorised")) {
-                            return "bad token"; // can change later to get custom errors
+                            return "bad credentials"; // can change later to get custom errors
                         }
                     } catch (IndexOutOfBoundsException e) {
                         return "bad credentials"; // can change later to get custom errors
@@ -44,7 +44,7 @@ public class ClockInOutServiceImpl implements ClockInOutService{
                     try {
                         String successStaffClock = StaffCheckInOut(qr_details[1], qr_val, LocalDateTime.now());
                         if (successStaffClock.equals("bad token")) {
-                            return "bad token"; // can change later to get custom errors
+                            return "bad credentials"; // can change later to get custom errors
                         }
                     } catch (IndexOutOfBoundsException e) {
                         return "bad credentials"; // can change later to get custom errors

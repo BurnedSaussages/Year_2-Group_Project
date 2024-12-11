@@ -47,10 +47,7 @@ public class CameraController {
             System.out.println(text);
             if (iterator % 2 == 0) {
                 String throwError = clockInOutService.clockControl(text);
-                if (throwError.equals("bad credentials")) {
-                    throw new IOException();
-                }
-                if (throwError.equals("bad token")) {
+                if (throwError.equals("bad credentials") || throwError.equals("bad token")) {
                     throw new QRException();
                 }
                 this.iterator = 0;
