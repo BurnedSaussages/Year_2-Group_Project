@@ -52,12 +52,18 @@ public class VisitorRequestPermissionTests {
                 .andReturn();
 
         MvcResult result_2 = mockMvc
+                .perform(get("/visitor/visitor_waiting"))
+                .andDo(print())
+                .andExpect(status().is3xxRedirection())
+                .andReturn();
+
+        MvcResult result_3 = mockMvc
                 .perform(get("/"))
                 .andDo(print())
                 .andExpect(status().isOk())
                 .andReturn();
 
-        String content = result_2.getResponse().getContentAsString();
+        String content = result_3.getResponse().getContentAsString();
 
         assertTrue(content.contains("<a href=\"/authenticate\" class=\"button-text\">LOGIN HERE</a>"));
     }
