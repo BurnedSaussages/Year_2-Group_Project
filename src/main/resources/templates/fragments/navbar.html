@@ -38,7 +38,7 @@
             <a href="/contact" class="text-link">Get in Touch</a>
             <a href="/contact" class="profile-link"><img th:src="@{/img/contact.png}" alt="Contact Us Icon"></a>
         </button>
-        <button class="nav-button" sec:authorize="isAuthenticated()">
+        <button class="nav-button" sec:authorize="isAuthenticated()" onclick="window.location.href = '/logout'">
             <a th:href="@{/logout}" class="text-link">Log Out</a>
             <a th:href="@{/logout}" class="profile-link"><img th:src="@{/img/exit.png}" alt="Logout Icon"></a>
         </button>
