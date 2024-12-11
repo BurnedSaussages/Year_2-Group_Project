@@ -16,7 +16,7 @@ public class ProfileToolsImp implements ProfileTools {
     }
 
     @Override
-    public List<Profile> getProfiles(int staffID) {
+    public List<Profile> getProfiles(int siteID) {
         String sql = "SELECT visitor_id, CONCAT(firstname, ' ', surname) AS name, organisation, email " +
                 "FROM visitors " +
                 "WHERE authorisation = 0 AND site_id =  ?";
@@ -26,7 +26,7 @@ public class ProfileToolsImp implements ProfileTools {
                 rs.getString("organisation"),
                 rs.getString("email")
         );
-        return jdbc.query(sql, profileMapper, staffID);
+        return jdbc.query(sql, profileMapper, siteID);
     }
 
     @Override
@@ -53,31 +53,18 @@ public class ProfileToolsImp implements ProfileTools {
     }
 
     @Override
-    public int countUnauthVisitors(int staffID) {
+    public int countUnauthVisitors(int siteID) {
         String sql = "SELECT COUNT(*) FROM visitors WHERE authorisation = 0 AND site_id = ?";
-        return jdbc.queryForObject(sql, Integer.class, staffID);
+        return jdbc.queryForObject(sql, Integer.class, siteID);
     }
 
-    @OnError
-    public void executeSql(String sql) {
-        try {
-            jdbc.update(sql);
-        } catch (Exception e) {
-            System.err.println("Error executing SQL: " + e.getMessage());
-        }
-    }
     @Override
     public String getLocationName(int siteID) {
         String sql = "SELECT location_name FROM site WHERE site_id = ?;";
         return jdbc.queryForObject(sql, String.class, siteID);
     }
     @Override
-    public int sqlReturnInt(String sql) {
-        try {
-            return jdbc.queryForObject(sql, Integer.class);
-        } catch (Exception e) {
-            System.err.println("Error executing SQL: " + e.getMessage());
-            return 2;
-        }
+    public String getLastID() {
+        return jdbc.queryForObject("SELECT visitor_id FROM visitors ORDER BY visitor_id DESC LIMIT 1", String.class);
     }
 }

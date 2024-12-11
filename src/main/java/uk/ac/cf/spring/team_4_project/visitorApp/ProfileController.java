@@ -27,6 +27,7 @@ public class ProfileController {
 
     @GetMapping("/visitor-app")
     public ModelAndView getProfiles(Authentication authentication) {
+        System.out.println(authentication);
         OAuth2AuthenticationToken oAuth2AuthenticationToken = (OAuth2AuthenticationToken) authentication;
         OAuth2User staff = oAuth2AuthenticationToken.getPrincipal();
         String staffEmail = staff.getAttribute("email");
