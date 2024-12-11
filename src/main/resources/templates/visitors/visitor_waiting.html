@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" th:href="@{/img/wwu_icon.png}" type="image/x-icon">
+    <link rel="stylesheet" th:href="@{/css/waiting.css}">
+    <title>Waiting Page</title>
+    <link th:replace="~{fragments/navbar :: navbar-styling}">
+</head>
+<body>
+<nav th:replace="~{fragments/navbar :: navbar}"></nav>
+    <main>
+        <div class="content">
+            <h1>Thank you for waiting!</h1>
+            <p>Your application is just being processed by our moderators. We'll get back to you via email shortly!</p>
+            <button class="return" onclick="window.location.href = '/'">Back to Login Page</button>
+        </div>
+    </main>
+</body>
+</html>
