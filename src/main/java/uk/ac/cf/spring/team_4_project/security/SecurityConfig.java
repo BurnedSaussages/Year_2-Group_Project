@@ -48,7 +48,7 @@ public class SecurityConfig {
                         .requestMatchers("/visitor/home").hasRole("VISITOR")
                         .requestMatchers("/visitor/request-access").hasRole("PRE_VISITOR")
                         .requestMatchers("/visitor/visitor_waiting").hasAnyRole("PRE_VISITOR","WAITING_VISITOR")
-                        .requestMatchers("/newStaff","/staff/create-site","/staff/delete-site/{locationName}","/staff/edit-site/**").hasRole("ADMIN"))
+                        .requestMatchers("/newStaff", "/admin/home", "/staff/create-site","/staff/delete-site/{locationName}","/staff/edit-site/**").hasRole("ADMIN"))
 
                         // ensures a staff member is authenticated to access the homepage
                 // this sets the login for oauth2 to the 'authenticate' url and ensures that once they have successfully authenticated, are redirected to the 'request-access' url

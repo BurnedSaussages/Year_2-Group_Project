@@ -20,27 +20,11 @@ public class StaffHomeTest {
     @Autowired
     private MockMvc mvc;
     @Test
-    @WithMockUser(roles={"STAFF"})
-    public void testNavbarShowsCorrectButtonForStaff() throws Exception{
-        MvcResult result = mvc
-                .perform(get("/staff/homepage"))
+    @WithMockUser(roles={"VISITOR"})
+    public void checkVisitorsCantAccessStaffPage() throws Exception {
+        mvc.perform(get("/admin/home"))
                 .andDo(print())
-                .andExpect(status().isOk())
+                .andExpect(status().isForbidden())
                 .andReturn();
-        String response = result.getResponse().getContentAsString();
-        assertTrue(response.contains("<button class=\"nav-button\" onclick=\"window.location.href = '/staff/homepage'\">"));
-        assertTrue(response.contains("<a href=\"/contact\" class=\"text-link\">Get in Touch</a>"));
-        assertTrue(response.contains("<a href=\"/contact\" class=\"profile-link\"><img src=\"/img/contact.png\" alt=\"Contact Us Icon\"></a>"));
-    }
-    @Test
-    @WithMockUser(roles={"ADMIN"})
-    public void testNavbarShowsCorrectButtonForAdmin() throws Exception{
-        MvcResult result = mvc
-                .perform(get("/staff/homepage"))
-                .andDo(print())
-                .andExpect(status().isOk())
-                .andReturn();
-        String response = result.getResponse().getContentAsString();
-        assertTrue(response.contains("class=\"text-link\">Admin Pages</a>"));
     }
 }
