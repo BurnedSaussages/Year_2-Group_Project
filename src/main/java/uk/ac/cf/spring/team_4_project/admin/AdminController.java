@@ -8,6 +8,7 @@ import org.springframework.web.servlet.ModelAndView;
 @Controller
 public class AdminController {
 
+    // Admin homepage
     @GetMapping("/admin/home")
     public ModelAndView admin() {
         return new ModelAndView("admin/admin_home");
