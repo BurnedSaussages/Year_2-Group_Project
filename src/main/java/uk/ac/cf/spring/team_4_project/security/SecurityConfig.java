@@ -31,8 +31,7 @@ public class SecurityConfig {
 //    private DataSource dataSource;
     // This stores all the url endpoints that will be accessible by all users of the web app
     public static final String[] ENDPOINT_WHITELIST = {
-            "/", "/css/**", "/img/**", "/fonts/**", "/contact", "/temp/**", "/error/**", "/error", "/js/**"
-
+            "/", "/css/**", "/img/**", "/fonts/**", "/contact", "/temp/**", "/error/**", "/error", "/js/**", "/staff/scanQR", "/staff/scannedQR", "/staff/scannedQRAjax"
     };
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity httpSecurity,ClientRegistrationRepository clientRegistrationRepository) throws Exception {
@@ -45,8 +44,7 @@ public class SecurityConfig {
 
                         // this ensures that only users that have authenticated with ouath2 can access the 'request-access' page
                         // checks the roles for accessing each url
-
-                        .requestMatchers("/staff/homepage","/staff/scannedQR","/staff/scanQR", "/staff/QR","/visitor-app").hasAnyRole("STAFF", "ADMIN")
+                        .requestMatchers("/staff/homepage","/staff/scannedQR","/staff/scanQR", "/staff/QR", "visitor-app").hasAnyRole("STAFF", "ADMIN")
                         .requestMatchers("/visitor/home").hasRole("VISITOR")
                         .requestMatchers("/visitor/request-access").hasRole("PRE_VISITOR")
                         .requestMatchers("/visitor/visitor_waiting").hasAnyRole("PRE_VISITOR","WAITING_VISITOR")
