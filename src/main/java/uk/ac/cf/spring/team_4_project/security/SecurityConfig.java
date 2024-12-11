@@ -31,7 +31,7 @@ public class SecurityConfig {
 //    private DataSource dataSource;
     // This stores all the url endpoints that will be accessible by all users of the web app
     public static final String[] ENDPOINT_WHITELIST = {
-            "/", "/css/**", "/staff/scannedQRAjax", "/img/**", "/fonts/**", "/contact", "/temp/**", "/error/**", "/error", "/js/**", "/staff/scannedQR", "/staff/scanQR", "/staff/create-site"
+            "/", "/css/**", "/img/**", "/fonts/**", "/contact", "/temp/**", "/error/**", "/error", "/js/**", "/staff/scanQR", "/staff/scannedQR", "/staff/scannedQRAjax"
     };
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity httpSecurity,ClientRegistrationRepository clientRegistrationRepository) throws Exception {
@@ -45,14 +45,11 @@ public class SecurityConfig {
                         // this ensures that only users that have authenticated with ouath2 can access the 'request-access' page
                         // checks the roles for accessing each url
                         .requestMatchers("/staff/homepage","/staff/scannedQR","/staff/scanQR", "/staff/QR", "visitor-app").hasAnyRole("STAFF", "ADMIN")
-
                         .requestMatchers("/visitor/home").hasRole("VISITOR")
                         .requestMatchers("/visitor/request-access").hasRole("PRE_VISITOR")
                         .requestMatchers("/visitor/visitor_waiting").hasAnyRole("PRE_VISITOR","WAITING_VISITOR")
-                        .requestMatchers("/newStaff").hasRole("ADMIN"))
+                        .requestMatchers("/newStaff","/staff/create-site","/staff/delete-site/{locationName}","/staff/edit-site/**").hasRole("ADMIN"))
 
-                        //.requestMatchers("/admin/homepage")l.hasRole("ADMIN")
-                        //.requestMatchers("/staff/scanQR").hasRole("STAFF")
                         // ensures a staff member is authenticated to access the homepage
                 // this sets the login for oauth2 to the 'authenticate' url and ensures that once they have successfully authenticated, are redirected to the 'request-access' url
                 .oauth2Login(oauth2Login -> oauth2Login

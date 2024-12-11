@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <title>Edit Site</title>
+    <link rel="icon" th:href="@{/img/wwu_icon.png}" type="image/x-icon">
+    <link rel="stylesheet" th:href="@{/css/edit_site.css}">
+    <link th:replace="~{fragments/navbar :: navbar-styling}">
+</head>
+<body>
+<nav th:replace="~{fragments/navbar :: navbar}"></nav>
+<main>
+    <table class="form-container">
+        <tr class="headers">
+            <th class="location">Location Name</th>
+            <th>Actions</th>
+        </tr>
+        <tr th:each="site : ${sites}" class="data">
+            <td th:text="${site.location_name}"></td>
+            <td class="actions">
+                <a th:href="@{/staff/edit-site/{locationName}(locationName=${site.location_name})}" class="form-button">Edit</a>
+                <form th:action="@{/staff/delete-site/{locationName}(locationName=${site.location_name})}" method="post">
+                    <button type="submit" class="form-button">Delete</button>
+                </form>
+            </td>
+        </tr>
+    </table>
+</main>
+</body>
+</html>
