@@ -34,6 +34,7 @@ public class CreateSiteTests {
     private Site site;
 
     @Test
+    @WithMockUser(roles = "ADMIN")
     public void siteIsAddedToDatabase(){
         // Given
         Site site = new Site("New Area");
@@ -48,6 +49,7 @@ public class CreateSiteTests {
     }
 
     @Test
+    @WithMockUser(roles = "ADMIN")
     public void successfulRedirectWhenSiteSubmitted() throws Exception {
 
         // Given
@@ -65,6 +67,7 @@ public class CreateSiteTests {
     }
 
     @Test
+    @WithMockUser(roles = "ADMIN")
     public void unsuccessfulRedirectWhenSiteExistsAlready() throws Exception{
         // Given
         Site site = new Site("Existing");
@@ -85,6 +88,7 @@ public class CreateSiteTests {
     }
 
     @Test
+    @WithMockUser(roles = "ADMIN")
     public void unsuccessfulRedirectWhenSiteEmpty() throws Exception{
         // Given
         MvcResult result = mvc.perform(
@@ -101,6 +105,7 @@ public class CreateSiteTests {
     }
 
     @Test
+    @WithMockUser(roles = "ADMIN")
     public void unsuccessfulRedirectWhenSiteContainsSpecialCharacter() throws Exception{
         // Given
         MvcResult result = mvc.perform(
