@@ -20,4 +20,5 @@ public interface StaffRepository {
     // This is used to get the site_id for the staff QR code
     List<Byte> getSiteIDForQR(String email);
     List<Map<String, Object>> getStaffNames(String email);
+    List check_staff_count();
 }
