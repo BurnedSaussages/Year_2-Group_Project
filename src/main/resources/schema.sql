@@ -8,6 +8,10 @@ DROP EVENT IF EXISTS auto_delete_details;
 GO
 SET GLOBAL event_scheduler=ON;
 GO
+DROP PROCEDURE IF EXISTS delete_visitors_above_ninety_days;
+GO
+DROP PROCEDURE IF EXISTS visitor_staff_null;
+GO
 DROP TABLE IF EXISTS clock_in_out_staff;
 GO
 DROP TABLE IF EXISTS clock_in_out_visitor;
@@ -108,23 +112,32 @@ CREATE EVENT auto_clock_out
     ON SCHEDULE EVERY 1 DAY
     STARTS TIMESTAMP(CURRENT_DATE + INTERVAL 1 DAY)
     DO BEGIN
-        DECLARE date_to_insert TIMESTAMP;
-        SET date_to_insert = TIMESTAMP(CONCAT(CAST((CURRENT_DATE - INTERVAL 1 DAY) AS VARCHAR(10)), ' ', '23:59:59'));
-
-        UPDATE clock_in_out_visitor SET clock_out_time = date_to_insert WHERE clock_out_time IS NULL;
-        UPDATE clock_in_out_staff SET clock_out_time = date_to_insert WHERE clock_out_time IS NULL;
+        CALL visitor_staff_null();
     END ;
 GO
 CREATE EVENT auto_delete_details
     ON SCHEDULE EVERY 1 DAY
     STARTS TIMESTAMP(CURRENT_DATE + INTERVAL 1 DAY)
     DO BEGIN
+        CALL delete_visitors_above_ninety_days();
+    END ;
+GO
+CREATE PROCEDURE visitor_staff_null()
+    BEGIN
+        DECLARE date_to_insert TIMESTAMP;
+        SET date_to_insert = TIMESTAMP(CONCAT(CAST((CURRENT_DATE - INTERVAL 1 DAY) AS VARCHAR(10)), ' ', '23:59:59'));
+
+        UPDATE clock_in_out_visitor SET clock_out_time = date_to_insert WHERE clock_out_time IS NULL;
+        UPDATE clock_in_out_staff SET clock_out_time = date_to_insert WHERE clock_out_time IS NULL;
+    END;
+GO
+CREATE PROCEDURE delete_visitors_above_ninety_days()
+    BEGIN
         DECLARE current_dt TIMESTAMP;
         SET current_dt = CURRENT_DATE;
 
         DELETE FROM visitors WHERE DATEDIFF(current_dt, end_time) >= 90;
-    END ;
+    END;
 GO
 
 
-SELECT TIMESTAMP(CURRENT_DATE);
