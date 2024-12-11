@@ -11,4 +11,6 @@ public interface SiteService {
     void delete_site(String locationName);
     void edit_site(String oldLocationName, String newLocationName);
     List<Site> get_sites();
+
+    Site findSite(String locationName);
 }

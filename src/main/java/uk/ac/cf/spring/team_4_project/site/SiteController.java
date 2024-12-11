@@ -5,9 +5,7 @@ import jakarta.validation.Valid;
 import org.springframework.ui.Model;
 import org.springframework.stereotype.Controller;
 import org.springframework.validation.BindingResult;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.ModelAttribute;
-import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.ModelAndView;
 
 @Controller
@@ -55,5 +53,30 @@ public class SiteController {
         ModelAndView modelAndView = new ModelAndView("site/edit_site");
         modelAndView.addObject("sites", siteService.get_sites());
         return modelAndView;
+    }
+    @PostMapping("/staff/delete-site/{locationName}")
+    public ModelAndView deleteSite(@PathVariable("locationName") String locationName) {
+        siteService.delete_site(locationName);
+        return new ModelAndView("redirect:/staff/edit-site");
+    }
+    @GetMapping("/staff/edit-site/{locationName}")
+    public ModelAndView editSitePage(@PathVariable String locationName) {
+        ModelAndView modelAndView = new ModelAndView("site/update_site");
+        Site site = siteService.findSite(locationName);
+        modelAndView.addObject("site", site);
+        return modelAndView;
+    }
+    @PostMapping("/staff/edit-site/{locationName}")
+    public ModelAndView updateSitePage(@PathVariable String locationName, @RequestParam("newLocationName") String newLocationName) {
+        System.out.println("print 1");
+
+        siteService.edit_site(locationName,newLocationName);
+
+        System.out.println("print2 ");
+
+        System.out.println(locationName + newLocationName);
+
+        return new ModelAndView("redirect:/staff/edit-site");
+
     }
 }

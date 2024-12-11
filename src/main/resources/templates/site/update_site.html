@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<form th:action="@{/staff/edit-site/{locationName}(locationName=${site.location_name})}" method="post">
+    <!-- The hidden field will hold the current location name -->
+    <input type="hidden" name="oldLocationName" th:value="${site.location_name}" />
+
+    <!-- Input for the new location name -->
+    <label for="newLocationName">New Location Name:</label>
+    <input id="newLocationName" name="newLocationName" type="text" />
+
+    <button type="submit">Update</button>
+</form>
+</body>
+</html>

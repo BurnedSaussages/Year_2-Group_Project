@@ -46,4 +46,10 @@ public class SiteRepositoryImpl implements SiteRepository{
         String sql = "SELECT * FROM site";
         return jdbc.query(sql, (rs, rowNum) -> new Site(rs.getString("location_name")));
     }
+    @Override
+    public Site getSite(String locationName){
+        String sql = "SELECT * FROM site WHERE location_name =?";
+        return jdbc.queryForObject(sql, (rs, rowNum) ->
+                new Site(rs.getString("location_name")), locationName);
+    }
 }

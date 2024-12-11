@@ -27,4 +27,6 @@ public class SiteServiceImpl implements SiteService{
     public void edit_site(String oldLocationName,String newLocationName){siteRepository.updateSite(oldLocationName, newLocationName);}
     @Override
     public List<Site> get_sites(){return siteRepository.listAllSites();}
+    @Override
+    public Site findSite(String locationName){return siteRepository.getSite(locationName);}
 }

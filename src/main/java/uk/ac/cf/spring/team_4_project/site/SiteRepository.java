@@ -10,4 +10,5 @@ public interface SiteRepository {
     void deleteSite(String locationName);
     List<Site> listAllSites();
     void updateSite(String oldLocationName, String newLocationName);
+    Site getSite(String locationName);
 }
