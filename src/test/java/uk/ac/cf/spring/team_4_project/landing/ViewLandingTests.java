@@ -35,7 +35,7 @@ public class ViewLandingTests {
         // Then
         assertTrue(content.contains("<a href=\"/\" class=\"home-link\">"));
         assertTrue(content.contains("<img src=\"/img/wwu_logo.png\" class=\"home-link\" alt=\"Wales and Western Utilities Logo\">"));
-        assertTrue(content.contains("<button class=\"nav-button\" onclick=\"window.location.href = '/visitor/home'\">"));
+        assertTrue(content.contains("<button class=\"nav-button\" onclick=\"window.location.href = '/authenticate'\">"));
         assertTrue(content.contains("<a href=\"/authenticate\" class=\"text-link\">Log In</a>"));
         assertTrue(content.contains("<a href=\"/authenticate\" class=\"profile-link\"><img src=\"/img/profile.png\" alt=\"Profile Page Icon\"></a>"));
         assertTrue(content.contains("<a href=\"/contact\" class=\"text-link\">Get in Touch</a>"));
