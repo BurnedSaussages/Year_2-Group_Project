@@ -41,7 +41,7 @@ VALUES
     ('Emma', 'Thomas', 1, 'token', 'emma.thomas@example.com'),
     ('Matthew', 'White', 4, 'token', 'matthew.white@example.com'),
     ('Sophia', 'Martinez', 3, 'token', 'sophia.martinez@example.com'),
-    ('Sam', 'Carter', 1, '$2a$12$C.eDDKWrUvtKOaF8eZ5Pse52yqbXGf2kgxH1OuZulsGV62CIN545e', 'samtc.1107@gmail.com'),
+    ('Samuel', 'Carter', 1, '$2a$10$fUxbQ2p8V51nh0606K3Oi.mBsFkKxs0XF4JlfgPoGncZHqbSIiU6m', 'samtc.1107@gmail.com'),
     ('Daiyan', 'Khan', 1, '$2a$12$Q70pMMVvr0LdtsArKAHbQeLk9HTJysAPBstDlDsF5IjnwFr9z5nra', 'armour42arg@gmail.com');
 GO
 INSERT INTO visitors (firstname, surname, organisation, email, token, start_time, end_time, site_id)
@@ -68,5 +68,5 @@ VALUES
 GO
 INSERT INTO visitors (firstname, surname, organisation, email, token, start_time, end_time, site_id, authorisation)
 VALUES
-('Database', 'Dummy', 'Frog corp', 'samtc.1107.v2@gmail.com', '$2a$10$qRDWhUztqh5q92wcDC9Tj.luoH0tyqtYw9wloEfVd/TQD75nnpDiW', '2026-01-01 12:00:00', '2026-01-02 12:00:00', 1, 1);
+('Database', 'Dummy', 'Frog corp', 'samtc.1107.v2@gmail.com', '$2a$10$2AMaV/qO.dZ5LK5Ci.uvS.zemzRHjpYNGIi3WFyKvz6.2z92yKCGK', '2026-01-01 12:00:00', '2026-01-02 12:00:00', 1, 1);
 GO

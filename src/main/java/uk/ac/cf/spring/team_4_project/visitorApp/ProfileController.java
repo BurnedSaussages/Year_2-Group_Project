@@ -1,5 +1,10 @@
 package uk.ac.cf.spring.team_4_project.visitorApp;
 
+import org.springframework.cglib.core.Local;
+import org.springframework.mail.javamail.JavaMailSender;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.oauth2.client.authentication.OAuth2AuthenticationToken;
+import org.springframework.security.oauth2.core.user.OAuth2User;
 import jakarta.validation.constraints.Email;
 import org.springframework.cglib.core.Local;
 import org.springframework.mail.javamail.JavaMailSender;
@@ -8,7 +13,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.ModelAndView;
-import uk.ac.cf.spring.team_4_project.User;
+import uk.ac.cf.spring.team_4_project.staff.StaffService;
 import uk.ac.cf.spring.team_4_project.visitor.VisitorService;
 import uk.ac.cf.spring.team_4_project.visitor.emailService.EmailService;
 
@@ -21,36 +26,37 @@ import java.util.Objects;
 @Controller
 public class ProfileController {
     private final ProfileTools profileTools;
-
     private final VisitorService visitorService;
-    private User user;
-
+    private final StaffService staffService;
     private final EmailService emailService;
+    private byte siteID;
 
-    public ProfileController(ProfileTools profileTools, VisitorService visitorService, User user, EmailService emailService){
+    public ProfileController(ProfileTools profileTools, StaffService staffService, VisitorService visitorService, EmailService emailService){
         this.profileTools = profileTools;
         this.visitorService = visitorService;
-        this.user = user;
         this.emailService = emailService;
+        this.staffService = staffService;
     }
 
     @GetMapping("/visitor-app")
-    public ModelAndView getProfiles() {
-        if (Objects.equals(user.getRole(), "STAFF") || Objects.equals(user.getRole(), "MANAGER")){
-            ModelAndView modelAndView = new ModelAndView("profile/visitorApp");
-            List<Profile> profiles = profileTools.getProfiles(user.getStaffID());
-            modelAndView.addObject("profileList", profiles);
-            System.out.println(profileTools.getLocationName(user.getSiteID()));
-            modelAndView.addObject("siteName", profileTools.getLocationName(user.getSiteID()));
-            return modelAndView;
-        }
-        return new ModelAndView("redirect:/");
+    public ModelAndView getProfiles(Authentication authentication) {
+        System.out.println(authentication);
+        OAuth2AuthenticationToken oAuth2AuthenticationToken = (OAuth2AuthenticationToken) authentication;
+        OAuth2User staff = oAuth2AuthenticationToken.getPrincipal();
+        String staffEmail = staff.getAttribute("email");
+        siteID = staffService.getSiteIDForQR(staffEmail).get(0);
+        ModelAndView modelAndView = new ModelAndView("profile/visitorApp");
+        List<Profile> profiles = profileTools.getProfiles(siteID);
+        modelAndView.addObject("profileList", profiles);
+        System.out.println(profileTools.getLocationName(siteID));
+        modelAndView.addObject("siteName", profileTools.getLocationName(siteID));
+        return modelAndView;
     }
     @PostMapping("/visitor-app")
     public ModelAndView approveOrDeny(@RequestParam("action") String action, @RequestParam("id") String stringID) throws Exception {
         ModelAndView modelAndView;
         int visitorID = Integer.parseInt(stringID);
-        List<Profile> profiles = profileTools.getProfiles(user.getStaffID());
+        List<Profile> profiles = profileTools.getProfiles(siteID);
         Profile profile = profileTools.getProfileById(visitorID, profiles);
         if (profile == null) {
             return new ModelAndView("redirect:/visitor-app");

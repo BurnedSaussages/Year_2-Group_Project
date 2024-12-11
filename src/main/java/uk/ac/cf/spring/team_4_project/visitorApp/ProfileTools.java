@@ -4,7 +4,7 @@ import java.util.List;
 import java.util.Map;
 
 public interface ProfileTools {
-    List<Profile> getProfiles(int staffID);
+    List<Profile> getProfiles(int siteID);
 
     Profile getProfileById(int ID, List<Profile> profiles);
 
@@ -12,11 +12,9 @@ public interface ProfileTools {
 
     void acceptProfile(int visitorID);
 
-    int countUnauthVisitors(int staffID);
+    int countUnauthVisitors(int siteID);
 
-    void executeSql(String sql);
-
-    int sqlReturnInt(String sql);
+    String getLastID();
 
     String getLocationName(int siteID);
 }

@@ -31,4 +31,25 @@ public class SiteRepositoryImpl implements SiteRepository{
         String sql = "SELECT COUNT(*) FROM site";
         return jdbc.queryForList(sql, String.class);
     }
+    @Override
+    public void updateSite(String oldLocationName, String newLocationName) {
+        String sql = "UPDATE site SET location_name = ? WHERE location_name = ?";
+        jdbc.update(sql, newLocationName, oldLocationName);
+    }
+    @Override
+    public void deleteSite(String locationName) {
+        String sql = "DELETE FROM site WHERE location_name = ?";
+        jdbc.update(sql, locationName);
+    }
+    @Override
+    public List<Site> listAllSites() {
+        String sql = "SELECT * FROM site";
+        return jdbc.query(sql, (rs, rowNum) -> new Site(rs.getString("location_name")));
+    }
+    @Override
+    public Site getSite(String locationName){
+        String sql = "SELECT * FROM site WHERE location_name =?";
+        return jdbc.queryForObject(sql, (rs, rowNum) ->
+                new Site(rs.getString("location_name")), locationName);
+    }
 }
