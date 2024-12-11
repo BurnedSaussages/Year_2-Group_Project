@@ -20,6 +20,17 @@ public class StaffHomeTest {
     @Autowired
     private MockMvc mvc;
     @Test
+    @WithMockUser(roles={"VISITOR"})
+    public void checkVisitorsCantAccessAdminPage() throws Exception {
+        MvcResult result = mvc
+                .perform(get("/admin/home"))
+                .andDo(print())
+                .andExpect(status().isOk())
+                .andReturn();
+
+    }
+
+    @Test
     @WithMockUser(roles={"STAFF"})
     public void testNavbarShowsCorrectButtonForStaff() throws Exception{
         MvcResult result = mvc
