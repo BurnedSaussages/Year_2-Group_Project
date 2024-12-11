@@ -26,7 +26,7 @@ INSERT INTO staff (firstname, surname, site_id, token, email) VALUES ('Phoebe', 
 GO
 INSERT INTO staff (firstname, surname, site_id, token, email) VALUES ('Joey', 'Tribbiani',4, 'token', 'tribbiani@gmail.com');
 GO
-INSERT INTO staff (firstname, surname, site_id, email, token, role) VALUES ('Finn', 'Gallagher', 4, 'finng1107@gmail.com','$2a$12$G9ff.mDGlNDnQmc2Eu3QeeyIvSXwe6P8bb3iXAoBCrCgHbZRHmQ7K', 'ROLE_ADMIN');
+INSERT INTO staff (firstname, surname, site_id, email, token, role) VALUES ('Finn', 'Gallagher', 4, 'finng1107@gmail.com','$2a$12$xzEUQxRtAaQQdls46J1.yuw3nl7cSO8nO/ESpp4oaPrljAZC.hc6m', 'ROLE_ADMIN');
 GO
 INSERT INTO staff (firstname, surname, site_id, token, email)
 VALUES
