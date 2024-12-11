@@ -29,6 +29,7 @@
                 <input class="form-input" id="newLocationName" name="newLocationName" type="text" placeholder="Enter new location name here..."/>
 
                 <button type="submit" class="submit">Update</button>
+                <div th:if="${errorMessage}" th:text="${errorMessage}"></div>
             </div>
         </form>
     </div>

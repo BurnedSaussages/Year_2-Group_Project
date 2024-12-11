@@ -44,9 +44,6 @@ public class SiteController {
         }
         return modelAndView;
     }
-    //create button to edit and delete
-    //edit button takes u to sight with the details, then lets u update and submit them
-    //delete site remove it from database
 
     @GetMapping("/staff/edit-site")
     public ModelAndView editSite(){
@@ -56,7 +53,7 @@ public class SiteController {
     }
     @PostMapping("/staff/delete-site/{locationName}")
     public ModelAndView deleteSite(@PathVariable("locationName") String locationName) {
-        siteService.delete_site(locationName);
+        siteService.delete_site(locationName); //delete site from db
         return new ModelAndView("redirect:/staff/edit-site");
     }
     @GetMapping("/staff/edit-site/{locationName}")
@@ -67,16 +64,22 @@ public class SiteController {
         return modelAndView;
     }
     @PostMapping("/staff/edit-site/{locationName}")
-    public ModelAndView updateSitePage(@PathVariable String locationName, @RequestParam("newLocationName") String newLocationName) {
-        System.out.println("print 1");
-
-        siteService.edit_site(locationName,newLocationName);
-
-        System.out.println("print2 ");
-
-        System.out.println(locationName + newLocationName);
-
+    public ModelAndView updateSitePage(@PathVariable String locationName, @RequestParam("newLocationName") String newLocationName, Model model) {
+        if (newLocationName == null || newLocationName.trim().isEmpty()) {
+            ModelAndView modelAndView = new ModelAndView("site/update_site", model.asMap());
+            modelAndView.addObject("errorMessage", "field can not be empty");
+            Site site = siteService.findSite(locationName);
+            modelAndView.addObject("site", site);
+            return modelAndView;
+        }// can not make the name empty
+        if (!newLocationName.matches("^[a-zA-Z0-9\\s]+$")) {
+            ModelAndView modelAndView = new ModelAndView("site/update_site", model.asMap());
+            modelAndView.addObject("errorMessage", "No special characters allowed");
+            Site site = siteService.findSite(locationName);
+            modelAndView.addObject("site", site);
+            return modelAndView;
+        }// can not use special characters
+        siteService.edit_site(locationName,newLocationName); //update the site with new location name
         return new ModelAndView("redirect:/staff/edit-site");
-
     }
 }
