@@ -43,7 +43,7 @@ public class TriggerAndEventSchedulerTests {
         assertEquals(17, jdbc.queryForList(getNumberVisitorsFromVisitorsTable, Integer.class).get(0));
 
         // Deleting visitors when the difference between the value in the 'end_time' column in the visitors table and teh current date are >= 90 days - used by the event scheduler 'auto_delete_details'
-        String delete_if_90 = "DELETE FROM visitors WHERE DATEDIFF(?, end_time) >= 90";
+        String delete_if_90 = "CALL delete_visitors_above_ninety_days()";
         jdbc.update(delete_if_90, LocalDateTime.now());
 
         // checking to make sure that no visitors were deleted, as all visitors (included ones added in the test) in the visitors table
@@ -65,7 +65,7 @@ public class TriggerAndEventSchedulerTests {
         assertEquals(18, jdbc.queryForList(getNumberVisitorsFromVisitorsTable, Integer.class).get(0));
 
         // Deleting visitors when the difference between the value in the 'end_time' column in the visitors table and the current date are >= 90 days - used by the event scheduler 'auto_delete_details'
-        String delete_if_90 = "DELETE FROM visitors WHERE DATEDIFF(?, end_time) >= 90";
+        String delete_if_90 = "CALL delete_visitors_above_ninety_days()";
         jdbc.update(delete_if_90, LocalDateTime.now());
 
         // Checking to make sure that only 3 visitors were deleted, as only 3 of all visitors (already in visitors table and 4 added) have a difference of greater than or equal to 90 days
@@ -102,7 +102,7 @@ public class TriggerAndEventSchedulerTests {
         assertNull(jdbc.queryForList(checkVisitorClockOutTime, Object.class, 9).get(0));
 
         // SQL statement used to ensure that visitor is automatically clocked out if not already - event scheduler does this only at midnight every day and also declares and sets a variable that is used to set the clock out time
-        String auto_clock_out = "UPDATE clock_in_out_visitor SET clock_out_time = TIMESTAMP(CONCAT(CAST((CURRENT_DATE - INTERVAL 1 DAY) AS VARCHAR(10)), ' ', '23:59:59')) WHERE clock_out_time IS NULL";
+        String auto_clock_out = "CALL visitor_staff_null()";
         jdbc.execute(auto_clock_out);
 
         // making sure that there are no rows that have a blank clock out column after statement is run
@@ -140,7 +140,7 @@ public class TriggerAndEventSchedulerTests {
         assertNull(jdbc.queryForList(checkStaffClockOutTime, Object.class, 17).get(0));
 
         // SQL statement used to ensure that staff member is automatically clocked out if not already - event scheduler does this only at midnight every day and also declares and sets a variable that is used to set the clock out time
-        String auto_clock_out = "UPDATE clock_in_out_staff SET clock_out_time = TIMESTAMP(CONCAT(CAST((CURRENT_DATE - INTERVAL 1 DAY) AS VARCHAR(10)), ' ', '23:59:59')) WHERE clock_out_time IS NULL";
+        String auto_clock_out = "CALL visitor_staff_null()";
         jdbc.execute(auto_clock_out);
 
         // making sure that there are no rows that have a blank clock out column after statement is run
