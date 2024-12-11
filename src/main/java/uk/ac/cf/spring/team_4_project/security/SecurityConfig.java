@@ -50,7 +50,8 @@ public class SecurityConfig {
                         .requestMatchers("/visitor/home").hasRole("VISITOR")
                         .requestMatchers("/visitor/request-access").hasRole("PRE_VISITOR")
                         .requestMatchers("/visitor/visitor_waiting").hasAnyRole("PRE_VISITOR","WAITING_VISITOR")
-                        .requestMatchers("/newStaff").hasRole("ADMIN"))
+                        .requestMatchers("/newStaff", "/admin/home").hasRole("ADMIN")
+                )
 
                         //.requestMatchers("/admin/homepage")l.hasRole("ADMIN")
                         //.requestMatchers("/staff/scanQR").hasRole("STAFF")
