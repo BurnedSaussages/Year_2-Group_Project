@@ -56,8 +56,11 @@ VALUES
     ('Olivia', 'Martinez', 'HealthTech', 'olivia.martinez@healthtech.org', null, '2024-11-28 13:30:00', '2025-11-28 15:30:00', 2),
     ('Liam', 'Clark', 'BuildNow', 'liam.clark@buildnow.com', null, '2024-11-28 10:00:00', '2025-11-28 12:00:00', 1),
     ('Emma', 'Lopez', 'CitySolutions', 'emma.lopez@citysolutions.net', null, '2024-11-28 15:00:00', '2025-11-28 16:30:00', 2),
-    ('Noah', 'Garcia', 'FutureInnovators', 'noah.garcia@futureinnovators.com', null, '2024-11-28 08:30:00', '2025-11-28 10:30:00', 1),
-    ('Ava', 'Anderson', 'CleanEnergy', 'ava.anderson@cleanenergy.com', null, '2024-11-28 14:15:00', '2025-05-28 15:45:00', 2);
+    ('Noah', 'Garcia', 'FutureInnovators', 'noah.garcia@futureinnovators.com', null, '2024-11-28 08:30:00', '2025-11-28 10:30:00', 1);
+GO
+INSERT INTO visitors (firstname, surname, organisation, email, token, start_time, end_time, site_id, authorisation)
+VALUES
+    ('Ava', 'Anderson' ,'CleanEnergy', 'ava.anderson@cleanenergy.com', '$2a$12$ExyqQELRfcuYZNq1er.oCu5fRDvwMS4zd5DvvmimsurjQRRmRFJ0m', '2024-12-12 14:15:00', '2025-05-28 15:45:00', 2, 1);
 GO
 INSERT INTO visitors (firstname, surname, organisation, email, token, start_time, end_time, site_id, authorisation)
 VALUES
