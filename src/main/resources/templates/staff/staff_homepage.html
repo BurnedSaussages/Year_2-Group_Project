@@ -2,6 +2,7 @@
 <html lang="en" xmlns:sec="http://www.w3.org/1999/xhtml">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Staff Homepage</title>
     <link rel="stylesheet" th:href="@{/css/staff_home.css}">
     <link th:replace="~{fragments/navbar :: navbar-styling}">
@@ -11,17 +12,29 @@
 <main>
     <h1 class="welcome">Welcome to the Staff Homepage!</h1>
     <div class="nav-container">
-        <div class="nav-icon" onclick="window.location.href = '/staff/scanQR';">
-            <img th:src="@{/img/scan.png}" alt="QR Code scanner logo">
-            <a class="link" href="/staff/scanQR">Scan a QR code</a>
+        <div class="nav-icon">
+            <div class="nav-contents">
+                <img class="nav-logo" th:src="@{/img/scanner.png}" alt="QR Code scanner logo">
+                <h2 class="nav-title">SCAN A QR CODE</h2>
+                <p class="nav-desc">Open the camera to scan a QR code here.</p>
+                <button class="nav-btn" onclick="window.location.href = '/staff/scanQR'">CONTINUE</button>
+            </div>
         </div>
-        <div class="nav-icon" onclick="window.location.href = '/staff/QR';">
-            <img th:src="@{/img/scan.png}" alt="Get QR code">
-            <a class="link" href="/staff/QR">Get QR code</a>
+        <div class="nav-icon">
+            <div class="nav-contents">
+                <img class="nav-logo" th:src="@{/img/scan.png}" alt="QR Code logo">
+                <h2 class="nav-title">GET YOUR QR CODE</h2>
+                <p class="nav-desc">Get your QR code here to access your site.</p>
+                <button class="nav-btn" onclick="window.location.href = '/staff/QR'">CONTINUE</button>
+            </div>
         </div>
-        <div class="nav-icon" onclick="window.location.href = '/visitor-app'">
-            <img th:src="@{/img/approve.png}" alt="Approve logo">
-            <a class="link" href="/visitor-app">Approve/Deny requests</a>
+        <div class="nav-icon">
+            <div class="nav-contents">
+                <img class="nav-logo" th:src="@{/img/approve.png}" alt="Editing logo">
+                <h2 class="nav-title">MANAGE REQUESTS</h2>
+                <p class="nav-desc">Manage requests to access the site here.</p>
+                <button class="nav-btn" onclick="window.location.href = '/visitor-app'">CONTINUE</button>
+            </div>
         </div>
     </div>
 </main>

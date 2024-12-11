@@ -36,6 +36,7 @@ function QRDetection(imageData) {
             if (!response.includes("<h1>No QR Code found</h1>")) { // if the image stores a scannable qrcode then it will submit a form
                 input.value = imageData;
                 submit.click();
+
             }
         }
     });

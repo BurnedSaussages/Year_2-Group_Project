@@ -150,3 +150,18 @@
     opacity: 8%;
 }
 /* css for google ends here */
+
+@media only screen and (max-width: 700px){
+    #auth_area_visitor_auth{
+        height: 30vh;
+        width: 70vw;
+        text-align: center;
+    }
+}
+
+@media only screen and (max-width: 420px){
+    #auth_area_visitor_auth{
+        height: 40vh;
+        justify-content: center;
+    }
+}

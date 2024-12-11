@@ -10,6 +10,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.ModelAndView;
+import org.springframework.dao.TransientDataAccessException;
 import uk.ac.cf.spring.team_4_project.clockInOut.ClockInOutService;
 
 import javax.imageio.ImageIO;
@@ -39,6 +40,9 @@ public class CameraController {
             return new ModelAndView("ReadQR/confirmQR").addObject("success","No QR Code found");
         } catch (IOException e) { // there is an error in the code
             return new ModelAndView("ReadQR/confirmQR").addObject("success","Error processing image");
+        } catch (TransientDataAccessException e) {
+            System.out.println("ERROR: Current time out of start and end bounds set for visitor");
+            return new ModelAndView("ReadQR/confirmQR").addObject("success","Unfortunately, your QR code is invalid");
         }
     }
     @PostMapping("/staff/scannedQRAjax")

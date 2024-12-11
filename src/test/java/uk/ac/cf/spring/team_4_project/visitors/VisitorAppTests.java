@@ -157,7 +157,6 @@ public class VisitorAppTests {
     public void newVisitorShouldIncreaseCount() throws Exception {
         siteService.create_site(new Site("testSite"));
         VisitorDetails visitor = newVisitor();
-        visitorService.addVisitor(visitor);
         Staff staff = newStaff();
         staffService.save(staff);
         System.out.println(profileTools.getProfiles(1) + "\n\n");
@@ -173,7 +172,7 @@ public class VisitorAppTests {
         );
         OAuth2AuthenticationToken token = new OAuth2AuthenticationToken(user, user.getAuthorities(), "google");
         int initialCount = getVisitorFormCount(token);
-        visitorService.addVisitor(newVisitor());
+        visitorService.addVisitor(visitor);
         int updatedCount = getVisitorFormCount(token);
         assertEquals(initialCount + 1, updatedCount);
     }
