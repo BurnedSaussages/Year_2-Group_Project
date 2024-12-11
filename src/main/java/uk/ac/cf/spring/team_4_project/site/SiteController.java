@@ -35,7 +35,7 @@ public class SiteController {
         } else{
             // Checks to see if the site already exists in the database, redirects if not
             if(!siteService.site_exists(site.getLocation_name())){
-                modelAndView = new ModelAndView("redirect:/staff/homepage");
+                modelAndView = new ModelAndView("redirect:/admin/home");
                 siteService.create_site(site);
             } else{
                 modelAndView = new ModelAndView("site/new_site");
