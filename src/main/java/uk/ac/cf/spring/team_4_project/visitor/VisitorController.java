@@ -85,7 +85,7 @@ public class VisitorController {
                 modelAndView = new ModelAndView("redirect:/visitor/visitor_waiting");
                 HashDetails hashDetails = new HashDetails();
                 visitor.setToken(visitorService.getHashedToken(hashDetails, visitor.getEmail(),
-                        visitor.getStart_time(), visitor.getEnd_time()));
+                        visitor.getStart_time()));
                 visitorService.addVisitor(visitor);
                 //try and catch which sends approval email and if not sent returns a error message
                 try {

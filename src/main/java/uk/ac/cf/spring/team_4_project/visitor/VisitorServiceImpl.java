@@ -52,13 +52,12 @@ public class VisitorServiceImpl implements VisitorService{
 //        return visitorRepository.getStaff(id);
 //    }
     @Override
-    public String getHashedToken(HashDetails hashDetails, String email, LocalDateTime start_time, LocalDateTime end_time) {
+    public String getHashedToken(HashDetails hashDetails, String email, LocalDateTime start_time) {
         List<Object> detailsList = new ArrayList<>();
         detailsList.add("visitors//");
         detailsList.add(email);
         detailsList.add("//");
         detailsList.add(start_time);
-        detailsList.add(end_time);
         return hashDetails.hashList(detailsList);
     }
     public List<Integer> getVisitorAuthorisation(String email){return visitorRepository.getVisitorAuthorisation(email);}

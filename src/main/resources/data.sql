@@ -31,7 +31,7 @@ GO
 INSERT INTO staff (firstname, surname, site_id, token, email)
 VALUES
     ('John', 'Doe', 1, 'token', 'john.doe@example.com'),
-    ('Will', 'King', 1, '$2a$12$PNzFZ1zJkEPOvBpvu6xzVeGpazFvpM0hYtp85D1hHc.CmEL0r.e36', 'william.king3@btinternet.com'),
+    ('Will', 'King', 1, '$2a$13$dY/QcrAKPN7qyQ/Q5PYdzeXjp8bfySgb7EO0IXL6qB15W7lnrGUQO', 'william.king3@btinternet.com'),
     ('Jane', 'Smith', 2, 'token', 'jane.smith@example.com'),
     ('Michael', 'Brown', 1, 'token', 'michael.brown@example.com'),
     ('Emily', 'Davis', 3, 'token', 'emily.davis@example.com'),
@@ -41,8 +41,8 @@ VALUES
     ('Emma', 'Thomas', 1, 'token', 'emma.thomas@example.com'),
     ('Matthew', 'White', 4, 'token', 'matthew.white@example.com'),
     ('Sophia', 'Martinez', 3, 'token', 'sophia.martinez@example.com'),
-    ('Samuel', 'Carter', 1, '$2a$10$fUxbQ2p8V51nh0606K3Oi.mBsFkKxs0XF4JlfgPoGncZHqbSIiU6m', 'samtc.1107@gmail.com'),
-    ('Daiyan', 'Khan', 1, '$2a$12$Q70pMMVvr0LdtsArKAHbQeLk9HTJysAPBstDlDsF5IjnwFr9z5nra', 'armour42arg@gmail.com');
+    ('Samuel', 'Carter', 1, '$2a$13$Yg6mq1vXi.NvP814HkHwnuU/zkc/EY8qBZ21tD445F41.LtbBIXaG', 'samtc.1107@gmail.com'),
+    ('Daiyan', 'Khan', 1, '$2a$13$jXgJiJIqWxHMLLdn1sEPgOA.gLPlirOcIOp6rCk2dr9fdRb0j5ssy', 'armour42arg@gmail.com');
 GO
 INSERT INTO visitors (firstname, surname, organisation, email, token, start_time, end_time, site_id)
 VALUES

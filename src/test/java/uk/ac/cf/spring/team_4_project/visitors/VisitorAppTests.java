@@ -295,7 +295,7 @@ public class VisitorAppTests {
         visitor.setSite_id(1L);
         HashDetails hashDetails = new HashDetails();
         visitor.setToken(visitorService.getHashedToken(hashDetails, visitor.getEmail(),
-                visitor.getStart_time(), visitor.getEnd_time()));
+                visitor.getStart_time()));
         return visitor;
     }
 }
