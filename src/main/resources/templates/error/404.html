@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Error page</title>
+    <link rel="stylesheet" th:href="@{/css/error.css}">
+    <link th:replace="~{fragments/navbar :: navbar-styling}">
+</head>
+<body>
+<nav th:replace="~{fragments/navbar :: navbar}"></nav>
+    <div class="container">
+        <img th:src="@{/img/error-404.png}" alt="error 404">
+        <h1>Page not found</h1>
+    </div>
+
+</body>
+</html>

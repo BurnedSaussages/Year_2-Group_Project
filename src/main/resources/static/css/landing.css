@@ -1,0 +1,180 @@
+*{
+    padding: 0;
+    margin: 0;
+}
+
+main{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Fonts */
+
+@font-face {
+    font-family: 'Comfortaa';
+    src: url(../fonts/Comfortaa/Comfortaa-VariableFont_wght.ttf) format('truetype');
+}
+
+@font-face {
+    font-family: 'Helvetica';
+    src: url(../fonts/helvetica-neue-5/HelveticaNeueLight.otf) format('opentype');
+}
+
+/* Left Side of Page Styling */
+
+main{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-evenly;
+    width: 100%;
+}
+
+.left{
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    flex-direction: column;
+    padding: 30px;
+    gap: 40px;
+}
+
+.welcome-content{
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.welcome-title{
+    font-family: 'Comfortaa', sans-serif;
+    color: #CD531D;
+    letter-spacing: 0.4rem;
+    font-weight: 800;
+    font-size: 2.6rem;
+}
+
+.welcome-text{
+    font-family: 'Helvetica', sans-serif;
+    font-size: 1rem;
+}
+
+.button-anim{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-family: 'Comfortaa', sans-serif;
+    font-weight: 600;
+    padding: 10px;
+    width: 200px;
+    height: 50px;
+    background-color: #CD531D;
+    border: none;
+    border-radius: 15px;
+    color: #000000;
+    transition: all 0.2s ease;
+}
+
+.next, .button-text{
+    transition: all 0.2s ease;
+}
+
+.button-anim img{
+    height: 75%;
+}
+
+.button-anim:hover{
+    box-shadow: inset 200px 0 0 0 #943a11;
+    cursor: pointer;
+}
+
+.button-anim:hover .next{
+    margin-right: 10px;
+}
+
+.button-anim:hover .button-text{
+    margin-left: 10px;
+}
+
+.button-text{
+    color: #ffffff;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+/* Right side of the page styling */
+
+.right{
+    height: 84.4vh;
+    width: 50vw;
+    clip-path: polygon(
+            20% 0%,
+            100% 0%,
+            100% 100%,
+            20% 100%,
+            0% 50%);
+    background-image: url('../img/landing_cta.jpg');
+    background-size: cover;
+    background-position-x: 70%;
+    z-index: -12;
+}
+
+@media only screen and (max-width: 900px){
+    main{
+        flex-direction: column-reverse;
+        justify-content: center;
+        height: 75vh;
+    }
+
+    .right{
+        width: 100vw;
+        height: 80vh;
+        clip-path: polygon(
+                0% 0%,
+                100% 0%,
+                100% 80%,
+                50% 100%,
+                0% 80%
+        );
+        filter: opacity(70%);
+    }
+
+    .left, .welcome-content{
+        flex-direction: column;
+        align-items: center;
+        padding: 10px;
+    }
+
+    .welcome-title{
+        margin-top: -450px;
+        width: 100%;
+        padding: 20px;
+        font-size: 30px;
+        background-color: #CD531D;
+        color: #000000;
+        font-weight: 800;
+        text-align: center;
+    }
+
+    .title-wrap{
+        width: 85vw;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+    }
+    .welcome-content{
+        text-align: center;
+    }
+    .next{
+        display: none;
+    }
+    .button-anim{
+        justify-content: center;
+        font-weight: 400;
+        letter-spacing: 0.1rem;
+        font-size: 18px;
+        height: 60px;
+    }
+}

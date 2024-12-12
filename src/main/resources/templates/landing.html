@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign In Page</title>
+    <link rel="icon" th:href="@{/img/wwu_icon.png}" type="image/x-icon">
+    <link rel="stylesheet" th:href="@{/css/landing.css}">
+    <link th:replace="~{fragments/navbar :: navbar-styling}">
+    <script src="/js/LandingAlert.js"></script>
+</head>
+<body>
+<nav th:replace="~{fragments/navbar :: navbar}"></nav>
+<main>
+    <div id="alertMessage" th:text="${alertMessage}" style="display: none;"></div>
+    <div class="left">
+        <div class="welcome-content">
+            <div class="title-wrap">
+                <h1 class="welcome-title">WELCOME!</h1>
+            </div>
+            <p class="welcome-text">Login on this site to help with verifying your identity in real time on one of our
+                locations.</p>
+        </div>
+        <button class="button-anim" onclick="window.location.href = '/authenticate'">
+            <a href="/authenticate" class="button-text">LOGIN HERE</a>
+            <img th:src="@{/img/next.png}" alt="Next arrow" class="next">
+        </button>
+    </div>
+    <div class="right"></div>
+</main>
+</body>
+</html>

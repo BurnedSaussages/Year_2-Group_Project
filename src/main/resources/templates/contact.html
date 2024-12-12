@@ -1,0 +1,36 @@
+    <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Page</title>
+    <link rel="icon" th:href="@{/img/wwu_icon.png}" type="image/x-icon">
+    <link rel="stylesheet" th:href="@{/css/contact.css}">
+    <link th:replace="~{fragments/navbar :: navbar-styling}">
+</head>
+<body>
+<nav th:replace="~{fragments/navbar :: navbar}"></nav>
+<main>
+    <div class="left"></div>
+    <div class="right">
+        <div class="contact-details">
+            <h1 class="contact-title">GET IN TOUCH</h1>
+            <p>Problems? Let us know and we'd be happy to lend a hand.</p>
+        </div>
+        <div class="contact-cards">
+            <div class="contact-card">
+                <img th:src="@{/img/phone.png}" alt="Phone icon" class="contact-icon">
+                <p>0800 912 2999</p>
+            </div>
+            <div class="contact-card">
+                <img th:src="@{/img/email.png}" alt="Email icon" class="contact-icon">
+                <a href="mailto:enquiries@wwutilities.co.uk">enquiries@wwutilities.co.uk</a>
+            </div>
+            <div class="contact-card">
+                <img th:src="@{/img/location.png}" alt="Location icon" class="contact-icon">
+                <a target="_blank" href="https://www.google.com/maps/place/Wales+%26+West+Utilities/@51.5642608,-3.453744,10z/data=!4m10!1m2!2m1!1swales+and+west+utilities+address!3m6!1s0x4871e3d6fbcf11c9:0x74cd2cafb3970dd7!8m2!3d51.557168!4d-3.045257!15sCiB3YWxlcyBhbmQgd2VzdCB1dGlsaXRpZXMgYWRkcmVzcyICSAGSAQtnYXNfY29tcGFueeABAA!16s%2Fg%2F1tf42dxv?entry=ttu&g_ep=EgoyMDI0MTEyNC4xIKXMDSoJLDEwMjExMjMzSAFQAw%3D%3D">Wales and West House, NP10 8FZ</a>
+            </div>
+        </div>
+    </div>
+</main>
+</body>

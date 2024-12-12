@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" th:href="@{/css/confirmReadQR.css}">
+    <title>Scan Successful!</title>
+</head>
+<body>
+<div class="stuff">
+    <img th:src="@{/img/wwu_logo.png}" class="img">
+    <br>
+    <h1 th:text="${success}"></h1>
+</div>
+<form th:action="@{/staff/scanQR}" th:method="get">
+    <button id="submit" type="submit" hidden="hidden"></button>
+</form>
+<script th:src="@{/js/confirmQRwait.js}"></script>
+</body>
+</html>
