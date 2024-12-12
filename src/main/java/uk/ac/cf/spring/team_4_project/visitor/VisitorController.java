@@ -125,6 +125,9 @@ public class VisitorController {
         qr_string.append("//");
         for (Map.Entry<String, Object> item : visitorDetails.entrySet()){
             // first three if/else statements are used to add visitor details based on the key in the map
+            if (item.getKey().equals("firstname") || item.getKey().equals("surname")){
+                visitor_home_details.add(item.getValue());
+            }
             if (item.getValue().equals("start_time")) {
                 assert item.getValue() instanceof Timestamp;
                 Timestamp timestamp = (Timestamp) item.getValue();
