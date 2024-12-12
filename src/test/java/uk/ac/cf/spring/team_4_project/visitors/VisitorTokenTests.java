@@ -39,8 +39,8 @@ public class VisitorTokenTests {
         visitor.setStart_time(LocalDateTime.parse("2025-03-03T08:30"));
         visitor.setEnd_time(LocalDateTime.parse("2025-03-05T18:30"));
         visitor.setSite_id(2L);
-        visitor.setToken((visitorService.getHashedToken(hashDetails, visitor.getFirstname(), visitor.getSurname(), visitor.getEmail(), visitor.getOrganisation(),
-                visitor.getStart_time(), visitor.getEnd_time(), visitor.getSite_id(), 1, "ROLE_VISITOR")));
+        visitor.setToken((visitorService.getHashedToken(hashDetails, visitor.getEmail(),
+                visitor.getStart_time(), visitor.getEnd_time())));
 
         // adding visitor to the database
         visitorService.addVisitor(visitor);
@@ -55,14 +55,8 @@ public class VisitorTokenTests {
         testDetailsConcatenated.add("visitors//");
         testDetailsConcatenated.add(visitor.getEmail());
         testDetailsConcatenated.add("//");
-        testDetailsConcatenated.add(visitor.getFirstname());
-        testDetailsConcatenated.add(visitor.getSurname());
-        testDetailsConcatenated.add(visitor.getOrganisation());
         testDetailsConcatenated.add(visitor.getStart_time());
         testDetailsConcatenated.add(visitor.getEnd_time());
-        testDetailsConcatenated.add(visitor.getSite_id());
-        testDetailsConcatenated.add(1);
-        testDetailsConcatenated.add("ROLE_VISITOR");
 
         // assertTrue if hashed token details are correct
         assertTrue(hashDetails.hashChecker(tokenInDb, testDetailsConcatenated));

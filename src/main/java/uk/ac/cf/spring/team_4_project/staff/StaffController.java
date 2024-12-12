@@ -95,8 +95,6 @@ public class StaffController {
         details_to_concat.add("staff//");
         details_to_concat.add(staffEmail);
         details_to_concat.add("//");
-        details_to_concat.add(staffTableFirstname);
-        details_to_concat.add(staffTableSurname);
         details_to_concat.add(staffService.getSiteIDForQR(staffEmail).get(0));
         details_to_concat.add("ROLE_STAFF");
 

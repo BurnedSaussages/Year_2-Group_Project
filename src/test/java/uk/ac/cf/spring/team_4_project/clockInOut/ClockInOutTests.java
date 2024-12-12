@@ -192,12 +192,8 @@ public class ClockInOutTests {
         newArr.add("//");
         newArr.add(test_visitor.getEmail());
         newArr.add("//");
-        newArr.add(test_visitor.getFirstname());
-        newArr.add(test_visitor.getSurname());
         newArr.add(test_visitor.getStart_time());
         newArr.add(test_visitor.getEnd_time());
-        newArr.add(1);
-        newArr.add("ROLE_VISITOR");
         // set hashed token
         test_visitor.setToken(hashDetails.hashList(newArr));
         // adding visitor to the db
@@ -222,12 +218,8 @@ public class ClockInOutTests {
         newList.add("//");
         newList.add("mikeT@gmail.com");
         newList.add("//");
-        newList.add("Mike");
-        newList.add("Tyson");
         newList.add(start);
         newList.add(end);
-        newList.add(1);
-        newList.add("ROLE_VISITOR");
 
         StringBuilder concatList = new StringBuilder();
         for (Object item : newList) {
@@ -244,8 +236,6 @@ public class ClockInOutTests {
         newArr.add("//");
         newArr.add("spectreH@gmail.com");
         newArr.add("//");
-        newArr.add("Harvey");
-        newArr.add("Spectre");
         newArr.add(1);
         newArr.add("ROLE_STAFF");
         // adding staff member to the db
@@ -266,8 +256,6 @@ public class ClockInOutTests {
         newList.add("//");
         newList.add("spectreH@gmail.com");
         newList.add("//");
-        newList.add("Harvey");
-        newList.add("Spectre");
         newList.add(1);
         newList.add("ROLE_STAFF");
 
@@ -284,8 +272,6 @@ public class ClockInOutTests {
         newList.add("//");
         newList.add("spectreH@badmail.com");
         newList.add("//");
-        newList.add("Harvey");
-        newList.add("Spectre");
         newList.add(1);
         newList.add("ROLE_STAFF");
 
@@ -302,8 +288,6 @@ public class ClockInOutTests {
         newList.add("//");
         newList.add("spectreHimnotanemail.com");
         newList.add("//");
-        newList.add("Harvey");
-        newList.add("Spectre");
         newList.add(1);
         newList.add("ROLE_STAFF");
 
