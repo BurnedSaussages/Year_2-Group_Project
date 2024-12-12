@@ -70,9 +70,7 @@ public class ProfileController {
                 qr_string.append(profile.getEmail());
                 qr_string.append("//");
                 LocalDateTime start_time = ((Timestamp) details.get("start_time")).toLocalDateTime();
-                LocalDateTime end_time = ((Timestamp) details.get("end_time")).toLocalDateTime();
                 qr_string.append(start_time.toString());
-                qr_string.append(end_time.toString());
                 // Accept profile
                 System.out.println("Approved profile: " + profile.getName());
                 profileTools.acceptProfile(visitorID);

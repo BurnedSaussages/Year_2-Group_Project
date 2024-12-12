@@ -15,7 +15,7 @@ public interface VisitorService {
     List getSites();
     // code for if client wants visitors to be able to pick staff members
     //    List getStaff(Long id);
-    String getHashedToken(HashDetails hashDetails, String email, LocalDateTime start_time, LocalDateTime end_time);
+    String getHashedToken(HashDetails hashDetails, String email, LocalDateTime start_time);
 
     List<Integer> getVisitorAuthorisation(String email);
     Map getUserInfo(String email);
