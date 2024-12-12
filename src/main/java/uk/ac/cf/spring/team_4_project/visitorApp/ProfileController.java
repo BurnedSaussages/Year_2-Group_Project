@@ -69,16 +69,8 @@ public class ProfileController {
                 qr_string.append("visitors//");
                 qr_string.append(profile.getEmail());
                 qr_string.append("//");
-                qr_string.append(details.get("firstname"));
-                qr_string.append(details.get("surname"));
-                qr_string.append(details.get("organisation"));
                 LocalDateTime start_time = ((Timestamp) details.get("start_time")).toLocalDateTime();
-                LocalDateTime end_time = ((Timestamp) details.get("end_time")).toLocalDateTime();
                 qr_string.append(start_time.toString());
-                qr_string.append(end_time.toString());
-                qr_string.append(details.get("site_id"));
-                qr_string.append(details.get("1"));
-                qr_string.append(details.get("ROLE_VISITOR"));
                 // Accept profile
                 System.out.println("Approved profile: " + profile.getName());
                 profileTools.acceptProfile(visitorID);

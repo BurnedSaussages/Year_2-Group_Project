@@ -278,8 +278,6 @@ public class VisitorAppTests {
         token_params.add("staff//");
         token_params.add(staff.getEmail());
         token_params.add("//");
-        token_params.add(staff.getFirstname());
-        token_params.add(staff.getSurname());
         token_params.add(staff.getSite_id());
         token_params.add("ROLE_STAFF");
         staff.setToken(hashDetails.hashList(token_params));
@@ -296,8 +294,8 @@ public class VisitorAppTests {
         visitor.setEnd_time(LocalDateTime.now().plusDays(2));
         visitor.setSite_id(1L);
         HashDetails hashDetails = new HashDetails();
-        visitor.setToken(visitorService.getHashedToken(hashDetails, visitor.getFirstname(), visitor.getSurname(), visitor.getEmail(), visitor.getOrganisation(),
-                visitor.getStart_time(), visitor.getEnd_time(), visitor.getSite_id(), 1, "ROLE_VISITOR"));
+        visitor.setToken(visitorService.getHashedToken(hashDetails, visitor.getEmail(),
+                visitor.getStart_time()));
         return visitor;
     }
 }

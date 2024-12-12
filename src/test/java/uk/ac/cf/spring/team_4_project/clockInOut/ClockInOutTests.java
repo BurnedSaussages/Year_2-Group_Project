@@ -33,8 +33,8 @@ public class ClockInOutTests {
         ByteArrayOutputStream outputStream = new ByteArrayOutputStream();
         System.setOut(new PrintStream(outputStream));
 
-        createTestVisitor("visitors", 0, start, end);
-        clockInOutService.clockControl(visitorTestQR("visitors", start, end));
+        createTestVisitor("visitors", 0, start);
+        clockInOutService.clockControl(visitorTestQR("visitors", start));
         String sql = "SELECT COUNT(*) FROM clock_in_out_visitor";
         List<Byte> visitor_clock_count_raw = jdbc.queryForList(sql, Byte.class);
         byte visitor_clock_count = visitor_clock_count_raw.get(0);
@@ -48,9 +48,9 @@ public class ClockInOutTests {
     public void checkVisitorIsCheckedInWhenAuthorised() throws Exception {
         LocalDateTime start = LocalDateTime.now().minusDays(2);
         LocalDateTime end = LocalDateTime.now().plusDays(2);
-        createTestVisitor("visitors", 1, start, end);
+        createTestVisitor("visitors", 1, start);
 
-        clockInOutService.clockControl(visitorTestQR("visitors", start, end));
+        clockInOutService.clockControl(visitorTestQR("visitors", start));
         String sql = "SELECT COUNT(*) FROM clock_in_out_visitor";
         List<Byte> visitor_clock_count_raw = jdbc.queryForList(sql, Byte.class);
         byte visitor_clock_count = visitor_clock_count_raw.get(0);
@@ -62,10 +62,10 @@ public class ClockInOutTests {
     public void checkVisitorCheckInValueNotNullWhenTheyScanQRAfterCheckIn() throws Exception {
         LocalDateTime start = LocalDateTime.now().minusDays(2);
         LocalDateTime end = LocalDateTime.now().plusDays(2);
-        createTestVisitor("visitors", 1, start, end);
+        createTestVisitor("visitors", 1, start);
 
-        clockInOutService.clockControl(visitorTestQR("visitors", start, end));
-        clockInOutService.clockControl(visitorTestQR("visitors", start, end));
+        clockInOutService.clockControl(visitorTestQR("visitors", start));
+        clockInOutService.clockControl(visitorTestQR("visitors", start));
 
         String count = "SELECT COUNT(*) FROM clock_in_out_visitor";
         String clock_out = "SELECT clock_out_time FROM clock_in_out_visitor";
@@ -126,9 +126,9 @@ public class ClockInOutTests {
     public void checkNothingAddedToVisitorClockTableIfQRWrongLength() throws Exception {
         LocalDateTime start = LocalDateTime.now().minusDays(2);
         LocalDateTime end = LocalDateTime.now().plusDays(2);
-        createTestVisitor("visitors", 1, start, end);
+        createTestVisitor("visitors", 1, start);
 
-        clockInOutService.clockControl(visitorTestQR("visitors//toolong", start, end));
+        clockInOutService.clockControl(visitorTestQR("visitors//toolong", start));
 
         String sql = "SELECT COUNT(*) FROM clock_in_out_visitor";
         List<Byte> len_clock_visitors_raw = jdbc.queryForList(sql, Byte.class);
@@ -175,7 +175,7 @@ public class ClockInOutTests {
 
     // methods to set up tests
 
-    public void createTestVisitor(String table, int authorisation, LocalDateTime start, LocalDateTime end) {
+    public void createTestVisitor(String table, int authorisation, LocalDateTime start) {
         HashDetails hashDetails = new HashDetails();
         VisitorDetails test_visitor = new VisitorDetails();
         // set visitor details
@@ -184,7 +184,6 @@ public class ClockInOutTests {
         test_visitor.setEmail("mikeT@gmail.com");
         test_visitor.setOrganisation("WBC");
         test_visitor.setStart_time(start);
-        test_visitor.setEnd_time(end);
         test_visitor.setSite_id(1L);
         // create list for token hashing
         List<Object> newArr = new ArrayList<>();
@@ -192,12 +191,7 @@ public class ClockInOutTests {
         newArr.add("//");
         newArr.add(test_visitor.getEmail());
         newArr.add("//");
-        newArr.add(test_visitor.getFirstname());
-        newArr.add(test_visitor.getSurname());
         newArr.add(test_visitor.getStart_time());
-        newArr.add(test_visitor.getEnd_time());
-        newArr.add(1);
-        newArr.add("ROLE_VISITOR");
         // set hashed token
         test_visitor.setToken(hashDetails.hashList(newArr));
         // adding visitor to the db
@@ -216,18 +210,13 @@ public class ClockInOutTests {
 
     }
 
-    public String visitorTestQR(String table, LocalDateTime start, LocalDateTime end) {
+    public String visitorTestQR(String table, LocalDateTime start) {
         List<Object> newList = new ArrayList<>();
         newList.add(table);
         newList.add("//");
         newList.add("mikeT@gmail.com");
         newList.add("//");
-        newList.add("Mike");
-        newList.add("Tyson");
         newList.add(start);
-        newList.add(end);
-        newList.add(1);
-        newList.add("ROLE_VISITOR");
 
         StringBuilder concatList = new StringBuilder();
         for (Object item : newList) {
@@ -244,8 +233,6 @@ public class ClockInOutTests {
         newArr.add("//");
         newArr.add("spectreH@gmail.com");
         newArr.add("//");
-        newArr.add("Harvey");
-        newArr.add("Spectre");
         newArr.add(1);
         newArr.add("ROLE_STAFF");
         // adding staff member to the db
@@ -266,8 +253,6 @@ public class ClockInOutTests {
         newList.add("//");
         newList.add("spectreH@gmail.com");
         newList.add("//");
-        newList.add("Harvey");
-        newList.add("Spectre");
         newList.add(1);
         newList.add("ROLE_STAFF");
 
@@ -284,8 +269,6 @@ public class ClockInOutTests {
         newList.add("//");
         newList.add("spectreH@badmail.com");
         newList.add("//");
-        newList.add("Harvey");
-        newList.add("Spectre");
         newList.add(1);
         newList.add("ROLE_STAFF");
 
@@ -302,8 +285,6 @@ public class ClockInOutTests {
         newList.add("//");
         newList.add("spectreHimnotanemail.com");
         newList.add("//");
-        newList.add("Harvey");
-        newList.add("Spectre");
         newList.add(1);
         newList.add("ROLE_STAFF");
 

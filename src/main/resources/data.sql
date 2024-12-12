@@ -26,12 +26,12 @@ INSERT INTO staff (firstname, surname, site_id, token, email) VALUES ('Phoebe', 
 GO
 INSERT INTO staff (firstname, surname, site_id, token, email) VALUES ('Joey', 'Tribbiani',4, 'token', 'tribbiani@gmail.com');
 GO
-INSERT INTO staff (firstname, surname, site_id, email, token, role) VALUES ('Finn', 'Gallagher', 4, 'finng1107@gmail.com','$2a$12$xzEUQxRtAaQQdls46J1.yuw3nl7cSO8nO/ESpp4oaPrljAZC.hc6m', 'ROLE_ADMIN');
+INSERT INTO staff (firstname, surname, site_id, email, token, role) VALUES ('Finn', 'Gallagher', 4, 'finng1107@gmail.com','$2a$13$w7qcPRNaTjOpWmDRX5xMwOzmruFNKgGzPe4.vl4UCwmhiYwq1LwiO', 'ROLE_ADMIN');
 GO
 INSERT INTO staff (firstname, surname, site_id, token, email)
 VALUES
     ('John', 'Doe', 1, 'token', 'john.doe@example.com'),
-    ('Will', 'King', 1, '$2a$12$PNzFZ1zJkEPOvBpvu6xzVeGpazFvpM0hYtp85D1hHc.CmEL0r.e36', 'william.king3@btinternet.com'),
+    ('Will', 'King', 1, '$2a$13$IindUo32xryxh690f6zNGOsyvTjZGYseGuH4ueRS/ZgUvRBOWXAt2', 'william.king3@btinternet.com'),
     ('Jane', 'Smith', 2, 'token', 'jane.smith@example.com'),
     ('Michael', 'Brown', 1, 'token', 'michael.brown@example.com'),
     ('Emily', 'Davis', 3, 'token', 'emily.davis@example.com'),
@@ -41,13 +41,13 @@ VALUES
     ('Emma', 'Thomas', 1, 'token', 'emma.thomas@example.com'),
     ('Matthew', 'White', 4, 'token', 'matthew.white@example.com'),
     ('Sophia', 'Martinez', 3, 'token', 'sophia.martinez@example.com'),
-    ('Samuel', 'Carter', 1, '$2a$10$fUxbQ2p8V51nh0606K3Oi.mBsFkKxs0XF4JlfgPoGncZHqbSIiU6m', 'samtc.1107@gmail.com'),
-    ('Daiyan', 'Khan', 1, '$2a$12$Q70pMMVvr0LdtsArKAHbQeLk9HTJysAPBstDlDsF5IjnwFr9z5nra', 'armour42arg@gmail.com');
+    ('Samuel', 'Carter', 1, '$2a$13$Yg6mq1vXi.NvP814HkHwnuU/zkc/EY8qBZ21tD445F41.LtbBIXaG', 'samtc.1107@gmail.com'),
+    ('Daiyan', 'Khan', 1, '$2a$13$jXgJiJIqWxHMLLdn1sEPgOA.gLPlirOcIOp6rCk2dr9fdRb0j5ssy', 'armour42arg@gmail.com');
 GO
 INSERT INTO visitors (firstname, surname, organisation, email, token, start_time, end_time, site_id)
 VALUES
     ('John', 'Doe', 'TechCorp', 'john.doe@techcorp.com', null,'2024-11-28 09:00:00', '2025-11-28 11:00:00', 1),
-    ('Jane', 'Smith', 'HealthWorks', 'jane.smith@healthworks.org', null, '2024-11-28 10:30:00', '2025-11-28 12:30:00', 3),
+    ('Jane', 'Smith', 'HealthWorks', 'jane.smith@healthworks.org', '$2a$13$GW9h8nQbSKTv41YCCsUJXuPjpx0sUkooa3Z/GRStFKXKeG6Rg4gtK', '2024-11-28 10:30:00', '2025-11-28 12:30:00', 3),
     ('Michael', 'Brown', 'EcoSolutions', 'michael.brown@ecosolutions.com', null, '2024-11-28 14:00:00', '2025-11-28 15:30:00', 2),
     ('Emily', 'Johnson', 'CityGov', 'emily.johnson@citygov.gov', null, '2024-11-28 08:00:00', '2025-11-28 10:00:00', 3),
     ('Chris', 'Davis', 'EduFuture', 'chris.davis@edufuture.edu', null, '2024-11-28 13:00:00', '2025-11-28 16:00:00', 1),
@@ -60,13 +60,13 @@ VALUES
 GO
 INSERT INTO visitors (firstname, surname, organisation, email, token, start_time, end_time, site_id, authorisation)
 VALUES
-    ('Ava', 'Anderson' ,'CleanEnergy', 'ava.anderson@cleanenergy.com', '$2a$12$ExyqQELRfcuYZNq1er.oCu5fRDvwMS4zd5DvvmimsurjQRRmRFJ0m', '2024-12-12 14:15:00', '2025-05-28 15:45:00', 2, 1);
+    ('Ava', 'Anderson' ,'CleanEnergy', 'ava.anderson@cleanenergy.com', '$2a$13$Gb9sDT/iW7y6.7ezKBMmPeYZmMF8VtxJlP0aLEXgPo1O6M2KtshgC', '2024-12-12 14:15:00', '2025-05-28 15:45:00', 2, 1);
 GO
 INSERT INTO visitors (firstname, surname, organisation, email, token, start_time, end_time, site_id, authorisation)
 VALUES
-('Daiyan', 'Khan', 'Team 4 Technology', 'Armour42@hotmail.com', '$2a$10$cE07KpQ8dYynOS5ZkjfokutDnan/28O3SgIOREPFITssOCjRh/J3O','2024-12-08 22:52:00', '2026-02-21 23:59:00', 1, 1);
+('Daiyan', 'Khan', 'Team 4 Technology', 'Armour42@hotmail.com', '$2a$13$FAibYuXzxOX0lKKDuZQRfOV2psXyag7VQqDNre247kIrmQT.6k1ni','2024-12-08 22:52:00', '2026-02-21 23:59:00', 1, 1);
 GO
 INSERT INTO visitors (firstname, surname, organisation, email, token, start_time, end_time, site_id, authorisation)
 VALUES
-('Database', 'Dummy', 'Frog corp', 'samtc.1107.v2@gmail.com', '$2a$10$2AMaV/qO.dZ5LK5Ci.uvS.zemzRHjpYNGIi3WFyKvz6.2z92yKCGK', '2026-01-01 12:00:00', '2026-01-02 12:00:00', 1, 1);
+('Database', 'Dummy', 'Frog corp', 'samtc.1107.v2@gmail.com', '$2a$13$jdnyJtkd/QnPf5a4guhUeOUy1PPHY.ROlj6xwr03Yj66.7trIr7ai', '2026-01-01 12:00:00', '2026-01-02 12:00:00', 1, 1);
 GO
