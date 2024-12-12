@@ -125,37 +125,18 @@ public class VisitorController {
         qr_string.append("//");
         for (Map.Entry<String, Object> item : visitorDetails.entrySet()){
             // first three if/else statements are used to add visitor details based on the key in the map
-            if (item.getKey().equals("firstname")) {
-                visitor_home_details.add(item.getValue());
-            } else {
-                visitor_home_details.add("");
-            }
-            if (item.getKey().equals("surname")) {
-                visitor_home_details.add(item.getValue());
-            } else {
-                visitor_home_details.add("");
-            }
-            if (item.getKey().equals("site_id")) {
-                visitor_home_details.add(item.getValue());
-            } else {
-                visitor_home_details.add("");
-            }
-            if (item.getValue() instanceof Timestamp) {
+            if (item.getValue().equals("start_time")) {
+                assert item.getValue() instanceof Timestamp;
                 Timestamp timestamp = (Timestamp) item.getValue();
                 java.time.LocalDateTime localDateTime = timestamp.toLocalDateTime();
                 System.out.println("LocalDateTime: " + localDateTime);
                 qr_string.append(localDateTime);
-            } else{
-                qr_string.append(item.getValue());
             }
         }
         // Adding the details to the mv
         modelAndView.addObject("visitorDetails", visitor_home_details);
         modelAndView.addObject("sites", visitorService.getSites());
         // QR Code sourced from https://medium.com/nerd-for-tech/how-to-generate-qr-code-in-java-spring-boot-134adb81f10d
-        // Getting the details is subject to change depending on how the visitor login works
-        qr_string.append("1");
-        qr_string.append("ROLE_VISITOR");
         byte[] image = new byte[0];
         try{
             image = getQRCodeImage(qr_string.toString(),250,250);
